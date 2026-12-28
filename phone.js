@@ -11,7 +11,7 @@ const p_fit=fit;fit=function(){const was=PH;p_fit();phoneFit();if(S&&started&&wa
 // ---------- 화면보다 긴 창은 손가락(또는 휠)으로 밀어요 ----------
 let drag2=null,ate=0;const more=document.createElement('div');more.id='more';more.innerHTML='아래에 더 있어요 ▼';more.hidden=true;stage.append(more);
 const LONG=['#dlg:not([hidden]) .bx','#menu:not([hidden]) .bx','#aft:not([hidden]) .nb','#panel:not([hidden])'],longOf=()=>{for(const q of LONG){const e=$(q);if(e)return e}return null};
-const topOf=e=>{let y=0;for(let q=e;q&&q!==stage;q=q.offsetParent)y+=q.offsetTop;return y},room=e=>Math.min(0,H-26-(topOf(e)+e.offsetHeight+(e.id=='panel'&&e.querySelector('.sl')?70:0)));
+const topOf=e=>{let y=0;for(let q=e;q&&q!==stage;q=q.offsetParent)y+=q.offsetTop;return y},room=e=>Math.min(0,H-26-(topOf(e)+e.offsetHeight+(e.id=='panel'&&e.querySelector('.sl')&&e.querySelector('.sl').offsetHeight?70:0)));
 function slide(e,y){y=clamp(y,room(e),0);e.scY=y;e.style.translate=y?`0 ${y}px`:'';if(e.id=='panel'){const x=e.querySelector('.x');if(x)x.style.translate=y?`0 ${-y}px`:''}hint(e)}
 function hint(e){const m=e?room(e):0;setMore(!e||!PH||m>-30||(e.scY||0)<m+60)}
 function setMore(h){if(more.hidden!=h)more.hidden=h}
@@ -25,9 +25,9 @@ new MutationObserver(L=>{if(!PH||!L.some(m=>/^(dlg|menu|aft|panel)$/.test(m.targ
 // ---------- 문 닫은 뒤의 장면은 1600x900 그림이라 핸드폰에서는 아래쪽에 맞춰 줄여요 ----------
 const p_after=drawAfter;drawAfter=function(dt){if(!PH)return p_after(dt);const s=Math.min(W/1600,H/900*1.25),st0=g.setTransform.bind(g);g.setTransform(1,0,0,1,0,0);g.fillStyle='#0c0a18';g.fillRect(0,0,cv.width,cv.height);const w=W,h=H;W=1600;H=900;g.setTransform=()=>st0(K*s,0,0,K*s,K*(w-1600*s)/2,K*(h-900*s));try{p_after(dt)}finally{W=w;H=h;delete g.setTransform}};
 // ---------- 처음 하는 사람의 첫 화면: 아직 안 해 본 것은 첫 밤을 시작한 뒤에 보여 줘요 ----------
-const TT0=[...document.querySelectorAll('#title button')],byT=t=>TT0.find(b=>b.textContent.includes(t)),TASTE=[['tU','필살 공격','4단까지 자란 동물 일곱의 필살 공격을 바로 눌러 봐요'],['tS','대표 조합','카피바라와 만두가 함께 쓰는 조합을 구경해요']].map(([id,a,b])=>[$('#'+id),a,b]).concat([[$('#tL'),'골목 구경','오렌지를 넉넉히 받고 골목 술집을 마음껏 꾸며요'],[byT('항구 구경하기'),'항구 구경','오렌지를 넉넉히 받고 항구 술집을 마음껏 꾸며요']]);
+const TT0=[...document.querySelectorAll('#title button')],byT=t=>TT0.find(b=>b.textContent.includes(t)),TASTE=[['tU','필살 공격','4단까지 자란 동물 일곱의 필살 공격을 바로 눌러 봐요'],['tS','대표 조합','카피바라와 만두가 함께 쓰는 조합을 구경해요']].map(([id,a,b])=>[$('#'+id),a,b]).concat([[$('#tE'),'처음 배우기','게임 소개와 첫 밤을 처음부터 차근차근 해 봐요'],[$('#tL'),'골목 구경','오렌지를 넉넉히 받고 골목 술집을 마음껏 꾸며요'],[byT('항구 구경하기'),'항구 구경','오렌지를 넉넉히 받고 항구 술집을 마음껏 꾸며요']]);
 for(const[b]of TASTE)b.classList.add('gone');
-$('#title .sm').insertAdjacentHTML('beforeend','<button id="tT">맛보기</button>');$('#tT').onclick=()=>{Snd.init();trip=getTrip();const L=TASTE.filter((_,i)=>i<3||trip.harbor);box(`<h1>맛보기</h1><p>연습이에요. 저장된 밤은 그대로 있어요</p><div class="taste">${L.map(([,a,b],i)=>`<button data-t="${i}">${a}<small>${b}</small></button>`).join('')}</div>`,[['첫 화면으로',closeD],['기록 옮기기',moveUI]],0);for(const e of document.querySelectorAll('.taste button'))e.onclick=()=>{closeD();L[+e.dataset.t][0].onclick()}};
+$('#title .sm').insertAdjacentHTML('beforeend','<button id="tT">맛보기</button>');$('#tT').onclick=()=>{Snd.init();trip=getTrip();const L=TASTE.filter((_,i)=>i<4||trip.harbor);box(`<h1>맛보기</h1><p>연습이에요. 저장된 밤은 그대로 있어요</p><div class="taste">${L.map(([,a,b],i)=>`<button data-t="${i}">${a}<small>${b}</small></button>`).join('')}</div>`,[['첫 화면으로',closeD],['기록 옮기기',moveUI]],0);for(const e of document.querySelectorAll('.taste button'))e.onclick=()=>{closeD();L[+e.dataset.t][0].onclick()}};
 const p_title=titleUI;titleUI=function(){p_title();const t=getTrip(),none=!t.run&&!t.harbor&&!Object.keys(t.star||{}).length;for(const id of['tH','tM','tG'])$('#'+id).hidden=none;$('#title .post #tR').hidden=none;if(none)$('#title p').textContent='동물 바텐더와 함께 화난 식물에게서 술집을 지켜요';$('#title').classList.toggle('new',none)};
 // 끝난 구경에서 돌아오기: 멈춤 화면에 첫 화면으로 가는 단추
 const p_ui=ui;ui=function(){p_ui();const b=$('#homeB');if(b)b.hidden=!(started&&paused&&!over&&$('#dlg').hidden)};
