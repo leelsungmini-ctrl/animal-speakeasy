@@ -36,7 +36,7 @@ const s_drawE=drawE;drawE=function(e){s_drawE(e);if(!e.el||e.dead||e.jp||!vis(e.
  if(e.el=='fast'){for(let i=0;i<3;i++){g.fillStyle='#ff9ab0';g.beginPath();g.arc(x+(i-1)*22+q*2,y-8-i*9+q,6+i*3,0,7);g.stroke();g.fill()}}
  if(e.bub>0){g.globalAlpha=a*.16;g.fillStyle='#ffd8ea';g.beginPath();g.ellipse(x,e.y-e.h*.5,e.h*.62+q,e.h*.68,0,0,7);g.fill();g.globalAlpha=a*.9;g.strokeStyle='#fff';g.lineWidth=6;g.stroke();g.fillStyle='#fff';g.beginPath();g.ellipse(x-e.h*.28,e.y-e.h*.82,12,7,-.7,0,7);g.fill()}g.restore()};
 // ---------- 별로 열린 부탁과 오늘의 규칙 ----------
-const s_reqJobs=reqJobs;reqJobs=function(j){s_reqJobs(j);if(tw('dry'))j.price*=1.4};
+const s_reqJobs=reqJobs;reqJobs=function(j){s_reqJobs(j);if(tw('dry')||tw('gold'))j.price*=1.4};
 const s_reqSt=reqSt;reqSt=function(f,s,P){s=s_reqSt(f,s,P);if(S.req.solo)s.dmg*=f.t.includes(3)?1.35:.8;return s};
 const s_cheers=cheers;cheers=function(){const r=s_cheers();if(r&&S.req.mend)S.wall=Math.min(wallMax(),S.wall+wallMax()*.15);return r};
 const s_fix=fix;fix=function(){if(S.req.mend)return no('오늘은 건배로만 고쳐요');s_fix()};
@@ -71,13 +71,13 @@ function soloWon(){over=true;Snd.mode('day');Snd.play('win');if(window.BOT)retur
 // ---------- 간판 ----------
 function drawSign(x,y){im('sign',x,y,.78);const q=SIGNS[trip.sign||0];if(!trip.sign||!IMG.sign)return;const m=ART.sign,s=.78,X=x+m[0]*s,Y=y+m[1]*s,w=m[2]*s,h=m[3]*s;rr(X+w*.075,Y+h*.13,w*.85,h*.36,6);g.fillStyle=q.c;g.fill();txt(q.n,X+w/2,Y+h*.315,Math.min(h*.27,w*.72/q.n.length),'#ffe7ae',{flat:1})}
 // ---------- 다음 무리 예고 ----------
-let foreK='';function foreUI(){const F=$('#fore'),D=!over&&!demo&&started&&!S.rich&&(!N||N.clear>0)&&!Pour.active?hourDef():null;F.hidden=!D||!!sel;if(!D)return;F.classList.toggle('low',!$('#coach').hidden);const G0={L:{},R:{},T:{},Tr:{}},add=(g,k,n)=>{G0[g][k]=(G0[g][k]||0)+n};for(const[k,n,s,,,c]of waves(D.w)){const t=/^potato/.test(k),f=(d,n)=>n&&add(t?(d=='R'?'Tr':'T'):c=='sw'?'Tr':d,k=='galleon'?'cane':k,n);if(s=='B'){f('R',Math.ceil(n/2));f('L',n>>1)}else f(s,n)}
+let foreK='';function foreUI(){const F=$('#fore'),D=!over&&!demo&&started&&!S.rich&&(!N||N.clear>0)?hourDef():null;F.hidden=!D||!!sel;if(!D)return;F.classList.toggle('low',!$('#coach').hidden);const G0={L:{},R:{},T:{},Tr:{}},add=(g,k,n)=>{G0[g][k]=(G0[g][k]||0)+n};for(const[k,n,s,,,c]of waves(D.w)){const t=/^potato/.test(k),f=(d,n)=>n&&add(t?(d=='R'?'Tr':'T'):c=='sw'?'Tr':d,k=='galleon'?'cane':k,n);if(s=='B'){f('R',Math.ceil(n/2));f('L',n>>1)}else f(s,n)}
  const nm={L:'왼쪽 거리',T:'왼쪽 땅굴',Tr:TOWN?'물길':'오른쪽 땅굴',R:TOWN?'오른쪽 부두':'오른쪽 거리'},emp=g=>(g=='T'||g=='Tr')&&!S.an.some(f=>pos(f).ty=='t'&&pos(f).side==(g=='T'?-1:1));const h=['L','T','Tr','R'].filter(g=>Object.keys(G0[g]).length).map(g=>`<div class="${emp(g)?'em':''}">${nm[g]}<span>${Object.entries(G0[g]).map(([k,n])=>`<i><img src="${src(k)}" alt="${ENEMY[k].name}">${n}</i>`).join('')}</span>${emp(g)?'<small>지킬 친구가 없어요</small>':''}</div>`).join('')+(S.endless||!$('#coach').hidden?'':`<div>★ ${GOALS[S.night].t}<small>${GOALS[S.night].n()}</small></div>`);if(h!=foreK){foreK=h;F.innerHTML=h}}
 const s_ui=ui;ui=function(){s_ui();foreUI()};
 // ---------- 놓을 자리의 사거리 ----------
 const s_slots=drawSlots;drawSlots=function(){s_slots();if(!started||demo)return;const f=drag&&drag.on&&hov?{k:drag.k||drag.f&&drag.f.k,t:drag.f?drag.f.t:[0,0,0],slot:hov.id,kills:0,hp:1}:sel&&sel.f&&!inside(sel.f)?sel.f:null;if(!f||!f.k||pos(f).ty=='r')return;const p=pos(f),r=st(f).range;if(!r)return;g.save();g.setLineDash([22,16]);g.lineDashOffset=-T*30;g.lineWidth=6;g.strokeStyle='#ffe9a0';g.globalAlpha=.75;g.beginPath();g.arc(p.x,p.y-70,r,0,7);g.stroke();g.globalAlpha=.07;g.fillStyle='#ffe9a0';g.fill();g.restore()};
 // ---------- 전체 보기와 화살표 누르기 ----------
-let wide=null;function wideView(){if(!started||demo||Pour.active)return;if(wide&&cam.tz<=ZMIN+.03){Object.assign(cam,wide);wide=null}else{wide={tx:cam.tx,ty:cam.ty,tz:cam.tz};cam.tz=ZMIN;cam.tx=WW/2;cam.ty=1150}Snd.play('pick')}
+let wide=null;function wideView(){if(!started||demo)return;if(wide&&cam.tz<=ZMIN+.03){Object.assign(cam,wide);wide=null}else{wide={tx:cam.tx,ty:cam.ty,tz:cam.tz};cam.tz=ZMIN;cam.tx=WW/2;cam.ty=1150}Snd.play('pick')}
 function arrowClick(x,y){if(!started||!N)return false;const a=ARR.find(q=>Math.hypot(q[0]-x,q[1]-y)<56);if(!a)return false;const X=ext(1);cam.tx=a[2]>0?X[1]+650:X[0]-650;cam.ty=1230;Snd.play('pick');return true}
 $('#zi').insertAdjacentHTML('beforebegin','<button id="zw" aria-label="전체 보기"></button>');$('#zw').onclick=e=>{e.currentTarget.blur();wideView()};
 addEventListener('keydown',e=>{if((e.key=='f'||e.key=='F'||e.key=='ㄹ')&&started&&!e.repeat)wideView()});
@@ -85,4 +85,4 @@ addEventListener('keydown',e=>{if((e.key=='f'||e.key=='F'||e.key=='ㄹ')&&starte
 $('#tH').insertAdjacentHTML('afterend','<button id="tM">밤 지도</button>');$('#tM').onclick=()=>{Snd.init();mapUI()};
 const s_toT=toTitle;toTitle=function(){texts=[];bub=[];bn=null;zones=[];shots=[];s_toT()};
 const s_title=titleUI;titleUI=function(){s_title();const n=starN(),c=(trip.caps||[]).length;$('#tM').textContent=n?`밤 지도 ★${n}`:'밤 지도';$('#tG').textContent=c?`캡슐 열기 (${c})`:'캡슐';$('#title p').textContent=n?`별 ${n} / 18${trip.endBest?` · 끝없는 새벽 최고 ${trip.endBest}`:''}`:'세 밤을 버티면 밤의 항구로 이사해요'};
-$('#title .sm').prepend($('#tB'),$('#tG'),$('#tP'));
+$('#title .sm').prepend($('#tB'),$('#tG'));

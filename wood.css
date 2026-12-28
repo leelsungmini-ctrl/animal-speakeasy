@@ -49,7 +49,6 @@ button.red,#dlg .row2 button.red,#dlg button.red{background:none;color:#fff;bord
 #ing{left:520px;right:auto;bottom:2px;width:300px;height:104px;background:url(ui/crate.webp) center/cover;gap:0;padding:0 16px;justify-content:space-around}#ing div{width:82px;height:100px}#ing img{position:absolute;left:4px;top:-34px;width:74px;height:74px;filter:drop-shadow(0 4px 0 #0006)}#ing span{left:0;right:0;bottom:22px;text-align:center;font:31px Sign;-webkit-text-stroke-width:8px}
 #fix{--f:.8;right:auto;left:838px;bottom:22px;width:196px;height:82px;padding:0 6px 0 66px;font-size:30px;line-height:1;-webkit-text-stroke-width:8px;border-image-source:url(ui/btng.webp)}#fix::before{content:"";position:absolute;left:0;top:0;width:76px;height:76px;background:url(ui/hammer.webp) center/contain no-repeat}#fix small{font:23px Sign;-webkit-text-stroke-width:6px;margin-top:2px;white-space:nowrap}#fix img{height:27px;margin:0 1px 0 4px;vertical-align:-5px}
 #go{--f:1;right:28px;bottom:30px;width:270px;height:96px;font-size:42px;-webkit-text-stroke-width:10px}#go.red{border-image-source:url(ui/btno.webp)}#go small{font-size:23px}
-#tubB{--f:.75;right:40px;bottom:152px;width:246px;height:64px;font-size:30px;background:none}
 #beamB{--f:.7;bottom:190px;background:none;font-size:24px}
 #toast,#toast.ready{right:24px;bottom:-6px;width:280px;height:250px;border:0;border-image:none;background:url(ui/mug0.webp) 0 0/280px 250px no-repeat;overflow:visible;box-shadow:none;--k:0;transform-origin:42% 100%}
 #toast i{background:url(ui/mug1.webp) 0 0/280px 250px no-repeat;transform:none;transition:clip-path .2s linear;clip-path:inset(calc(232px - 172px*var(--k)) 0 0 0)}
@@ -107,7 +106,6 @@ button.red,#dlg .row2 button.red,#dlg button.red{background:none;color:#fff;bord
 /* 술 따르기 연습 */
 #menu .bx{width:1480px;padding:16px 44px 30px;margin-top:50px}#menu .x{right:-6px;top:-34px}#menu p{font-size:28px}#menu button{--f:.8;-webkit-text-stroke-width:7px}#menu .row{gap:26px}#menu .row button{font-size:29px;padding:18px 4px}#menu [data-a]{font-size:42px}#menu [data-a] small{font-size:25px}
 .shelf{gap:20px 24px}#menu .shelf button{--f:.6;-webkit-text-stroke:0;font-size:24px;color:var(--dk);padding:4px 6px 8px}.shelf small{font:21px/1 Body!important;color:#7a4a24;-webkit-text-stroke:0!important}.shelf button:disabled small{color:#d8b88a}#menu .shelf button:disabled{color:#e8cfa4;opacity:1}
-#pour button{--f:.7;font-size:27px}
 /* ---- 문 닫은 뒤, 단골 수첩 ---- */
 #aft.list h1{font:70px Sign;color:var(--gold);-webkit-text-stroke-width:16px}#aft.list p{font:30px Sign}
 .who{gap:36px;left:44px;right:44px;bottom:100px}.who button{--f:.75;font:26px/1.1 Body;background:none;color:var(--dk)}.who b{font-size:33px;color:var(--wine)}#aft .quit,.skip{--f:.65;background:none;color:var(--cream)}

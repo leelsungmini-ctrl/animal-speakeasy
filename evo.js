@@ -43,7 +43,7 @@ const onMap=e=>!e.dead&&!e.fall&&e.x>-20&&e.x<WW+20&&(!TOWN||e.k!='boat');
 function ultAim(f){const p=pos(f),lv=p.ty=='t'?'t':'g',L=en.filter(e=>onMap(e)&&seen(e,p)&&(f.k=='ele'||lane(e)==lv)),R=L.filter(e=>e.x>p.x),Q=L.filter(e=>e.x<=p.x),v=a=>a.reduce((s,e)=>s+1+(isBig(e)?4:0),0);
  if(['duck','cat','capy'].includes(f.k))return{n:L.length,v:v(L),s:v(R)>=v(Q)?1:-1};const s=v(R)>=v(Q)?1:-1;return{n:(s>0?R:Q).length,v:v(s>0?R:Q),s}}
 const canUlt=f=>!inside(f)&&!f.ko&&!f.mv&&!f.fly&&f.stun<=0&&!(f.away>0);
-function ultFire(k){if(!inNight()||paused||Pour.active)return false;const all=S.an.filter(f=>f.k==k&&ultOf(f));if(!all.length)return false;const U=ULT[k],rd=all.filter(f=>(f.u||0)>=1);
+function ultFire(k){if(!inNight()||paused)return false;const all=S.an.filter(f=>f.k==k&&ultOf(f));if(!all.length)return false;const U=ULT[k],rd=all.filter(f=>(f.u||0)>=1);
  if(!rd.length){no(`${Math.ceil((1-Math.max(...all.map(f=>f.u||0)))*U.cd)}초 뒤에 쓸 수 있어요`);return false}
  const ok=rd.filter(canUlt);if(!ok.length){no(rd.every(inside)?'술집 밖에 있어야 쓸 수 있어요':'지금은 움직일 수 없어요');return false}
  const L=ok.map(f=>[f,ultAim(f)]).sort((a,b)=>b[1].v-a[1].v);if(!L[0][1].n){no('적이 보이면 쓸 수 있어요');return false}
@@ -81,7 +81,7 @@ const e_drawZones=drawZones;drawZones=function(){e_drawZones();for(const z of zo
  if(z.k=='breath'){const r=Math.min(1,z.t/.35)*1250,a=Math.min(1,(1-u)*5);g.globalAlpha=a;g.translate(z.x,z.y);g.rotate(z.s*Math.atan2(z.y0-70-z.y,1250));g.scale(z.s,1);for(const[k,c]of[[1.12,INK],[1,'#e8441a'],[.72,'#ff9a1e'],[.4,'#fff0a0']]){const w=135*k*a+Math.sin(T*34+k*9)*7,R=r*(k>1?1.01:.7+.3*k);g.fillStyle=c;g.beginPath();g.moveTo(-10,0);g.bezierCurveTo(R*.3,-26*k-10,R*.62,-w*1.05,R*.93,-w*.8);g.quadraticCurveTo(R*1.07,-w*.3,R*.96,0);g.quadraticCurveTo(R*1.09,w*.4,R*.9,w*.85);g.bezierCurveTo(R*.6,w,R*.3,26*k+10,-10,0);g.fill()}}
  g.restore();if(z.k=='winter')WIN=Math.min(1,z.t*5,(1-u)*3)}};
 let WIN=0;
-const e_drawBanner=drawBanner;drawBanner=function(){if(WIN>0){g.save();const q=g.createRadialGradient(W/2,H/2,330,W/2,H/2,960);q.addColorStop(0,'#bfefff00');q.addColorStop(1,'#d8f8ff');g.globalAlpha=WIN*.75;g.fillStyle=q;g.fillRect(0,0,W,H);g.globalAlpha=WIN;g.fillStyle='#fff';for(let i=0;i<70;i++){const x=(i*233+T*(60+i%5*30))%1660-30,y=(i*137+T*(120+i%7*36))%940-20;g.beginPath();g.arc(x,y,3+i%4*1.6,0,7);g.fill()}g.restore();WIN=0}
+const e_drawBanner=drawBanner;drawBanner=function(){if(WIN>0){g.save();const q=g.createRadialGradient(W/2,H/2,330,W/2,H/2,960);q.addColorStop(0,'#bfefff00');q.addColorStop(1,'#d8f8ff');g.globalAlpha=WIN*.75;g.fillStyle=q;g.fillRect(0,0,W,H);g.globalAlpha=WIN;g.fillStyle='#fff';for(let i=0;i<70;i++){const x=(i*233+T*(60+i%5*30))%(W+60)-30,y=(i*137+T*(120+i%7*36))%(H+40)-20;g.beginPath();g.arc(x,y,3+i%4*1.6,0,7);g.fill()}g.restore();WIN=0}
  e_drawBanner()};
 const e_drawA=drawA;drawA=function(f){if(f.away>0)return;const h=f.hop;if(!h)return e_drawA(f);const u=h.t/h.max;g.save();g.translate(0,-(pos(f).ty=='t'?50:330)*Math.sin(Math.min(1,u)*3.14));e_drawA(f);g.restore()};
 // ---------- 단추: 술과 건배 잔 사이. 같은 동물은 단추 하나로 묶고 준비된 수를 보여 줘요 ----------
@@ -90,7 +90,7 @@ const ultKinds=()=>{const o=[];for(const f of S.an)if(ultOf(f)&&!o.includes(f.k)
 function ultUI(){const on=started&&S&&!demo&&!over&&N,L=on?ultKinds():[];UB.hidden=!L.length;const key=L.map(k=>k+(jobOn(k)?'j':'')).join();if(key!=ubKey){ubKey=key;UB.innerHTML=L.map((k,i)=>`<button data-u="${k}" aria-label="${ULT[k].name}"><canvas width="200" height="176"></canvas><u></u><em></em><b>${ULT[k].name}</b><i></i><kbd>${i<6?i+4:''}</kbd></button>`).join('');for(const b of UB.children){const k=b.dataset.u,t=[0,0,0];t[ULT[k].p]=3;thumb(b.querySelector('canvas'),k,t);b.onclick=()=>{b.blur();ultFire(k)}}}
  for(const b of UB.children){const k=b.dataset.u,A=S.an.filter(f=>f.k==k&&ultOf(f)),r=A.filter(f=>(f.u||0)>=1&&!inside(f)&&!f.ko),m=Math.max(...A.map(f=>f.u||0)),out=A.some(f=>!inside(f)),rdy=r.length>0;b.classList.toggle('ready',rdy&&!!inNight());b.classList.toggle('wait',!rdy);b.querySelector('u').style.setProperty('--p',rdy?0:1-Math.min(1,m));set(b.querySelector('em'),rdy?'':!out?'안에 있음':m>=1?'쉬는 중':Math.ceil((1-m)*ULT[k].cd));set(b.querySelector('i'),A.length>1?`${r.length}/${A.length}`:'')}}
 const e_ui=ui;ui=function(){e_ui();if(S&&started)ultUI()};
-addEventListener('keydown',e=>{const i=+e.key-4;if(i>=0&&started&&S&&!e.repeat&&!paused&&!Pour.active&&!over&&!demo&&$('#dlg').hidden){const k=ultKinds()[i];if(k)ultFire(k)}});
+addEventListener('keydown',e=>{const i=+e.key-4;if(i>=0&&started&&S&&!e.repeat&&!paused&&!over&&!demo&&$('#dlg').hidden){const k=ultKinds()[i];if(k)ultFire(k)}});
 // ---------- 정보판 ----------
 const e_panel=panel;panel=function(){e_panel();if(!sel||!sel.f)return;const f=sel.f,U=ULT[f.k],P=$('#panel'),c=n4();[...P.querySelectorAll('.path')].forEach((e,i)=>{const n=f.t[i],s=e.querySelector('button small');if(s){s.textContent=(n+2)+'단 진화';e.querySelector('button').classList.toggle('k4',upCost(f,i)>999)}if(U&&U.p==i){const d=document.createElement('div');d.className='ul';d.innerHTML=`<b>${n==3?'':'4단 '}필살</b> ${U.name}: ${U.d}`;e.querySelector('.ds').after(d)}if(n==2&&!canUp(f,i)&&c){const d=document.createElement('div');d.className='up4';d.textContent=`4단이 ${c}마리라 ${Math.round(c*STEP4*100)}% 비싸요`;e.querySelector('.ds').after(d)}})};
 // 떨어지는 샴페인 병

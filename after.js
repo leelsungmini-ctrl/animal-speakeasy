@@ -13,7 +13,6 @@ const a_served=served;served=function(id,k,pm){const q=S.guests[id],n=q?q.n:0;a_
 const a_cheers=cheers;cheers=function(){const r=a_cheers();if(r)S.st.cheer=(S.st.cheer||0)+1;return r};
 const a_next=nextGuest;nextGuest=function(){const r=stOf().res;if(r!=null&&N&&!Object.values(S.guests).some(q=>q.m==r&&!q.out)&&(!N.resv||Math.random()<.2)){N.resv=1;return r}return a_next()};
 const a_guestIn=guestIn;guestIn=function(){a_guestIn();const H=new Set(Object.values(S.guests).filter(q=>!q.out).map(q=>q.m));if(H.has(0)&&H.has(3))S.st.pair03=1;if(H.has(1)&&H.has(4))S.st.pair14=1};
-const a_order=Pour.order;Pour.order=function(o){const d=o.onDone;return a_order.call(Pour,{...o,onDone:r=>{if(started&&S&&N&&!r.auto)S.st.poured=1;d(r)}})};
 // 밤이 끝나거나 술집이 무너졌을 때 여행 저장에 더해요. 같은 밤을 다시 해도 잔을 두 번 세지 않아요
 function commitStory(win){const s=stOf();if(!s.open||s.open.id!=S.nid)s.open={id:S.nid,cup:{}};for(const m in S.cup){const d=S.cup[m]-(s.open.cup[m]||0);if(d>0){s.cup['g'+m]=(s.cup['g'+m]||0)+d;s.open.cup[m]=S.cup[m]}}
  for(const id of IDS){const C=nextCh(id),k=id+'.'+chOf(id);if(C&&C.need&&!C.any&&!s.deed[k]&&(win||!C.win)&&okNow(C))s.deed[k]=1}

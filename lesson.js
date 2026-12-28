@@ -66,7 +66,7 @@ function handStep(){const E=$('#hand'),s=tipF&&S&&started?{hand:()=>[elAt('#fix'
 // ---------- 다른 파일의 함수를 감싸서, 아직 안 배운 것을 숨겨요 ----------
 const l_update=update;update=function(dt){if(!window.BOT)Lesson.step();if(!window.BOT&&Lesson.hold)return;if(!window.BOT)tipStep(dt);l_update(dt)};
 const l_render=render;render=function(){l_render();handStep()};
-const l_ui=ui;ui=function(){l_ui();if(!S||!started)return;const H0=$('#hud'),on=Lesson.on,s=on&&!Intro.open&&LES[S.les];for(const k in OPEN)H0.classList.toggle('no-'+k,Lesson.hides(k));H0.classList.toggle('lesson',!!s);if(S.les!=null){$('#tubB').hidden=true;for(const d of $('#fore').children)if(d.textContent[0]=='★')d.hidden=true}
+const l_ui=ui;ui=function(){l_ui();if(!S||!started)return;const H0=$('#hud'),on=Lesson.on,s=on&&!Intro.open&&LES[S.les];for(const k in OPEN)H0.classList.toggle('no-'+k,Lesson.hides(k));H0.classList.toggle('lesson',!!s);if(S.les!=null){for(const d of $('#fore').children)if(d.textContent[0]=='★')d.hidden=true}
  if(s){if(!(s.go&&L0&&L0.live))$('#go').hidden=true;const L=L0&&L0.live&&s.shop;H0.classList.toggle('no-shop',!L&&S.les<9);if(L)for(const e of document.querySelectorAll('.fc'))e.hidden=!L.includes(e.dataset.k);if(L0&&L0.live&&LTEXT[s.id].d2)set($('#lesson em'),LTEXT[s.id][s.d2()?'d2':'d'])}
  $('#lesson').classList.toggle('away',!!sel&&PH||paused)};
 const l_panel=panel;panel=function(){if(sel&&S.les!=null&&(sel.f&&Lesson.hides('friend')||!sel.f&&Lesson.hides('room')))sel=null;l_panel()};
@@ -77,7 +77,7 @@ const l_throw=throwDrink;throwDrink=function(...a){l_throw(...a);if(L0)L0.thrown
 const l_coach=coach;coach=function(n){if(S.les!=null&&!window.BOT){S.coach=S.les<7?3.5:9;$('#coach').hidden=true;return}l_coach(n)};
 const l_guest=guestIn;guestIn=function(){if(S.les!=null&&S.les<5)return;l_guest()};const l_next=nextGuest;nextGuest=function(){return S.les!=null?Math.random()*3|0:l_next()};
 const l_meet=meet;meet=function(m){if(!Lesson.on||window.BOT)l_meet(m)};
-const l_gold=goldOrder;goldOrder=function(){if(S.les==null)l_gold()};const l_ask=askReq;askReq=function(){if(S.les!=null){S.due=0;return}l_ask()};
+const l_ask=askReq;askReq=function(){if(S.les!=null){S.due=0;return}l_ask()};
 const l_begin=begin;begin=function(...a){L0=tipF=null;$('#lesson').hidden=$('#hand').hidden=true;l_begin(...a);if(help&&S&&S.night==0&&S.hour>0){S.wall=wallMax();S.coins+=120;S.ing.wood+=3;ui()}help=0};
 const l_banner=banner;banner=function(a,b,o){if(S&&S.les!=null&&S.les<LES.length&&!cut&&!/완성|끊었/.test(a+b))return;l_banner(a,b,o)};
 const l_pause=toTitle;toTitle=function(){L0=tipF=null;l_pause()};
@@ -86,7 +86,7 @@ const l_meet2=meet2;meet2=function(k){if(S.les==null)l_meet2(k)};
 function firstNight(){L0=null;S.les=0;S.coach=3.5;S.found.cheer=1;bn=null;$('#coach').hidden=true;camHome();if(!S.rich)save();ui();panel()}
 const l_newTrip=newTrip;newTrip=function(){trip=getTrip();if(trip.duck||window.BOT)return l_newTrip();Intro.play(()=>{l_newTrip();firstNight()})};
 function learnAgain(){Intro.play(()=>{const s=fresh();s.rich=true;s.coach=9;begin(s,{rich:1});starters();jobs();S.wall=wallMax();firstNight()})}
-const l_title=titleUI;titleUI=function(){l_title();const nw=$('#title').classList.contains('new');$('#tB').hidden=$('#tP').hidden=nw};
+const l_title=titleUI;titleUI=function(){l_title();const nw=$('#title').classList.contains('new');$('#tB').hidden=nw};
 $('#tE').onclick=()=>{Snd.init();learnAgain()};
 // 첫 밤에 진 사람: 질 때마다 적이 조금씩 약해져서, 같은 시간에 갇히지 않아요
 const l_heat=heatMul;heatMul=()=>l_heat()*(S&&S.night==0&&!S.solo&&!S.rich&&!window.BOT?(S.les!=null&&S.hour>2?.88:1)*Math.max(.5,.78**((trip.run||{}).lose0||0)):1);

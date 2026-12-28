@@ -1,0 +1,8 @@
+/* 난이도 고르기, 오늘 열리는 것 */
+#easeB{--f:.7;z-index:5;position:absolute;left:50%;top:548px;transform:translateX(-50%);width:260px;font-size:26px;padding:9px 20px}.ph #easeB{top:505px;width:300px;font-size:32px}.ph.low #easeB{top:452px}
+#dlg .ez{display:grid;grid-template-columns:repeat(2,300px);justify-content:center;gap:28px}#dlg .ez button{width:300px}#dlg .ez canvas{width:150px;height:150px;display:block;margin:0 auto 4px}#dlg .ez em{font-style:normal}#dlg .ez .on{border-image-source:url(ui/cardon.webp)}
+.ph.low #dlg .ez canvas{width:96px;height:96px}.ph.low #dlg .ez+p{display:none}
+#dlg .newS{display:flex;gap:12px;align-items:center;justify-content:center;margin:4px auto}#dlg .newS img{width:52px;height:48px;object-fit:contain}#dlg .newS b{font-size:28px;font-weight:400}#dlg .newS span{font-size:26px}
+/* 긴 밤 이름이 간판을 넘지 않게, 아래 단추는 동물 그림 앞에 */
+#title .post #tC.long{font-size:34px;letter-spacing:-1px}
+#title{isolation:isolate}#title .sm{position:absolute;z-index:3}

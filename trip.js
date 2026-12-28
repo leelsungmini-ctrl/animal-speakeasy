@@ -31,8 +31,8 @@ function askReq(){const o=S.offer||(S.offer=deal());if(!o.length){S.offer=null;S
  box(`<h1>단골의 부탁</h1><p>하나를 들어주면 오늘 밤의 규칙이 바뀌어요</p><div class="reqs">${o.map(k=>`<button data-r="${k}"><img src="${src('man'+REQS[k].m)}" alt="">${REQS[k].name}<span>${REQS[k].up}</span><em>대신 ${REQS[k].dn}</em></button>`).join('')}</div>`,[['오늘은 사양할게요',()=>takeReq(null)]]);$('#dlg .bx>div:last-child button').className='';
  for(const b of document.querySelectorAll('.reqs button'))b.onclick=()=>takeReq(b.dataset.r)}
 function takeReq(k){const u=S.wall/wallMax();if(!window.BOT&&trip.run)trip.run.seen=[...(trip.run.seen||[]),...(S.offer||[])].slice(-9);S.offer=null;S.due=0;if(k){S.req[k]=1;(S.log[S.night]=S.log[S.night]||{team:S.team,req:[]}).req.push(k);if(k=='debt')S.coins+=280;for(const id in S.guests)S.guests[id].want=wantOf(S.guests[id].want);S.wall=u*wallMax();banner(REQS[k].name,REQS[k].up,{t:2.6});Snd.play('combo')}jobs();save();if(!window.BOT){closeD();paused=false}ui();panel()}
-const wallK=()=>S?(S.req.rich?.5:1)*(S.req.fire?.7:1)*(S.heat>4?.8:1):1;
-const canBrew=k=>!(k=='whiskey'&&S.req.beer||k=='beer'&&S.req.wine),ingOf=(k,v)=>k=='wine'&&S.req.wine?1:v;
+const wallK=()=>S?(S.req.rich?.5:1)*(S.req.fire?.7:1)*(S.heat>4?.8:1)*wallC():1;
+const canBrew=k=>true,ingOf=(k,v)=>k=='wine'&&S.req.wine?1:v;
 // 손님은 지금 빚을 수 있는 술만 시켜요
 function wantOf(d){if(S.night<1&&S.hour<1&&d=='whiskey')d='beer';return canBrew(d)||S.stock[d]>0?d:d=='beer'?'wine':'beer'}
 function reqJobs(j){const q=S.req;if(q.rich)j.price*=2;if(q.cheers)j.price*=.7}

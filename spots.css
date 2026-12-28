@@ -1,0 +1,20 @@
+/* 자리 짓기 단추와 판 */
+#spotB{position:absolute;left:22px;top:404px;width:148px;height:150px;padding:0;border:0;border-image:none;background:url(ui/dark.webp) center 0/132px 126px no-repeat;z-index:4}
+#spotB[hidden]{display:none}#spotB img{position:absolute;left:24px;top:10px;width:100px;height:100px;object-fit:contain}#spotB b{position:absolute;left:0;bottom:2px;width:148px;height:46px;background:url(ui/plank2.webp) center/100% 100% no-repeat;font:normal 25px/40px Sign;color:var(--cream);-webkit-text-stroke:7px var(--ink);paint-order:stroke;text-align:center;white-space:nowrap}#spotB:hover img{transform:scale(1.07)}#spotB:active{transform:translateY(4px)}
+.lesson #spotB,.demo #spotB{display:none}
+#hud.picking #shop,#hud.picking #tray,#hud.picking #go,#hud.picking #ults,#hud.picking #toast,#hud.picking #fix{visibility:hidden}
+#pickT{position:absolute;left:50%;bottom:46px;transform:translateX(-50%);padding:14px 44px 18px;font-size:36px;white-space:nowrap;color:var(--gold);-webkit-text-stroke:8px var(--ink);paint-order:stroke;background:url(ui/plank2.webp) center/100% 100% no-repeat;pointer-events:none}#pickT[hidden]{display:none}
+#panel.spp{width:640px}#panel.spp .sps{grid-template-columns:repeat(6,1fr);gap:22px 20px}#panel.spp .sps button{grid-column:span 2}#panel.spp .sps button:nth-child(n+4){grid-column:span 3}#panel.spp .jks{grid-template-columns:1fr 1fr}
+#panel.spp .rooms button{text-align:center;padding:6px 6px 8px;position:relative}#panel.spp .rooms img{border:0;border-radius:0;width:auto;height:104px;margin:0 auto;object-fit:contain}#panel.spp .rooms span{display:block;font-size:28px;line-height:1.1}#panel.spp .rooms small{font-size:20px;line-height:1.16;min-height:46px;word-break:keep-all;margin-top:2px}
+#panel.spp .cs{display:flex;align-items:center;justify-content:center;gap:4px;font-weight:400;font-size:25px;margin-top:4px}#panel.spp .rooms .cs img,#panel.spp .cs img{height:28px;width:28px;margin:0}#panel.spp .cs img+img,#panel.spp .cs img:last-of-type{margin-left:8px}
+#panel.spp .jks button{display:grid;grid-template-columns:92px 1fr;text-align:left;align-items:center;column-gap:8px}#panel.spp .jks img{height:84px;width:88px;grid-row:1/3}#panel.spp .jks span{align-self:end}#panel.spp .jks small{align-self:start;min-height:0}#panel.spp .jks .on{outline:6px solid var(--gold);border-radius:14px}
+#panel.spp .jt{font-size:28px;margin:22px 8px 0;color:var(--gold)}#panel.spp .jt i{font-style:normal;font-size:21px;color:#ffe9c0;margin-left:10px}
+#panel .one1{display:flex;gap:16px;align-items:center;margin:14px 6px}#panel .one1>img{width:190px;height:180px;object-fit:contain}#panel .jn{display:flex;align-items:center;gap:8px}#panel .jn img{width:52px;height:52px;object-fit:contain}
+#hud:has(#panel.spp:not([hidden])) #ults{right:690px}
+/* 핸드폰 */
+.ph #spotB{left:14px;top:300px;transform:scale(.86);transform-origin:0 0}.ph.low #spotB{top:270px;transform:scale(.7)}
+.ph #panel.spp{width:900px;top:78px}.ph #panel.spp .sps{grid-template-columns:repeat(5,1fr);gap:14px}.ph #panel.spp .sps button:nth-child(n){grid-column:auto}.ph #panel.spp .sps img{height:74px}.ph #panel.spp .rooms span{font-size:27px}.ph #panel.spp .rooms small{font-size:22px;line-height:1.12;min-height:96px}.ph #panel.spp .jt{margin-top:14px}.ph #panel.spp .jks small{min-height:0}.ph #panel.spp .jks img{height:66px}
+#panel .sb2{display:flex;gap:26px;justify-content:center;margin:4px 0 6px}#panel .sb2 button{font-size:25px;padding:8px 20px 10px}.ph #panel .sb2 button{font-size:32px}
+/* 핸드폰에서는 설명 카드를 한 번에 하나만 보여 줘요 */
+.ph #hud:has(#vcard:not([hidden])) #gcard{display:none}.ph :is(#vcard,#vcard.low){left:18px;top:272px;width:620px}.ph.low :is(#vcard,#vcard.low){left:290px;top:166px}
+body:has(#dlg:not([hidden])) #spotB,body:has(#menu:not([hidden])) #spotB{visibility:hidden}
