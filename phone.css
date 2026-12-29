@@ -32,7 +32,7 @@
 /* 정보판 */
 .ph #panel{top:92px;right:22px;width:680px}.ph #panel .x{width:88px;height:92px;right:-12px;top:-30px}
 .ph #panel .hd{min-height:92px}.ph #panel .hd canvas{width:124px;height:124px;margin:-36px 0 -6px}
-.ph #panel p{font-size:28px}.ph .path{grid-template-columns:92px 1fr 150px;margin-top:20px;min-height:100px}.ph .path canvas{width:92px;height:92px}.ph .path .nm{font-size:32px}.ph .path .ds{font-size:27px;line-height:1.12}.ph .path .ul,.ph .path .up4{font-size:26px}
+.ph #panel p{font-size:28px}.ph .path{grid-template-columns:92px 1fr 150px;margin-top:20px;min-height:100px}.ph .path canvas{width:92px;height:92px}.ph .path .nm{font-size:32px}.ph .path .ds{font-size:27px;line-height:1.22}.ph .path .ul,.ph .path .up4{font-size:26px}
 .ph .path button{height:92px;font-size:40px}.ph .path button small{font-size:25px}.ph .path button.k4{font-size:33px}
 .ph .fav{grid-template-columns:104px 1fr 1fr 1fr}.ph .fav>span{font-size:25px}.ph .fav button{height:78px;font-size:25px}.ph .sl button,.ph #dropb{font-size:28px;padding:10px 22px}
 .ph .rooms button{font-size:31px}.ph .rooms small{font-size:27px}.ph #panel:not(:has(.hd))>h2{max-width:520px}

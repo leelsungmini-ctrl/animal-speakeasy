@@ -1,0 +1,10 @@
+/* v23: 동물 창의 두 줄, 떼 표시, 떠나보내기, 글꼴 고르기 */
+#panel .hd{flex-wrap:wrap;padding-bottom:8px}#panel .hd p.io{flex:0 0 100%;display:flex;flex-direction:column;gap:4px;font-size:24px;line-height:1.22;margin:0}#panel .hd canvas{width:104px;height:104px;margin:-22px 0 -8px}
+.io span{display:block;padding-left:44px;position:relative;opacity:.62;word-break:keep-all}.io span.on,.io .ws,.io .fk3{opacity:1}
+.io b{position:absolute;left:0;top:1px;width:36px;text-align:center;font:20px/27px Sign;border-radius:9px;background:#5a3418;color:#fff0cc;-webkit-text-stroke:0}.io .on b{background:#2f8a3a;color:#fff}
+.io .ws{color:var(--gold)}.io .fk3{padding-left:64px;color:#ffcf8a}.io .fk3 b{width:56px;background:#b8541a;color:#fff}
+.ph #panel .hd p.io{font-size:27px}.ph .io b{font-size:23px;line-height:31px;width:40px}.ph .io span{padding-left:49px}.ph .io .fk3{padding-left:72px}.ph .io .fk3 b{width:64px}
+.fc .fk{position:absolute;right:20px;top:36px;z-index:2;font:18px/1.22 Sign;color:#ffb43a;-webkit-text-stroke:5px var(--ink);paint-order:stroke;white-space:nowrap}.ph .fc .fk{font-size:22px;right:16px}
+#tcard .fk2{color:#8a3a10;margin-top:4px}
+.sl button.red{border-image-source:url(ui/btnr.webp)}
+.ph #panel .hd{position:relative}.ph #panel .hd .sl{left:auto;right:14px;top:auto;bottom:10px;margin:0!important}.ph .hd .sl button{--f:.45;font-size:23px;padding:7px 14px 9px}.ph .io span:last-child{padding-right:205px}

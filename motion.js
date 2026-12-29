@@ -4,7 +4,7 @@ const MO=(()=>{
 const D2R=Math.PI/180,R={},LS={},FORMS=[];for(const k in EVOART)for(const b of'abc')for(const n of[1,2,3])if(MOVES[`${k}_${b}${n}`])FORMS.push(`evo_${k}_${b}${n}`);const isForm=new Set(FORMS);
 // ---------- 부위 그림 받기 ----------
 window.motionPack=(id,o,url)=>{const i=new Image();i.onload=()=>{build(id,o,i)};i.onerror=()=>{LS[id]=null};i.src=url};
-const VER='1';
+const VER='2';
 function need(id){id=id.replace('evo_','');if(R[id])return R[id];if(!isForm.has('evo_'+id))return null;const q=LS[id];if(q===1||q&&q>performance.now())return null;LS[id]=1;const s=document.createElement('script');s.src=`m/${id}.js?v=${VER}`;s.onload=()=>s.remove();s.onerror=()=>{s.remove();LS[id]=performance.now()+8000};document.head.append(s);return null}
 // ---------- 몸짓 글 읽기 ----------
 // '이름:각도,x,y,sx,sy' 를 띄어쓰기로 이어 써요. 이름 끝의 *는 그 이름으로 시작하는 뼈 전부, 각도의 10+4는 뒤로 갈수록 4도씩 더.

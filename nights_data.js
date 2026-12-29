@@ -163,6 +163,6 @@ const PROPS={crates:{name:'술통 더미',d:'높은 자리라 멀리 쏴요'},fi
 // 별을 모으면 거는 간판도 늘어요
 SIGNS.push({n:'꽃집',c:'#8a3a6a',w:'별 24개',ok:()=>starN()>=24},{n:'만두 가게',c:'#7a4a20',w:'별 30개',ok:()=>starN()>=30},{n:'기상청',c:'#2a6a8a',w:'별 36개',ok:()=>starN()>=36},{n:'별 박물관',c:'#3a2a6a',w:'별 42개',ok:()=>starN()>=42});
 // 4단 한 마리마다 다음 4단이 비싸지는 비율. 여행은 일곱 밤이라 천천히 늘게, 한 밤 도전은 예전 값 그대로
-const STEP7=.8,step4=()=>S&&(S.solo||S.rich||TOWN>1)?STEP4:STEP7;
+const STEP7=.8;let step4=()=>S&&(S.solo||S.rich||TOWN>1)?STEP4:STEP7;
 // 새 밤의 기본 힘 (0~5번은 feedback.js의 FB.hard에 있는 값 그대로). 한 밤 도전에도 곱해져요
 const HARD7={3:.92,6:1.2,7:1.35,8:1.45,9:1.5,10:1.3,11:1.6,12:1.65,13:1.7};

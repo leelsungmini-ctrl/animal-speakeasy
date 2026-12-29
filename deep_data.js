@@ -1,7 +1,7 @@
 // 땅속 동네의 숫자와 글. 규칙은 deep.js, 악당은 deep_foes.js, 새 동물은 deep_pets.js, 그리기와 단추는 deep_ui.js에 있어요.
 // ---------- 동네 ----------
 TOWNS[3]={WW:4400,NC:2,NF:3,CX:2200,LAMPS:[],NS:4,NT:3,ZMIN:.27,TOPY:120,COLS:[0,1]};
-STMAX[3]=760;FB.see[3]=3950;FB.zoom[3]=[.34,.5];
+STMAX[3]=760;
 const DEEPN=[30,31,32,33,34,35,36]; // 땅속의 밤 번호
 HOODSET[3]={name:'땅속 동네',nights:DEEPN,rooms:{'0,1':'lounge','1,1':'bar','1,-1':'brew'},run:{},move:'술집을 줄에 매달아 땅속 깊이 내려요. 친구들은 함께 가고, 굴 속에 새로 지어요',end:'땅속을 지켜 냈어요!',
  enter(){trip.deep=1;trip.deepG=trip.deepG||{};if(!trip.deepG.in&&deepLeft()){trip.deepG.in=1;trip.caps=[...(trip.caps||[]),'deep']}}};

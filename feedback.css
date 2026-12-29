@@ -10,11 +10,11 @@
 #stage #fore>div{flex:none;max-width:340px;word-break:keep-all}#stage #fore span{flex-wrap:wrap;row-gap:2px}#stage #fore i{flex:none;overflow:hidden}#stage #fore i img{flex:none;font-size:0}
 .pc #fore img{height:46px}
 /* 단축키 */
-kbd{font:20px/1 Sign;color:var(--cream);-webkit-text-stroke:6px var(--ink);paint-order:stroke}
+kbd{font:20px/1.22 Sign;color:var(--cream);-webkit-text-stroke:6px var(--ink);paint-order:stroke}
 .pc #ults kbd{min-width:32px;padding:4px 6px 6px;text-align:center;border-radius:9px;background:#fff3d6;color:var(--dk);-webkit-text-stroke:0;border:4px solid var(--ink);font-size:22px}
 .dr kbd{position:absolute;left:0;bottom:-4px;min-width:32px;padding:4px 6px 6px;text-align:center;border-radius:9px;background:#fff3d6;color:var(--dk);-webkit-text-stroke:0;border:4px solid var(--ink);font-size:22px;pointer-events:none;z-index:1}.ph .dr kbd,.lesson .dr kbd,.demo .dr kbd{display:none}@media(pointer:coarse){.dr kbd{display:none}}
 #keyH{--f:.72;position:absolute;left:50%;bottom:128px;transform:translateX(-50%);z-index:5;width:980px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px 30px;padding:14px 26px 20px;pointer-events:none;border:1px solid transparent;border-image:url(ui/plank2.webp) 60 88 fill/calc(30px*var(--f)) calc(44px*var(--f))/calc(12px*var(--f)) calc(20px*var(--f)) calc(24px*var(--f))}#keyH[hidden]{display:none}
-#keyH div{display:flex;align-items:center;gap:6px;color:#fff0cc;font:27px/1 Body;-webkit-text-stroke:5px var(--dk);paint-order:stroke;white-space:nowrap}#keyH kbd{min-width:38px;padding:6px 9px 8px;text-align:center;border-radius:10px;background:#fff3d6;color:var(--dk);-webkit-text-stroke:0;border:4px solid var(--ink);box-shadow:0 4px 0 var(--ink)}#keyH span{margin-left:3px}
+#keyH div{display:flex;align-items:center;gap:6px;color:#fff0cc;font:27px/1.22 Body;-webkit-text-stroke:5px var(--dk);paint-order:stroke;white-space:nowrap}#keyH kbd{min-width:38px;padding:6px 9px 8px;text-align:center;border-radius:10px;background:#fff3d6;color:var(--dk);-webkit-text-stroke:0;border:4px solid var(--ink);box-shadow:0 4px 0 var(--ink)}#keyH span{margin-left:3px}
 /* 자리 짓기 배우기: 판이 열려 있는 동안 핸드폰의 안내판은 왼쪽으로 좁게 비켜요 */
 .ph #hud:has(#panel.spp:not([hidden])) #lesson.spl{left:calc(14px + var(--il,0px));width:270px;top:236px;padding:14px 10px 16px}.ph #hud:has(#panel.spp:not([hidden])) #lesson.spl :is(canvas,span){display:none}.ph #hud:has(#panel.spp:not([hidden])) #lesson.spl button{right:-4px;top:-46px}
 /* 새 소식 여섯 장: 세 장씩 두 줄 */

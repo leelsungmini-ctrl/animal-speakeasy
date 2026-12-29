@@ -1,7 +1,7 @@
 // 하늘 동네의 숫자와 글. 규칙은 sky.js, 악당은 sky_foes.js, 새 동물은 sky_pets.js, 화면 단추는 sky_ui.js에 있어요.
 // ---------- 동네 ----------
 TOWNS[2]={WW:5200,NC:2,NF:3,CX:2600,LAMPS:[],NS:4,NT:3,ZMIN:.27,TOPY:-560,COLS:[0,1]};
-STMAX[2]=900;FB.see[2]=3900;FB.zoom[2]=[.34,.5];
+STMAX[2]=900;
 const SKYN=[20,21,22,23,24,25,26]; // 하늘의 밤 번호
 HOODSET[2]={name:'하늘 동네',nights:SKYN,rooms:{'0,1':'lounge','1,1':'bar','1,-1':'brew'},run:{},move:'술집에 커다란 풍선을 달아요. 친구들은 함께 타고, 배 위에 새로 지어요',end:'하늘을 지켜 냈어요!',
  enter(){trip.sky=1;trip.skyG=trip.skyG||{};if(!trip.skyG.in&&skyLeft()){trip.skyG.in=1;trip.caps=[...(trip.caps||[]),'sky']}}};

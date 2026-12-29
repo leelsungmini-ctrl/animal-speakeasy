@@ -1,7 +1,7 @@
 // 핸드폰과 친구들에게 나눠 주기: 핸드폰 배치, 긴 창 밀기, 처음 하는 사람의 첫 화면, 느린 기기 도우미. 가장 마지막에 읽어요.
 // 화면 크기(PH, W, H)는 game.js의 view가 정하고, 모양은 phone.css에 있어요. 컴퓨터(마우스) 화면은 바뀌지 않아요.
 const CZ=()=>PH?(TOWN?.8:.66)*(LOW?.86:1):1; // 핸드폰은 화면이 낮아서 거리를 조금 더 멀리서 비춰요
-const p_town=setTown;setTown=function(t){p_town(t);if(PH)ZMIN*=.76};
+const p_town=setTown;setTown=function(t){p_town(t);ZMIN*=PH?.7:.76};
 const p_begin=begin;begin=function(...a){p_begin(...a);if(PH){cam.tz*=CZ();cam.z*=CZ();cam.ty=1290;cam.y=1290}};
 // 찬장: 핸드폰에서는 줄여서 보여 줘요
 const p_over=overCup;overCup=function(){if(!PH)return p_over();const s=$('#shop');return ptr.x>W-IR-CUPW*(LOW?.68:.84)&&ptr.y>70&&ptr.y<70+s.offsetHeight*(LOW?.64:.8)};
@@ -10,7 +10,7 @@ const p_fit=fit;fit=function(){const was=PH;p_fit();phoneFit();if(S&&started&&wa
 // ---------- 화면보다 긴 창은 손가락(또는 휠)으로 밀어요 ----------
 let drag2=null,ate=0;const more=document.createElement('div');more.id='more';more.innerHTML='아래에 더 있어요 ▼';more.hidden=true;stage.append(more);
 const LONG=['#dlg:not([hidden]) .bx','#menu:not([hidden]) .bx','#aft:not([hidden]) .nb','#panel:not([hidden])'],longOf=()=>{for(const q of LONG){const e=$(q);if(e)return e}return null};
-const topOf=e=>{let y=0;for(let q=e;q&&q!==stage;q=q.offsetParent)y+=q.offsetTop;return y},room=e=>Math.min(0,H-26-(topOf(e)+e.offsetHeight+(e.id=='panel'&&e.querySelector('.sl')&&e.querySelector('.sl').offsetHeight?70:0)));
+const topOf=e=>{let y=0;for(let q=e;q&&q!==stage;q=q.offsetParent)y+=q.offsetTop;return y},room=e=>Math.min(0,H-26-(topOf(e)+e.offsetHeight+(e.id=='panel'&&e.querySelector(':scope>.sl')&&e.querySelector(':scope>.sl').offsetHeight?70:0)));
 function slide(e,y){y=clamp(y,room(e),0);e.scY=y;e.style.translate=y?`0 ${y}px`:'';if(e.id=='panel'){const x=e.querySelector('.x');if(x)x.style.translate=y?`0 ${-y}px`:''}hint(e)}
 function hint(e){const m=e?room(e):0;setMore(!e||!PH||m>-30||(e.scY||0)<m+60)}
 function setMore(h){if(more.hidden!=h)more.hidden=h}

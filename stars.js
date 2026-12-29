@@ -11,7 +11,7 @@ function waves(w){return w.map(q=>{q=[...q];if(tw('flip')&&TOWN!=1)q[2]=q[2]=='R
 function endWave(n){const a=[['barley',30,'B',0,.3],['grape',10+n,'B',2,1],['grape',8,'B',8,1,1],['potato',8,'B',5,1.5],['oak',4+n,'B',10,2.4]];if(TOWN!=1)return a;const b=[[['corn',6+n,'B',4,1.6]],[['olives',4+(n>>1),'B',4,2.4]],[['canbot',1+(n>>2),'B',2,4],['balloon',4,'B',8,2]],[['grape',10+n,'R',4,.7,'sw'],['corn',4,'L',6,2]]][n%4];return[a[0],n%2?a[1]:a[2],n%2?a[3]:a[4],...b]}
 // ---------- 끝나지 않는 밤 막기 ----------
 // 마지막 무리가 온 뒤 오래 버티면 식물들이 열받아서 점점 세게 벽을 쳐요. low=이번 밤에 벽이 가장 낮았던 비율
-const RAGET=100;const s_arms=stepArms;stepArms=function(dt){s_arms(dt);const l=S.wall/wallMax();if(l<(S.st.low??1))S.st.low=l;if(N.q.length||N.clear)N.endT=N.t;const o=N.t-(N.endT||0)-(N.ship?60:0)-RAGET;if(o>0&&en.length){if(!N.rage){Snd.play('charge');banner('식물들이 단단히 열받았어요!','점점 빨라지고 벽을 세게 쳐요',{t:3});for(const e of en)if(!ENEMY[e.k].fix)e.sp*=1.6}N.rage=1+o/15;for(const e of en)if(!isPart(e)){e.stun=Math.min(e.stun,.4);e.fear=0}
+let RAGET=100;const s_arms=stepArms;stepArms=function(dt){s_arms(dt);const l=S.wall/wallMax();if(l<(S.st.low??1))S.st.low=l;if(N.q.length||N.clear)N.endT=N.t;const o=N.t-(N.endT||0)-(N.ship?60:0)-RAGET;if(o>0&&en.length){if(!N.rage){Snd.play('charge');banner('식물들이 단단히 열받았어요!','점점 빨라지고 벽을 세게 쳐요',{t:3});for(const e of en)if(!ENEMY[e.k].fix)e.sp*=1.6}N.rage=1+o/15;for(const e of en)if(!isPart(e)){e.stun=Math.min(e.stun,.4);e.fear=0}
  // 그래도 안 끝나면 식물이 지쳐서 차례로 쓰러져요. 어떤 시간도 끝없이 이어지지 않게 하는 마지막 장치
  if(o>60){if(!N.tired){N.tired=1;banner('식물들이 지쳤어요','오래 버틴 보람이 있어요',{t:3})}if((N.tiredT=(N.tiredT||0)+dt)>1){N.tiredT=0;for(const e of [...en])if(!isPart(e)&&!e.dead){e.arm=0;hurt(e,e.max*.12,{})}}}}};
 const s_hitWall=hitWall;hitWall=function(e,D){s_hitWall(e,D*(N&&N.rage||1))};
@@ -77,7 +77,7 @@ const s_ui=ui;ui=function(){s_ui();foreUI()};
 // ---------- 놓을 자리의 사거리 ----------
 const s_slots=drawSlots;drawSlots=function(){s_slots();if(!started||demo)return;const f=drag&&drag.on&&hov?{k:drag.k||drag.f&&drag.f.k,t:drag.f?drag.f.t:[0,0,0],slot:hov.id,kills:0,hp:1}:sel&&sel.f&&!inside(sel.f)?sel.f:null;if(!f||!f.k||pos(f).ty=='r')return;const p=pos(f),r=st(f).range;if(!r)return;g.save();g.setLineDash([22,16]);g.lineDashOffset=-T*30;g.lineWidth=6;g.strokeStyle='#ffe9a0';g.globalAlpha=.75;g.beginPath();g.arc(p.x,p.y-70,r,0,7);g.stroke();g.globalAlpha=.07;g.fillStyle='#ffe9a0';g.fill();g.restore()};
 // ---------- 전체 보기와 화살표 누르기 ----------
-let wide=null;function wideView(){if(!started||demo)return;if(wide&&cam.tz<=ZMIN+.03){Object.assign(cam,wide);wide=null}else{wide={tx:cam.tx,ty:cam.ty,tz:cam.tz};cam.tz=ZMIN;cam.tx=WW/2;cam.ty=1150}Snd.play('pick')}
+let wide=null;function wideView(){if(!started||demo)return;const h=HOMEZ();if(cam.tz>h*1.2){setV(1);homeCam()}else{cam.tz=h*1.75;cam.tx=CX+(PH?PHW:SHOPW)/2/cam.tz;cam.ty=G-(PH?150:210)}Snd.play('pick')} // 가까이 보기와 넓게 보기를 오가요
 function arrowClick(x,y){if(!started||!N)return false;const a=ARR.find(q=>Math.hypot(q[0]-x,q[1]-y)<56);if(!a)return false;const X=ext(1);cam.tx=a[2]>0?X[1]+650:X[0]-650;cam.ty=1230;Snd.play('pick');return true}
 $('#zi').insertAdjacentHTML('beforebegin','<button id="zw" aria-label="전체 보기"></button>');$('#zw').onclick=e=>{e.currentTarget.blur();wideView()};
 addEventListener('keydown',e=>{if((e.key=='f'||e.key=='F'||e.key=='ㄹ')&&started&&!e.repeat)wideView()});

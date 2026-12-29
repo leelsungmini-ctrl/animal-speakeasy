@@ -40,15 +40,15 @@ const MU=()=>mul()**.62;
 const inNight=()=>!!(N&&!N.clear&&!over&&!demo);
 const onMap=e=>!e.dead&&!e.fall&&e.x>-20&&e.x<WW+20&&(!TOWN||e.k!='boat');
 // 그 친구가 지금 쓰면 맞을 적의 수
-function ultAim(f){const p=pos(f),lv=p.ty=='t'?'t':'g',L=en.filter(e=>onMap(e)&&seen(e,p)&&(f.k=='ele'||lane(e)==lv)),R=L.filter(e=>e.x>p.x),Q=L.filter(e=>e.x<=p.x),v=a=>a.reduce((s,e)=>s+1+(isBig(e)?4:0),0);
+function ultAim0(f){const p=pos(f),lv=p.ty=='t'?'t':'g',L=en.filter(e=>onMap(e)&&seen(e,p)&&(f.k=='ele'||lane(e)==lv)),R=L.filter(e=>e.x>p.x),Q=L.filter(e=>e.x<=p.x),v=a=>a.reduce((s,e)=>s+1+(isBig(e)?4:0),0);
  if(['duck','cat','capy'].includes(f.k))return{n:L.length,v:v(L),s:v(R)>=v(Q)?1:-1};const s=v(R)>=v(Q)?1:-1;return{n:(s>0?R:Q).length,v:v(s>0?R:Q),s}}
 const canUlt=f=>!inside(f)&&!f.ko&&!f.mv&&!f.fly&&f.stun<=0&&!(f.away>0);
 function ultFire(k){if(!inNight()||paused)return false;const all=S.an.filter(f=>f.k==k&&ultOf(f));if(!all.length)return false;const U=ULT[k],rd=all.filter(f=>(f.u||0)>=1);
  if(!rd.length){no(`${Math.ceil((1-Math.max(...all.map(f=>f.u||0)))*U.cd)}초 뒤에 쓸 수 있어요`);return false}
  const ok=rd.filter(canUlt);if(!ok.length){no(rd.every(inside)?'술집 밖에 있어야 쓸 수 있어요':'지금은 움직일 수 없어요');return false}
- const L=ok.map(f=>[f,ultAim(f)]).sort((a,b)=>b[1].v-a[1].v);if(!L[0][1].n){no('적이 보이면 쓸 수 있어요');return false}
+ const L=ok.map(f=>[f,ultAim(f)]).sort((a,b)=>b[1].v-a[1].v);if(!L[0][1].n){no(en.some(e=>onMap(e))?'적이 더 가까이 오면 쓸 수 있어요':'적이 보이면 쓸 수 있어요');return false}
  const[f,A]=L[0],p=pos(f),lv=p.ty=='t'?'t':'g';f.u=0;f.at=.45;f.face=A.s;S.st.ult=(S.st.ult||0)+1;slowmo=Math.max(slowmo,.22);shake=Math.max(shake,12);Snd.play('charge');Snd.play('combo');banner(U.name+'!','',{f,t:1.15});ring(p.x,p.y-hOf(f)/2,330,'#ffe07a',.5,24);flash(p.x,p.y-80,600,'#ffe9a0',.45);puff(p.x,p.y-40,18,STARC,{v:460,r:17,k:'star'});
- ULTDO[k](f,st(f),p,lv,A.s,MU());ui();return true}
+ holdA(f,A.s,HOLD[k]||.5);ULTDO[k](f,st(f),p,lv,A.s,MU());ui();return true}
 const after=(ev,o={})=>{zones.push({k:'none',t:0,max:Math.max(...ev.map(e=>e[0]))+.1,ev:ev.map(([t,f])=>({t,f})),...o})};
 const ULTDO={
  capy(f,s,p,lv,_,m){Snd.play('wave');Snd.play('foam');for(const d of[1,-1])zones.push({k:'tide',x:p.x,y:p.y,s:d,t:0,max:1.9,hit:new Set(),d:(150+s.dmg*2.6)*m,lv,by:f})},
@@ -92,7 +92,7 @@ function ultUI(){const on=started&&S&&!demo&&!over&&N,L=on?ultKinds():[];UB.hidd
 const e_ui=ui;ui=function(){e_ui();if(S&&started)ultUI()};
 addEventListener('keydown',e=>{const i=+e.key-4;if(i>=0&&started&&S&&!e.repeat&&!paused&&!over&&!demo&&$('#dlg').hidden){const k=ultKinds()[i];if(k)ultFire(k)}});
 // ---------- 정보판 ----------
-const e_panel=panel;panel=function(){e_panel();if(!sel||!sel.f)return;const f=sel.f,U=ULT[f.k],P=$('#panel'),c=n4();[...P.querySelectorAll('.path')].forEach((e,i)=>{const n=f.t[i],s=e.querySelector('button small');if(s){s.textContent=(n+2)+'단 진화';e.querySelector('button').classList.toggle('k4',upCost(f,i)>999)}if(U&&U.p==i){const d=document.createElement('div');d.className='ul';d.innerHTML=`<b>${n==3?'':'4단 '}필살</b> ${U.name}: ${U.d}`;e.querySelector('.ds').after(d)}if(n==2&&!canUp(f,i)&&c){const d=document.createElement('div');d.className='up4';d.textContent=`4단이 ${c}마리라 ${Math.round(c*STEP4*100)}% 비싸요`;e.querySelector('.ds').after(d)}})};
+const e_panel=panel;panel=function(){e_panel();if(!sel||!sel.f)return;const f=sel.f,U=ULT[f.k],P=$('#panel'),c=n4();[...P.querySelectorAll('.path')].forEach((e,i)=>{const n=f.t[i],s=e.querySelector('button small');if(s){s.textContent=(n+2)+'단 진화';e.querySelector('button').classList.toggle('k4',upCost(f,i)>999)}if(U&&U.p==i){const d=document.createElement('div');d.className='ul';d.innerHTML=`<b>${n==3?'':'4단 '}필살</b> ${U.name}: ${U.d}`;e.querySelector('.ds').after(d)}if(n==2&&!canUp(f,i)&&c){const d=document.createElement('div');d.className='up4';d.textContent=`4단이 ${c}마리라 ${Math.round(c*step4()*100)}% 비싸요`;e.querySelector('.ds').after(d)}})};
 // 떨어지는 샴페인 병
 NEWSHOT.magnum=p=>{g.globalAlpha=1;g.rotate(p.t*9);g.strokeStyle=INK;g.lineWidth=8;g.lineJoin='round';g.fillStyle='#2f6a3a';g.beginPath();g.moveTo(-46,-20);g.lineTo(8,-20);g.quadraticCurveTo(24,-10,48,-9);g.lineTo(48,9);g.quadraticCurveTo(24,10,8,20);g.lineTo(-46,20);g.closePath();g.stroke();g.fill();g.fillStyle='#fff3cf';g.fillRect(-34,-15,28,30);g.fillStyle='#e8b43c';g.fillRect(38,-11,22,22)};
 // 첫 화면에서 4단 일곱을 바로 써 보기

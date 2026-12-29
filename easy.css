@@ -2,7 +2,7 @@
 .pic{width:1.2em;height:1.2em;vertical-align:-.26em;margin-right:.22em;overflow:visible}
 /* 진화 창 */
 .path .ds span{display:block}.path .ds .b{color:#d8ff7a}
-.brief .num,.brief .fav,.brief .sl,.brief .up4,.brief .ul:not(.soon),.brief .path.off{display:none}
+.brief .num,.brief .fav,.brief .up4,.brief .ul:not(.soon),.brief .path.off{display:none}
 .brief .path .ds{font-size:26px;margin-top:5px}.brief .path{min-height:104px}.brief .path.main .nm{color:var(--gold)}.brief .path:has(button:disabled) canvas{filter:saturate(.45) brightness(.75)}
 #panel .hd p{font-size:26px;margin-top:6px}#panel .hd>div{flex:1}#panel .hd{padding-right:14px}
 #panel .inf{--f:.6;font-size:24px;padding:8px 14px 10px;margin-right:56px;flex:none;white-space:nowrap}
@@ -11,7 +11,7 @@
 /* 특성 카드 */
 .fc>.pic{position:absolute;left:30px;top:2px;width:36px;height:36px;margin:0;z-index:2}
 #tcard{--f:.8;position:absolute;right:214px;top:120px;width:470px;display:flex;gap:16px;align-items:center;padding:12px 20px 16px 10px;border:1px solid transparent;border-image:url(ui/plankc.webp) 60 88 fill/calc(30px*var(--f)) calc(44px*var(--f))/calc(12px*var(--f)) calc(20px*var(--f)) calc(24px*var(--f));color:var(--dk);z-index:8;pointer-events:none;word-break:keep-all}
-#tcard[hidden]{display:none}#tcard canvas{width:140px;height:140px;flex:none}#tcard b{display:block;font:34px/1.1 Sign;color:#8a1f14}#tcard span{display:block;font-size:28px;line-height:1.15}#tcard em{display:inline-block;margin:6px 0 2px;font:normal 25px Sign;color:#2f6a42}
+#tcard[hidden]{display:none}#tcard canvas{width:140px;height:140px;flex:none}#tcard b{display:block;font:34px/1.22 Sign;color:#8a1f14}#tcard span{display:block;font-size:28px;line-height:1.22}#tcard em{display:inline-block;margin:6px 0 2px;font:normal 25px Sign;color:#2f6a42}
 .ph #tcard{right:calc(176px + var(--ir,0px));top:110px;width:540px}.ph #tcard span{font-size:33px}.ph #tcard b{font-size:38px}.ph #tcard em{font-size:30px}
 /* 멈춤 */
 #contB{--f:.85;z-index:5;position:absolute;left:50%;top:360px;transform:translateX(-50%);width:300px;font-size:38px;padding:14px 28px}#homeB{top:460px!important;width:260px}.ph #contB{top:300px}.ph #homeB{top:410px!important}.ph.low #contB{top:260px}.ph.low #homeB{top:365px!important}
@@ -25,9 +25,9 @@
 /* 첫 밤 배우기 */
 #lesson{--f:.85;position:absolute;left:calc(34px + var(--il,0px));top:236px;width:392px;padding:92px 18px 22px;text-align:center;border:1px solid transparent;border-image:url(ui/plankc.webp) 60 88 fill/calc(30px*var(--f)) calc(44px*var(--f))/calc(12px*var(--f)) calc(20px*var(--f)) calc(24px*var(--f));color:var(--dk);pointer-events:none;word-break:keep-all}
 #lesson[hidden],#hand[hidden]{display:none}#lesson canvas{position:absolute;left:50%;top:-62px;width:150px;height:150px;margin-left:-75px;filter:drop-shadow(0 5px 0 #0005)}
-#lesson b{display:block;font:36px/1.1 Sign;color:#8a1f14}#lesson span{display:block;font-size:31px;line-height:1.14;margin:4px 0 2px}#lesson em{display:block;margin:10px auto 0;width:max-content;max-width:100%;padding:5px 18px 8px;border-radius:14px;background:#2f6a42;color:#fff6dc;font:normal 27px/1.15 Sign}#lesson em[hidden]{display:none}
+#lesson b{display:block;font:36px/1.22 Sign;color:#8a1f14}#lesson span{display:block;font-size:31px;line-height:1.22;margin:4px 0 2px}#lesson em{display:block;margin:10px auto 0;width:max-content;max-width:100%;padding:5px 18px 8px;border-radius:14px;background:#2f6a42;color:#fff6dc;font:normal 27px/1.22 Sign}#lesson em[hidden]{display:none}
 #lesson button{pointer-events:auto;--f:.5;position:absolute;right:-46px;top:-40px;font-size:20px;padding:6px 12px 8px;white-space:nowrap;opacity:.9}#lesson.pop{animation:lpop .32s}@keyframes lpop{from{transform:translateY(-24px) scale(.9);opacity:0}70%{transform:scale(1.03);opacity:1}}
-#lesson.away{visibility:hidden}.ph #lesson{top:236px;width:372px;padding-top:62px;left:calc(26px + var(--il,0px))}.ph #lesson canvas{top:-58px;width:122px;height:122px;margin-left:-61px}.ph #lesson b{font-size:36px}.ph #lesson span{font-size:34px;line-height:1.08}.ph #lesson em{font-size:29px;margin-top:6px}
+#lesson.away{visibility:hidden}.ph #lesson{top:236px;width:372px;padding-top:62px;left:calc(26px + var(--il,0px))}.ph #lesson canvas{top:-58px;width:122px;height:122px;margin-left:-61px}.ph #lesson b{font-size:36px}.ph #lesson span{font-size:34px;line-height:1.22}.ph #lesson em{font-size:29px;margin-top:6px}
 .ph #lesson button{right:-52px;top:-34px;font-size:22px}.ph.low #lesson{top:196px;padding-top:50px}
 #hand{position:absolute;left:0;top:0;width:74px;height:88px;z-index:30;pointer-events:none;transform-origin:20px 6px;filter:drop-shadow(0 5px 0 #0007)}#hand svg{width:100%;height:100%}
 .no-shop #shop,.no-hour #hour,.no-tray #tray,.no-fix #fix,.no-ing #ing,.no-sys :is(#zw,#zi,#zo,#bs),.no-fore #fore,.no-toast #toast{visibility:hidden!important;pointer-events:none!important}.no-shop #shop *,.no-tray #tray *,.no-ing #ing *{visibility:hidden!important;pointer-events:none!important}

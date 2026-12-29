@@ -1,0 +1,4 @@
+.cine #hud,.cine #hand,.cine #lesson,.cine #coach{opacity:0!important;pointer-events:none!important}.cine #hud *{pointer-events:none!important}
+#hud{transition:opacity .15s}
+#capN{position:absolute;left:18px;top:-34px;z-index:3;font:26px/1.22 Sign;color:#fff3cf;-webkit-text-stroke:6px var(--ink);paint-order:stroke;white-space:nowrap;pointer-events:none}#capN.full{color:#ffb43a}.ph #capN{font-size:27px;top:-33px}
+#panel .hd{position:relative}#panel .hd .wat{position:absolute;left:112px;top:52px;width:54px;height:54px;padding:0;border:0;border-image:none;background:url(ui/s_zoom.webp) center/contain no-repeat;z-index:3}.ph #panel .hd .wat{left:88px;top:40px;width:60px;height:60px}.ph #panel .hd .wat::after{content:'';position:absolute;inset:-14px}
