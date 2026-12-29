@@ -1,6 +1,6 @@
 // 진화 구경과 관찰하기 (v24). 처음 보는 모습은 길게, 다시 볼 때는 짧게. 누르면 바로 넘어가요.
 const SHOWT={ // 초
- long:{in:.75,flick:1.25,pose:1.55,demo:2.7,ult:3.4},
+ long:{in:.75,flick:1.25,pose:1.55,demo:2.7,ult:4.2},
  short:{in:.18,flick:.36,pose:.85},
 };
 let SHOW=null,WATCH=null;const EVK='animal-speakeasy-evo';let evSeen={};try{evSeen=JSON.parse(localStorage.getItem(EVK)||'{}')}catch(e){}

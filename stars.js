@@ -34,7 +34,7 @@ const s_drawE=drawE;drawE=function(e){s_drawE(e);if(!e.el||e.dead||e.jp||!vis(e.
  if(e.el=='ice'){g.fillStyle='#d8f6ff';for(const[d,h]of[[-20,24],[0,40],[20,28]]){g.beginPath();g.moveTo(x+d-10,y+4);g.lineTo(x+d*1.2,y-h);g.lineTo(x+d+10,y+4);g.closePath();g.stroke();g.fill()}}
  if(e.el=='wet'){g.fillStyle='#8fa8d8';g.beginPath();g.arc(x-18,y-12,15,0,7);g.arc(x+18,y-12,15,0,7);g.arc(x,y-20,20,0,7);g.stroke();g.fill();g.fillStyle='#8adcff';for(let i=-1;i<2;i++){g.beginPath();g.ellipse(x+i*16,y+8+(T*50+i*17+90)%26,3.5,7,0,0,7);g.fill()}}
  if(e.el=='fast'){for(let i=0;i<3;i++){g.fillStyle='#ff9ab0';g.beginPath();g.arc(x+(i-1)*22+q*2,y-8-i*9+q,6+i*3,0,7);g.stroke();g.fill()}}
- if(e.bub>0){g.globalAlpha=a*.16;g.fillStyle='#ffd8ea';g.beginPath();g.ellipse(x,e.y-e.h*.5,e.h*.62+q,e.h*.68,0,0,7);g.fill();g.globalAlpha=a*.9;g.strokeStyle='#fff';g.lineWidth=6;g.stroke();g.fillStyle='#fff';g.beginPath();g.ellipse(x-e.h*.28,e.y-e.h*.82,12,7,-.7,0,7);g.fill()}g.restore()};
+ if(e.bub>0){g.globalAlpha=a;bubble25(x,e.y-e.h*.52,e.h*.68,e.h*.72,'soap',{ph:e.s*999%6,hit:e.hurt,n:PH?3:5})}g.restore()};
 // ---------- 별로 열린 부탁과 오늘의 규칙 ----------
 const s_reqJobs=reqJobs;reqJobs=function(j){s_reqJobs(j);if(tw('dry')||tw('gold'))j.price*=1.4};
 const s_reqSt=reqSt;reqSt=function(f,s,P){s=s_reqSt(f,s,P);if(S.req.solo)s.dmg*=f.t.includes(3)?1.35:.8;return s};

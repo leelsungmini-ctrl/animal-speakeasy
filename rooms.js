@@ -28,7 +28,7 @@ const upWall=()=>RWALL*Object.keys(S.rlv).reduce((a,k)=>a+rlv(k)-1,0);
 const upN=()=>Object.keys(S.rlv).reduce((a,k)=>a+rlv(k)-1,0);
 const roomCost=k=>{const c=RCOST[rlv(k)-1];return c&&[Math.round(c[0]*(1+RSTEP*upN())/5)*5,c[1]]};
 const seatRoom=id=>rv(id.split(':')[0]),seatPay=id=>seatRoom(id)=='bar3b'?RPAY:1;
-function roomUp(k,v){const c=roomCost(k);if(!c)return;if(S.coins<c[0])return no(`오렌지가 ${c[0]-Math.floor(S.coins)} 모자라요`);if(S.ing.wood<c[1])return no(`나무가 ${c[1]-S.ing.wood} 모자라요`);S.coins-=c[0];S.ing.wood-=c[1];S.rlv[k]=v;S.wall=Math.min(wallMax(),S.wall+RWALL*2);
+function roomUp(k,v){const c=roomCost(k);if(!c)return;if(S.coins<c[0])return no(`오렌지가 ${c[0]-Math.floor(S.coins)} 모자라요`);if(S.ing.wood<c[1])return no(`나무가 ${c[1]-S.ing.wood} 모자라요`);S.coins-=c[0];S.ing.wood-=c[1];S.rlv[k]=v;S.wall=Math.min(wallMax(),S.wall+RWALL*2*wallS());
  const[a,f]=k.split(',').map(Number),x=colX(a)+RW/2,y=topY(f)+150,U=RUP[S.rooms[k]][v];S.grow={k,t:0};shake=v=='2'?14:22;Snd.play(v=='2'?'evolve':'win');puff(x,y,v=='2'?26:44,STARC,{v:560,r:19,k:'star',t:1.1});flash(x,y,820,'#ffe0a0',.8);ring(x,y,300,'#ffd23c',.5,22);banner(U[0]+'!',U[1],{t:2.2});jobs();ui();panel()}
 // 양조장에서 한꺼번에 빚는 줄마다 어느 방인지. 쌍둥이 통은 두 줄
 const brewLines=()=>{const a=Object.keys(S.rooms).filter(k=>S.rooms[k]=='brew');return a.concat(a.filter(k=>rv(k)=='brew3a'))};
