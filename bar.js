@@ -14,7 +14,7 @@ function bestSpot(k){let b=null,bv=0;for(const e of en){if(e.dead||e.x<-10||e.x>
 function tapDrink(k){if(over||paused||cut)return;if(S.stock[k]<1)return no('다 떨어졌어요. 재료를 모으면 저절로 빚어요');if(!N)return no('영업을 시작하면 던질 수 있어요');const e=bestSpot(k);if(!e)return no('아직 던질 적이 없어요');throwDrink(k,e.x,e.route=='t'?G+322:e.y);if(S.coach==3)coach(4);ui()}
 // ---------- 손님 ----------
 let mood={t:0,r:1},cardT=0,hovG=null;
-function nextGuest(){const here=Object.values(S.guests).filter(q=>!q.out).map(q=>q.m),ok=GUESTS.map((q,i)=>i).filter(i=>S.night*3+S.hour>=GUESTS[i].from&&!(i>2&&here.includes(i)));const nw=ok.find(i=>i>2&&!S.met[i]);if(nw!=null)return nw;let r=Math.random()*ok.reduce((a,i)=>a+GUESTS[i].w,0);for(const i of ok)if((r-=GUESTS[i].w)<0)return i;return 0}
+function nextGuest(){const here=Object.values(S.guests).filter(q=>!q.out).map(q=>q.m),ok=GUESTS.map((q,i)=>i).filter(i=>farOf(S.night)*2+S.hour>=GUESTS[i].from&&!(i>2&&here.includes(i)));const nw=ok.find(i=>i>2&&!S.met[i]);if(nw!=null)return nw;let r=Math.random()*ok.reduce((a,i)=>a+GUESTS[i].w,0);for(const i of ok)if((r-=GUESTS[i].w)<0)return i;return 0}
 function card(m){const c=$('#gcard'),q=GUESTS[m];c.innerHTML=`<img src="${src('man'+m)}" alt=""><div><b>${q.name}</b><span>${q.eff}</span></div>`;c.hidden=false}
 function meet(m){if(S.met[m])return;S.met[m]=1;if(window.BOT||S.hour<1&&S.coach<3||(trip.book||{})['g'+m])return;learn('g'+m);cardT=T+6;card(m);Snd.play('heart')}
 // 술값에 곱해요

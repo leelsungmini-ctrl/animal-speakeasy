@@ -1,7 +1,7 @@
 // 문 닫은 뒤 증류기를 본 게임에 잇는 곳: 이긴 창의 단추, 저장, 싸움 중에 술병 따기
 // 맨 마지막에 불러와요. 옛 파일은 고치지 않고 함수를 감싸기만 해요
 const STILL={mid:0,   // 1로 바꾸면 싸움 중 금빛 주문과 쉬는 시간 술 담그기가 다시 나와요
- from:2,              // 이 밤(0=첫째 밤, 2=골목 마지막 밤)부터 밤이 끝나면 증류기 단추가 나와요
+ from:1,              // 이 밤(0=첫째 밤, 2=골목 마지막 밤)부터 밤이 끝나면 증류기 단추가 나와요
  max:3,               // 들고 갈 수 있는 술병 수
  dmg:[0,95,190,380]}; // 별 하나, 둘, 셋의 세기(적 하나가 받는 피해의 기준)
 const stl=()=>(trip=getTrip(),trip.still=trip.still||{},trip.still.btls=trip.still.btls||[],trip.still);
@@ -19,7 +19,7 @@ function harvest(){const h=S&&S.hv||{},L=Object.keys(h).sort((a,b)=>h[b]*Math.ra
 function stillBtn(){const w=$('#dlg .bx>div:last-child');if(!w||$('#dlg').hidden||$('#stillB'))return;const b=document.createElement('button');b.id='stillB';b.innerHTML='문 닫은 뒤 증류기'+(stl().n?'':' <small>새로 열렸어요</small>');b.onclick=()=>openStill(()=>b.remove());const a=$('#aftB');a?a.after(b):w.prepend(b)}
 function openStill(done){Snd.init();const s=stl();Still.open({run:s.n?s:null,hv:s.hv,muted:muteOn(),onExit(){},onDone(r,b){if(!r)return;const o=stl(),L=o.btls;if(b)L.push({k:b.k,g:b.g,who:b.who});while(L.length>STILL.max){L.sort((x,y)=>y.g-x.g);L.pop()}delete r.btl;trip.still={...r,btls:L,due:0};setTrip(trip);done&&done()}})}
 const muteOn=()=>{try{return typeof muted!='undefined'?!!muted:typeof mute!='undefined'?!!mute:false}catch(e){return false}};
-const stillEnd=(f,win)=>function(...a){const was=over;f(...a);if(window.BOT||!over||was||!S||S.rich||S.solo)return;if(!win&&!(S.hour>=3||S.endless))return;const s=stl();if(S.night<STILL.from&&!s.n)return;if(s.nid===S.nid&&S.nid!=null)return;s.nid=S.nid;s.due=1;s.hv=harvest();setTrip(trip);stillBtn()};
+const stillEnd=(f,win)=>function(...a){const was=over;f(...a);if(window.BOT||!over||was||!S||S.rich||S.solo)return;if(!win&&!(S.hour>=3||S.endless))return;const s=stl();if(farOf(S.night)<farOf(STILL.from)&&!s.n)return;if(s.nid===S.nid&&S.nid!=null)return;s.nid=S.nid;s.due=1;s.hv=harvest();setTrip(trip);stillBtn()};
 nightWon=stillEnd(nightWon,true);lose=stillEnd(lose,false);
 // 다음 밤 준비 창에도 아직 안 했으면 단추를 남겨 둬요
 const sl_rumor=rumor;rumor=function(...a){sl_rumor(...a);if(window.BOT||!getTrip().still)return;if(stl().due)stillBtn()};

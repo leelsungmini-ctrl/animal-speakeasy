@@ -21,7 +21,7 @@ const liftOf=f=>Math.max(0,hOf(f)-150); // 머리 위에 뜨는 표시를 올리
 // ---------- 자리 간격: 서 있는 친구가 클수록 옆자리가 비켜요 ----------
 const halfOf=f=>f?Math.max(72,(pos(f).ty=='s'?sizeOf(f.k,f.t).w:wOf(f))*.42):72;
 function layout(dt){if(!S||!S.an)return;const by={};for(const f of S.an)by[f.slot]=f;const q=dt==null?1:Math.min(1,dt*7),go=(s,x,y)=>{if(s.x0==null){s.x0=s.x;s.y0=s.y}s.x+=(x-s.x)*q;if(y!=null)s.y+=(s.y0+y-s.y)*q};
- for(const ty of['s','t'])for(const s of[1,-1]){const L=SL.filter(q=>q.ty==ty&&q.side==s);if(!L.length)continue;const max=ty=='t'?(TOWN&&s>0?TUNMAX[1]:TUNMAX[0]):TOWN&&s>0?STMAX[1]:STMAX[0],B=s>0?RX():LX;let c=ty=='t'?20:38;const X=L.map(q=>{const h=halfOf(by[q.id]);c+=h;const x=c;c+=h;return x}),z0=Math.min(1,max/c),cr=ty=='s'?Math.max(.8,z0):1,z=z0;if(ty=='s')CROWD[s]+=(cr-CROWD[s])*q;
+ for(const ty of['s','t'])for(const s of[1,-1]){const L=SL.filter(q=>q.ty==ty&&q.side==s);if(!L.length)continue;const max=ty=='t'?(TOWN&&s>0?TUNMAX[1]:TUNMAX[0]):TOWN>1?STMAX[TOWN]:TOWN&&s>0?STMAX[1]:STMAX[0],B=s>0?RX():LX;let c=ty=='t'?20:38;const X=L.map(q=>{const h=halfOf(by[q.id]);c+=h;const x=c;c+=h;return x}),z0=Math.min(1,max/c),cr=ty=='s'?Math.max(.8,z0):1,z=z0;if(ty=='s')CROWD[s]+=(cr-CROWD[s])*q;
   // 그래도 좁으면 앞줄과 뒷줄로 번갈아 서요
   const row=ty=='s'&&z<.8;L.forEach((q,i)=>go(q,B+s*X[i]*z,row?(i%2?-16:12):0))}
  const V={};for(const q of SL)if(q.ty=='r'){const k=q.id.slice(0,-2);(V[k]=V[k]||[]).push(q)}for(const k in V){const[a,b]=V[k];if(!b)continue;const x=a.x0??a.x,X=b.x0??b.x,h=q=>by[q.id]?Math.max(62,wOf(by[q.id])*.4):40,g=Math.max(X-x,h(a)+h(b)),m=clamp((x+X)/2,colX(+k.split(':')[1].split(',')[0])+g/2+60,1e9);go(a,m-g/2);go(b,m+g/2)}
@@ -32,7 +32,7 @@ const e_update=update;update=function(dt){e_update(dt);if(!paused)layout(dt)};
 hitA=(x,y)=>{let b=null,bd=1e9;for(const f of S.an){const p=pos(f),d=Math.abs(p.x-x)/bodyOf(f);if(d<1&&y>p.y-hOf(f)-14&&y<p.y+24&&d<bd){bd=d;b=f}}return b};
 // ---------- 가격 ----------
 const n4=()=>S.an.filter(stage4).length,ultOf=f=>ULT[f.k]&&f.t[ULT[f.k].p]==3?ULT[f.k]:null;
-upCost=(f,p)=>{const n=f.t[p],c=EVOCOST[f.k][p][n]*(S.req.master?1.25:1);return n==2?Math.round(c*(1+STEP4*n4())/10)*10:Math.round(c/5)*5};
+upCost=(f,p)=>{const n=f.t[p],c=EVOCOST[f.k][p][n]*(S.req.master?1.25:1);return n==2?Math.round(c*(1+step4()*n4())/10)*10:Math.round(c/5)*5};
 // 다음 밤의 적 힘은 낸 돈이 아니라 자란 만큼 세져요. 4단이 비싸졌다고 적까지 세지지 않게 예전 값(UPC)으로 쳐요
 const grownOf=f=>f.t.reduce((a,n)=>a+UPC.slice(0,n).reduce((x,y)=>x+y,0),0)*(FRIENDS[f.k].cost/90)**.5;
 // ---------- 필살 공격 ----------
@@ -60,7 +60,7 @@ const ULTDO={
  fla(f,s,p,lv,d,m){Snd.play('wave');Snd.play('whoomph');zones.push({k:'twist',x:p.x+d*60,y:p.y,s:d,t:0,max:3.6,tick:0,d:(30+s.dmg*.75)*m,by:f,lv})},
  axo(f,s,p,lv,d,m){Snd.play('fire');zones.push({k:'breath',x:p.x+d*bodyOf(f),y:p.y-hOf(f)*.55,y0:p.y,s:d,t:0,max:1.9,tick:0,d:(24+s.dmg*.7)*m,by:f,lv})}};
 function stepUlt(dt){for(const z of zones){
- if(z.k=='tide'){z.x+=z.s*dt*780;for(const e of en)if(!e.dead&&!z.hit.has(e)&&lane(e)==z.lv&&Math.abs(e.x-z.x)<130&&e.k!='boat'){z.hit.add(e);hurt(e,z.d,{knock:z.s==e.side?230:30,stun:1,slow:.5,slowT:4,brew:1,by:z.by,c:'#ffe88a'})}if(Math.random()<.8)puff(z.x-z.s*40,z.y-120,2,FOAM,{v:220,r:18,k:'foam'})}
+ if(z.k=='tide'){z.x+=z.s*dt*780;for(const e of en)if(!e.dead&&!z.hit.has(e)&&lane(e)==z.lv&&Math.abs(e.x-z.x)<130&&(TOWN!=3||(e.dl||0)==lvlAt(z.y-20))&&e.k!='boat'){z.hit.add(e);hurt(e,z.d,{knock:z.s==e.side?230:30,stun:1,slow:.5,slowT:4,brew:1,by:z.by,c:'#ffe88a'})}if(Math.random()<.8)puff(z.x-z.s*40,z.y-120,2,FOAM,{v:220,r:18,k:'foam'})}
  if(z.k=='twist'){z.x+=z.s*dt*(z.t<.5?120:330);z.tick-=dt;const L=near(z.x,z.y-120,330,z.lv).filter(e=>e.k!='boat');for(const e of L)if(!isBig(e)&&!ENEMY[e.k].fix&&!e.up)e.x+=clamp(z.x-e.x,-1,1)*Math.min(Math.abs(z.x-e.x),430*dt);if(z.tick<=0){z.tick=.3;for(const e of near(z.x,z.y-90,200,z.lv))hurt(e,z.d,{lift:.8,stun:.45,slow:.4,slowT:1,by:z.by,c:'#ffc0dc'})}}
  if(z.k=='breath'){z.tick-=dt;const r=Math.min(1,z.t/.35)*1250;for(let i=0;i<3;i++){const u=Math.random();parts.push({x:z.x+z.s*u*r,y:lerp(z.y,z.y0-60,u)+rnd(-1,1)*(20+u*90),vx:z.s*rnd(200,520),vy:rnd(-70,40),g:-120,life:0,max:rnd(.25,.5),r:rnd(12,20)+u*26,c:pick(FIRE),k:'flame'})}if(z.tick<=0){z.tick=.2;flash(z.x+z.s*r*.5,z.y,700,'#ff8a1e',.25);Snd.play('fire',.15);for(const e of en.slice())if(onMap(e)&&lane(e)==z.lv&&(e.x-z.x)*z.s>-70&&(e.x-z.x)*z.s<r&&Math.abs(e.y-z.y0)<(z.y0<G-50?1300:420))hurt(e,z.d,{fire:1,burn:2,by:z.by,c:'#ffb03c'})}}}
  for(const f of S.an){if(f.away>0)f.away-=dt;if(f.hop&&(f.hop.t+=dt)>=f.hop.max)f.hop=null}}

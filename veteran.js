@@ -37,7 +37,7 @@ const v_spawn=spawn;spawn=function(k,side,cl){let odd=0;if(N&&!demo&&N.odd>0&&VF
 function meet2(k){if(window.BOT||S.rich||S.found['v_'+k])return;S.found['v_'+k]=1;if((trip&&trip.book||{})['v_'+k])return;learn('v_'+k);vcard(k,9)}
 const v_end=endWave;endWave=function(n){const a=v_end(n),b=[];for(const q of a){const f=q[0],t=n>2&&n%2?3:2;if(!(f+t in VET)||q[1]<4)continue;const c=f=='barley'?10:2+(q[1]>9?2:0),m=f=='barley'?2:1;q[1]-=c;b.push([f+t,m,q[2],q[3]+4,4])}return[...a,...b]};
 // ---------- 공격 ----------
-const inLane=(e,f)=>{const p=pos(f);return!f.ko&&!f.mv&&p.side==e.side&&(p.ty=='s'||p.ty=='t')&&(p.ty=='t')==(e.route=='t')},ahead=(e,f)=>(e.x-pos(f).x)*e.side-(bodyOf(f)-62),foes=(e,r)=>S.an.filter(f=>inLane(e,f)&&ahead(e,f)>-40&&ahead(e,f)<r).sort((a,b)=>ahead(e,a)-ahead(e,b)),toWall=e=>(e.x-wallX(e))*e.side;
+const inLane=(e,f)=>{const p=pos(f);return!f.ko&&!f.mv&&(p.dl||0)==(e.dl||0)&&p.side==e.side&&(p.ty=='s'||p.ty=='t')&&(p.ty=='t')==(e.route=='t')},ahead=(e,f)=>(e.x-pos(f).x)*e.side-(bodyOf(f)-62),foes=(e,r)=>S.an.filter(f=>inLane(e,f)&&ahead(e,f)>-40&&ahead(e,f)<r).sort((a,b)=>ahead(e,a)-ahead(e,b)),toWall=e=>(e.x-wallX(e))*e.side;
 const daze=(f,t)=>{f.stun=Math.max(f.stun||0,t)};
 const free2=e=>!e.up&&!e.climb&&!e.jp&&!e.swim&&!e.pull&&!e.tau&&e.fear<=0&&e.stun<=0;
 const act=(e,k,w,o)=>{e.act={k,t:0,w,...o}};

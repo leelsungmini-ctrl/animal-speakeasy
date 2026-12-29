@@ -19,7 +19,7 @@ const ARMS={keg:KEG,can:CAN,gun:GUN},ARMPIC={keg:'chu',can:'can',gun:'gun'};
 const ARMD={keg:'굴러가며 적을 밀쳐요. 불붙은 적에 닿으면 불통이 돼요',can:'좋아하는 술을 넣으면 그 술을 쏴요. 한 잔에 여덟 발',gun:'가까운 적을 쉬지 않고 쏴요'};
 const CANSHOT=8;
 // 둘째 밤에는 술통만, 셋째 밤부터 전부
-const armKinds=()=>S.night>1||S.rich?['can','keg','gun']:['keg'];
+const armKinds=()=>armOpen();
 // ---------- 방의 단계 ----------
 const rv=k=>S.rooms[k]+(S.rlv[k]||''),rlv=k=>+(S.rlv[k]||'1')[0],isR=v=>Object.keys(S.rlv).filter(k=>rv(k)==v).length,lv2=r=>Object.keys(S.rlv).filter(k=>S.rooms[k]==r).length;
 const roomSeats=k=>RSEAT[rv(k)]||ROOMS[S.rooms[k]].g,roomImg=k=>IMG['r_'+rv(k)]?'r_'+rv(k):'r_'+S.rooms[k],roomName=k=>S.rlv[k]?RUP[S.rooms[k]][S.rlv[k]][0]:ROOMS[S.rooms[k]].name;

@@ -5,7 +5,7 @@ const SP=()=>S.spots||(S.spots={}),spK=id=>id.split(':')[0],spN=id=>+id.split(':
 const seatOf=f=>f&&f.t.indexOf(3)>=0&&(SEATS[f.k]||{})[f.t.indexOf(3)]||null;
 const canRide=(k,t)=>!NORIDE.includes(k)&&!t.includes(3),fitsSlot=(k,t,s)=>!s||s.ty!='k'||canRide(k,t);
 // ---------- 지을 수 있는 곳 ----------
-const wallE=s=>{const e=ext(1);return e?e[s>0?1:0]:CX},rowE=s=>s>0?RX():LX,pier=s=>TOWN&&s>0;
+const wallE=s=>{const e=ext(1);return e?e[s>0?1:0]:CX},rowE=s=>s>0?RX():LX,pier=s=>TOWN==1&&s>0;
 function sites(){const o=[];for(let c=0;c<NC;c++)if(colTop(c))o.push('tank:'+c);for(const s of[-1,1]){o.push('balc:'+s);if(!pier(s))o.push('lift:'+s,'gon:'+s);o.push('tower:'+s)}return o}
 const clash=id=>{const[k,n]=id.split(':');return Object.keys(SP()).some(q=>q==id||k=='tank'&&spK(q)=='tank'||(k=='tower'&&q=='gon:'+n)||(k=='gon'&&q=='tower:'+n))};
 const openSites=k=>sites().filter(id=>spK(id)==k&&!clash(id));
@@ -13,7 +13,7 @@ const openSites=k=>sites().filter(id=>spK(id)==k&&!clash(id));
 function geo(id){const k=spK(id),n=spN(id),o={side:n};if(k=='tank'){const y=topY(colTop(n))-50;Object.assign(o,{side:0,ax:colX(n)+280,ay:y,x:colX(n)+280,y:y-252})}
  if(k=='balc')Object.assign(o,{ax:wallE(n)+n*4,ay:G-328,x:wallE(n)+n*132,y:G-326});
  if(k=='tower'){const x=rowE(n)+n*(pier(n)?930:640);Object.assign(o,{ax:x,ay:G+4,x,y:G-346})}
- if(k=='gon'){const a=rowE(n)+n*235,b=rowE(n)+n*(TOWN?930:1010);Object.assign(o,{ax:a,bx:b,ay:G+2,x:(a+b)/2,y:G-332})}
+ if(k=='gon'){const a=rowE(n)+n*235,b=rowE(n)+n*(TOWN==1?930:1010);Object.assign(o,{ax:a,bx:b,ay:G+2,x:(a+b)/2,y:G-332})}
  if(k=='lift'){const x=rowE(n)+n*132;Object.assign(o,{ax:x,ay:G+8,x,y:G+12})}return o}
 const EXO={};// 움직이는 자리(곤돌라, 승강기)의 지금 상태
 function addEx(){if(!S||!S.an)return;for(const id in SP()){const k=spK(id),q=geo(id),sid='x:'+id,o=EXO[sid]&&EXO[sid].side==q.side?EXO[sid]:(EXO[sid]={id:sid,ex:id,lv:0,u:0,wait:0});const mv=o.x!=null&&k=='gon'?o.x:q.x;Object.assign(o,{ty:'x',side:q.side,fit:BSPOT[k].fit,hi:BSPOT[k].hi,x:clamp(mv,...(k=='gon'?gonR(q):[q.x,q.x])),y:q.y,f:0,geo:q});if(k=='gon')o.y=gonY(o);SL.push(o);SM[sid]=o;if(k=='lift')liftPos(o);
@@ -67,7 +67,7 @@ function stepSpots(dt){for(const id in SP()){const k=spK(id),o=SM['x:'+id];if(!o
   if(k=='gon'){const[a,b]=gonR(o.geo);let bx=o.side>0?a:b,bv=0;if(f&&!f.ko&&N)for(const e of en){if(e.dead||e.route=='t'||e.side!=o.side||e.x<a-260||e.x>b+260)continue;const v=near(e.x,e.y-40,170).length+(Math.abs(e.x-o.x)<150?.6:0);if(v>bv){bv=v;bx=clamp(e.x,a,b)}}const d=bx-o.x;o.v=lerp(o.v||0,Math.abs(d)<8?0:Math.sign(d)*Math.min(SPOTV.gonV,Math.abs(d)*2),Math.min(1,dt*4));o.x+=o.v*dt;o.y=gonY(o)}
   if(k=='lift'){o.wait-=dt;if(o.wait<=0&&f&&!f.ko&&!f.mv){const s=o.side,z=700,a=s>0?o.x-120:o.x-z,b=s>0?o.x+z:o.x+120,up=crowd(s,a,b),dn=crowd(s,a,b,1),far=en.some(e=>!e.dead&&e.side==s&&e.route=='t');const w=o.lv?(up>dn+1||!far&&up>0?0:1):(dn>up||far&&!up?1:0);if(w!=o.lv){o.lv=w;o.wait=SPOTV.liftStay;Snd.play('drop')}}const t=o.lv,d=t-o.u;if(Math.abs(d)>.001)o.u+=Math.sign(d)*Math.min(Math.abs(d),dt*SPOTV.liftV/310);liftPos(o)}
   if(N&&junkAt(id)=='lid'){S.junk.t=(S.junk.t??2)-dt;if(S.junk.t<=0&&en.some(e=>!e.dead)){S.junk.t=JUNKV.lid.every;ring(o.x,o.y-60,JUNKV.lid.r*.6,'#c4d0e0',.7,18);Snd.play('clink');for(const q of S.an)if(!inside(q)&&!q.ko&&Math.hypot(pos(q).x-o.x,pos(q).y-o.y)<JUNKV.lid.r)q.shield=Math.max(q.shield,JUNKV.lid.v*mul()**.4)}}}
- for(const z of zones)if((z.k=='tide'||z.k=='wave'||z.k=='twist')&&z.lv!='t'&&z.y<G-100)z.y=G+10}
+ for(const z of zones)if((z.k=='tide'||z.k=='wave'||z.k=='twist')&&z.lv!='t'&&TOWN!=3&&z.y<G-100)z.y=G+10}
 const x_update=update;update=function(dt){x_update(dt);if(paused||over||!S||cut)return;syncSlots();stepSpots(dt*speed*(slowmo>0?.3:1))};
 // ---------- 짓기, 허물기, 고물 달기 ----------
 const spotCost=k=>BSPOT[k].cost,junkOffer=()=>{if(!S.junk){const L=Object.keys(JUNK),a=pick(L);S.junk={offer:[a,pick(L.filter(k=>k!=a))],on:null,k:null}}return S.junk};
@@ -95,10 +95,10 @@ const learned=()=>S.les==null||S.les>=LES.length,spotsOn=()=>!!(started&&S&&!dem
 const cst=(c,w)=>`<b class="cs"><img src="${src('i_coin')}" alt="오렌지">${c}<img src="${src('i_wood')}" alt="나무">${w}</b>`;
 const x_panel=panel;let spk='';panel=function(){if(!sel||!sel.sp){spk='';$('#panel').classList.remove('spp');return x_panel()}const E=$('#panel'),id=sel.sp;E.hidden=false;E.classList.add('spp');const key='sp'+id;E.style.animation=spk==key?'none':'';spk=key;pk='';
  if(id=='all'){const n=Object.keys(SP()).length,J0=junkOffer();E.innerHTML=`<h2>자리 짓기 ${n} / ${SPOTMAX}</h2><button class="x" aria-label="닫기">닫기</button><div class="rooms sps">${Object.keys(BSPOT).map(k=>{const q=BSPOT[k],[c,w]=q.cost,full=n>=SPOTMAX||!openSites(k).length;return`<button data-s="${k}" class="${full||S.coins<c||S.ing.wood<w?'poor':''}"><img src="${src('bi_'+k)}" alt=""><span>${q.name}</span><small>${q.d}</small>${cst(c,w)}</button>`}).join('')}</div>
-  <p class="jt">오늘의 고물 <i>오늘 밤만, 둘 가운데 하나</i></p><div class="rooms jks">${J0.offer.map(k=>`<button data-j="${k}" class="${J0.k==k&&J0.on?'on':''}"><img src="${src('bi_p_'+k)}" alt=""><span>${JUNK[k].name}</span><small>${JUNK[k].d}</small></button>`).join('')}</div>`;
+  ${junkOn()?'<p class="jt">오늘의 고물 <i>오늘 밤만, 둘 가운데 하나</i></p>':''}<div class="rooms jks">${(junkOn()?J0.offer:[]).map(k=>`<button data-j="${k}" class="${J0.k==k&&J0.on?'on':''}"><img src="${src('bi_p_'+k)}" alt=""><span>${JUNK[k].name}</span><small>${JUNK[k].d}</small></button>`).join('')}</div>`;
   for(const b of E.querySelectorAll('[data-s]'))b.onclick=()=>{const k=b.dataset.s,[c,w]=BSPOT[k].cost;if(Object.keys(SP()).length>=SPOTMAX)return no('한 동네에 셋까지예요. 지은 자리를 눌러 허물 수 있어요');if(S.coins<c)return no(`오렌지가 ${c-Math.floor(S.coins)} 모자라요`);if(S.ing.wood<w)return no(`나무가 ${w-S.ing.wood} 모자라요`);startPick({k})};
   for(const b of E.querySelectorAll('[data-j]'))b.onclick=()=>startPick({junk:b.dataset.j})}
- else{const k=spK(id),q=BSPOT[k],j=junkAt(id),f=at('x:'+id),[,w]=q.cost;if(!SP()[id]){sel=null;return panel()}E.innerHTML=`<h2>${q.name}</h2><button class="x" aria-label="닫기">닫기</button><div class="one1"><img src="${src('bi_'+k)}" alt=""><div><p>${q.d}</p><p>${f?`지금은 ${nick(f)}`:'비어 있어요. 친구를 끌어다 놓으세요'}</p>${j?`<p class="jn"><img src="${src('bi_p_'+j)}" alt="">${JUNK[j].name}: ${JUNK[j].d}</p>`:''}</div></div><div class="sb2">${j?'':'<button data-a="j">고물 달기</button>'}<button data-a="x">허물기 +${Math.round(SP()[id].c*SPOTBACK)}, 나무 ${w}</button></div>`;
+ else{const k=spK(id),q=BSPOT[k],j=junkAt(id),f=at('x:'+id),[,w]=q.cost;if(!SP()[id]){sel=null;return panel()}E.innerHTML=`<h2>${q.name}</h2><button class="x" aria-label="닫기">닫기</button><div class="one1"><img src="${src('bi_'+k)}" alt=""><div><p>${q.d}</p><p>${f?`지금은 ${nick(f)}`:'비어 있어요. 친구를 끌어다 놓으세요'}</p>${j?`<p class="jn"><img src="${src('bi_p_'+j)}" alt="">${JUNK[j].name}: ${JUNK[j].d}</p>`:''}</div></div><div class="sb2">${j||!junkOn()?'':'<button data-a="j">고물 달기</button>'}<button data-a="x">허물기 +${Math.round(SP()[id].c*SPOTBACK)}, 나무 ${w}</button></div>`;
   for(const b of E.querySelectorAll('[data-a]'))b.onclick=()=>{if(b.dataset.a=='x')razeSpot(id);else{sel={sp:'all'};panel()}}}
  E.querySelector('.x').onclick=()=>{sel=null;panel()};ui()};
 // 여는 단추

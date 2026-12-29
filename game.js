@@ -16,7 +16,7 @@ const SAVE='animal-speakeasy-4';
 const save=()=>{try{if(!S.rich)localStorage.setItem(SAVE+(S.solo?'-solo':''),JSON.stringify({...S,guests:{},an:S.an.map(f=>({...f,buff:null,mv:null,evo:null,fly:null}))}))}catch(e){}};
 const load=()=>{try{return JSON.parse(localStorage.getItem(SAVE+(started&&S&&S.solo?'-solo':'')))}catch(e){return null}};
 // ---------- 건물 모양 ----------
-const colX=c=>LX+c*RW,topY=f=>f>0?G-FH*f:G+30,floorY=f=>topY(f)+FH-14,has=(c,f)=>S.rooms[c+','+f];
+let roofY=t=>topY(t)-56;const colX=c=>LX+c*RW,topY=f=>f>0?G-FH*f:G+30,floorY=f=>topY(f)+FH-14,has=(c,f)=>S.rooms[c+','+f];
 const colTop=c=>{let t=0;for(let f=1;f<=NF;f++)if(has(c,f))t=f;return t};
 function ext(f){let a=9,b=-1;for(let c=0;c<NC;c++)if(has(c,f)){a=Math.min(a,c);b=Math.max(b,c)}return b<0?null:[colX(a),colX(b)+RW]}
 function canBuild(c,f){if(c<0||c>=NC||has(c,f))return false;if(f==1)return !!(has(c-1,1)||has(c+1,1));if(f==-1)return !!(has(c-1,-1)||has(c+1,-1));return f<=NF&&f>1&&!!has(c,f-1)}
@@ -83,7 +83,7 @@ function talk(o,s){bub=bub.filter(b=>b.o!==o);bub.push({o,s,t:0,max:2.2})}
 const FOAM=['#fffaf0','#fbf0d2','#fff'],FIRE=['#ffd23c','#ff8a1e','#e8441a'],WINE=['#8a1f3a','#c0405e','#5e1230'],STARC=['#ffd23c','#fff3cf','#ffb43a'];
 // ---------- 피해 ----------
 let chT=0;function chain(k,e){const[n,c]=CHAIN[k];ring(e.x,e.y-e.h/2,130,c,.35,16);flash(e.x,e.y-e.h/2,300,c);if(T-chT>(k=='flambe'?duo||duoCD>5?9:.9:.2)){chT=T;say(e.x,e.y-e.h-20,n,{c,size:46,t:1.1});Snd.play('chain');shake=Math.max(shake,7)}}
-const near=(x,y,r,lv)=>en.filter(e=>!e.dead&&Math.hypot(e.x-x,e.y-e.h*.4-y)<r+e.w*.6&&(lv==null||(lv=='t')==(e.route=='t')));
+let near=(x,y,r,lv)=>en.filter(e=>!e.dead&&Math.hypot(e.x-x,e.y-e.h*.4-y)<r+e.w*.6&&(lv==null||(lv=='t')==(e.route=='t')));
 function hurt(e,d,o={}){const d0=d;if(e.dead)return;d=weather(e,d,o);if((e.k=='oak'||e.k=='boss')&&o.fire)d*=1.8;const m=mul()**.6;
  if(o.brew&&e.cold>0){e.cold=0;d+=45*m;chain('slush',e);puff(e.x,e.y-e.h/2,16,['#d8fbff','#fffaf0','#a8ecff'],{v:320,r:16,k:'foam'});for(const q of near(e.x,e.y-40,150))if(q!==e)hurt(q,30*m,{cold:1,ice:1.6});o={...o,ice:2.4,stun:0,lift:0}}
  if(o.cold)e.cold=4;
@@ -121,12 +121,12 @@ function stepEnemy(e,dt){const d=ENEMY[e.k];e.hurt-=dt;e.at-=dt;e.wet-=dt;e.slow
  if(e.stun>0){if(e.pull)cutVine(e);return}if(e.fear>0){if(e.pull)cutVine(e);e.x=clamp(e.x+e.side*95*dt,-60,WW+60);e.ph+=dt*12;return}
  const v=e.sp*e.slow*(Math.abs(e.x-CX)>CX-620&&e.k!='boss'?2.4:1);e.ph+=dt*(3+v*.09);const atk=(fn)=>{e.cd-=dt*e.slow;if(e.cd<=0){e.cd=d.cd;e.at=.28;fn()}};
  const bite=t=>atk(()=>{let D=d.dmg*(1+(mul()-1)*.5);if(t.shield>0){const u=Math.min(t.shield,D);t.shield-=u;D-=u;puff(pos(t).x,pos(t).y-70,3,FOAM,{v:90,k:'foam',r:11})}t.hp-=D;t.hurt=.18;Snd.play('hit',.05);if(t.hp<=0)ko(t)});
- if(e.up==2){const c=clamp(Math.floor((e.x-LX)/RW),0,NC-1),ty=colTop(c);const t=S.an.filter(f=>pos(f).ty=='u'&&!f.ko&&!f.mv).sort((a,b)=>Math.abs(pos(a).x-e.x)-Math.abs(pos(b).x-e.x))[0];if(ty)e.y=topY(ty)-56;if(t&&Math.abs(pos(t).x-e.x)<800){const dx=pos(t).x-e.x;if(Math.abs(dx)>70)e.x+=Math.sign(dx)*v*dt;else bite(t)}else atk(()=>hitWall(e,d.dmg));return}
+ if(e.up==2){const c=clamp(Math.floor((e.x-LX)/RW),0,NC-1),ty=colTop(c);const t=S.an.filter(f=>pos(f).ty=='u'&&!f.ko&&!f.mv).sort((a,b)=>Math.abs(pos(a).x-e.x)-Math.abs(pos(b).x-e.x))[0];if(ty)e.y=roofY(ty);if(t&&Math.abs(pos(t).x-e.x)<800){const dx=pos(t).x-e.x;if(Math.abs(dx)>70)e.x+=Math.sign(dx)*v*dt;else bite(t)}else atk(()=>hitWall(e,d.dmg));return}
  const X=ext(e.route=='t'?-1:1),wx=e.side>0?X[1]+18:X[0]-18;
- if(e.up==1){const c=e.side>0?Math.round((X[1]-LX)/RW)-1:Math.round((X[0]-LX)/RW),ty=topY(colTop(c))-56;e.y-=v*.8*dt;if(e.y<=ty){e.y=ty;e.up=2;e.x-=e.side*50}return}
+ if(e.up==1){const c=e.side>0?Math.round((X[1]-LX)/RW)-1:Math.round((X[0]-LX)/RW),ty=roofY(colTop(c));e.y-=v*.8*dt;if(e.y<=ty){e.y=ty;e.up=2;e.x-=e.side*50}return}
  if(/^yam/.test(e.k)&&yamStep(e,dt))return;
- let tgt=null;if(!e.climb)for(const f of S.an){const p=pos(f);if(f.ko||f.mv||p.side!==e.side||(p.ty=='t')!=(e.route=='t'))continue;const dx=(e.x-p.x)*e.side;if(dx<bodyOf(f)+e.w&&dx>-30&&(!tgt||(pos(tgt).x-p.x)*e.side<0))tgt=f}
- if(e.tau){const f=e.tau.f,p=pos(f);if((e.tau.t-=dt)<=0||f.ko||f.mv||!S.an.includes(f)||p.side!==e.side||(p.ty=='t')!=(e.route=='t')||e.climb)e.tau=null;else{const dx=e.x-p.x;if(Math.abs(dx)<bodyOf(f)+e.w)bite(f);else e.x-=Math.sign(dx)*v*dt;return}}
+ let tgt=null;if(!e.climb)for(const f of S.an){const p=pos(f);if(f.ko||f.mv||(p.dl||0)!=(e.dl||0)||p.side!==e.side||(p.ty=='t')!=(e.route=='t'))continue;const dx=(e.x-p.x)*e.side;if(dx<bodyOf(f)+e.w&&dx>-30&&(!tgt||(pos(tgt).x-p.x)*e.side<0))tgt=f}
+ if(e.tau){const f=e.tau.f,p=pos(f);if((e.tau.t-=dt)<=0||f.ko||f.mv||!S.an.includes(f)||(p.dl||0)!=(e.dl||0)||p.side!==e.side||(p.ty=='t')!=(e.route=='t')||e.climb)e.tau=null;else{const dx=e.x-p.x;if(Math.abs(dx)<bodyOf(f)+e.w)bite(f);else e.x-=Math.sign(dx)*v*dt;return}}
  if(tgt)bite(tgt);else if((e.x-wx)*e.side<=e.w*.6){if(e.climb){e.up=1;e.x=wx+e.side*14}else atk(()=>hitWall(e,d.dmg))}else e.x-=e.side*v*dt}
 function roots(e){S.st.roots=(S.st.roots||0)+1;Snd.play('roots');shake=26;zones.push({k:'root',side:e.side,x:e.x,y:G+10,t:0,max:1});for(const f of S.an){const p=pos(f);if(p.ty!='s'||p.side!=e.side||f.ko)continue;f.hp-=220;f.hurt=.4;f.stun=1.6;if(f.hp<=0)ko(f)}S.wall-=20;if(S.wall<=0)lose()}
 function ko(f){tally(f);f.ko=9;f.hp=0;f.buff=null;f.shield=0;Snd.play('ko');const p=pos(f);puff(p.x,p.y-40,14,['#fff','#ddd6c0'],{v:160,r:16,k:'foam'})}
@@ -197,7 +197,7 @@ function stepBrew(dt){const n=brewLines().length;while(S.brew.length<n)S.brew.pu
 // ---------- 진행 ----------
 const hourDef=()=>S.endless?{h:`끝없는 새벽 ${S.endless}`,mul:7*1.28**(S.endless+.05*Math.max(0,S.endless-8)**2),w:[...endWave(S.endless),...(S.endless%3==0?[['boss',1,(S.bs&&S.bs[0]==S.endless?S.bs:S.bs=[S.endless,pick(['L','R'])])[1],3,1]]:[])]}:HR()[S.hour];
 function startHour(){if(demo||N&&!N.clear)return;const D=hourDef();if(!D)return;N={mul:D.mul*heatMul(),D,t:0,q:[],clear:0,gt:N?N.gt:2,sup:N?N.sup:9};for(const[k,n,s,t0,gap,cl]of waves(D.w))for(let i=0;i<n;i++)N.q.push({t:t0+i*gap,k,s:s=='R'?1:s=='L'?-1:i%2?-1:1,cl});N.q.sort((a,b)=>a.t-b.t);N.tot=N.q.length;Snd.mode('night');Snd.play('start');
- if(!S.sec&&S.night>0&&S.hour>=GUNHOUR){S.sec=true;banner('사설 경비업체 든든보안',S.night>1?'바깥벽에 술 대포, 술통, 총을 달 수 있어요':'바깥벽에 술통 굴리개를 달 수 있어요',{t:4})}else banner(D.h,D.tip||(S.hour?'':'영업 시작!'));if(S.coach==1)coach(2);ui();panel()}
+ if(!S.sec&&armsOn()&&S.hour>=GUNHOUR){S.sec=true;banner('사설 경비업체 든든보안','바깥벽에 '+armKinds().map(k=>({can:'술 대포',keg:'술통 굴리개',gun:'총'})[k]).join(', ')+(armKinds().includes('gun')?'을':'를')+' 달 수 있어요',{t:4})}else banner(D.h,D.tip||(S.hour?'':'영업 시작!'));if(S.coach==1)coach(2);ui();panel()}
 function stepNight(dt){if(demo)return;N.t+=dt;while(N.q.length&&N.t>=N.q[0].t){const q=N.q.shift();spawn(q.k,q.s,q.cl)}N.gt-=dt;if(N.gt<=0){N.gt=rnd(6,9)/J.rate/(1+.25*(seatIds().length/2-1));guestIn()}N.sup-=dt;if(N.sup<=0){N.sup=10;S.ing.grape++;S.ing.barley++}S.coins+=J.idle*dt;
  if(count('onsen')&&calm())S.wall=Math.min(wallMax(),S.wall+(1.2*count('onsen')+.8*lv2('onsen'))*dt);
  if(!N.clear&&!N.q.length&&!en.length){N.clear=gapOf();Snd.play('win');const b=S.req.debt?0:25+S.hour*12;S.coins+=b;say(CX,G-420,`버텼다! +${b}`,{c:'#ffd23c',size:60,t:2});if(S.endless)S.endless++;else S.hour++;if(S.hour>=HR().length&&!S.endless){win();return}Snd.mode('day');if(S.endless?S.endless%2==0:ASKAT.includes(S.hour))S.due=1;save();if(S.coach==3)coach(4);ui()}
@@ -233,7 +233,7 @@ function update(dt){if(paused||over)return;if(cut){cut.t+=dt;if(cut.t>2.6)cut=nu
 let jT=0;const LEAFC=['#6c9436','#a4c456','#7b5334'];
 function fx(dt){if(paused)return;barFx(dt);for(const p of parts){p.life+=dt;p.vy+=(p.g||0)*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=1-dt*1.6;p.a=(p.a||0)+(p.va||0)*dt}parts=parts.filter(p=>p.life<p.max);if(parts.length>520)parts.splice(0,parts.length-520);for(const t of texts){t.life+=dt;t.y+=t.vy*dt;if(t.life>=t.max)t.gone=1}texts=texts.filter(t=>!t.gone);if(texts.length>60)texts.splice(0,texts.length-60);for(const l of lights)l.t+=dt;lights=lights.filter(l=>l.t<l.max);if(bn&&(bn.t+=dt)>bn.max)bn=null;shake=Math.max(0,shake-dt*40)}
 function camStep(dt){const hw=W/2/cam.tz,hh=H/2/cam.tz;cam.tx=clamp(cam.tx,Math.min(hw,WW/2),Math.max(WW-hw,WW/2));cam.ty=clamp(cam.ty,Math.min(hh+TOPY-60/cam.tz,WH/2),Math.max(WH+110/cam.tz-hh,WH/2));const q=Math.min(1,dt*9);cam.x+=(cam.tx-cam.x)*q;cam.y+=(cam.ty-cam.y)*q;cam.z+=(cam.tz-cam.z)*q;for(const[k,x,y]of[['a',-1,0],['d',1,0],['w',0,-1],['s',0,1],['ArrowLeft',-1,0],['ArrowRight',1,0],['ArrowUp',0,-1],['ArrowDown',0,1]])if(keys[k]){cam.tx+=x*900*dt/cam.z;cam.ty+=y*900*dt/cam.z}}
-const toW=(x,y)=>({x:(x-W/2)/cam.z+cam.x,y:(y-H/2)/cam.z+cam.y}),toS=(x,y)=>({x:(x-cam.x)*cam.z+W/2,y:(y-cam.y)*cam.z+H/2}),keys={};
+let toW=(x,y)=>({x:(x-W/2)/cam.z+cam.x,y:(y-H/2)/cam.z+cam.y}),toS=(x,y)=>({x:(x-cam.x)*cam.z+W/2,y:(y-cam.y)*cam.z+H/2}),keys={};
 // ---------- 그리기 ----------
 const rr=(x,y,w,h,r)=>{g.beginPath();g.roundRect(x,y,w,h,r)};
 function txt(s,x,y,size,c='#fff3cf',o={}){g.save();g.translate(x,y);if(o.sc)g.scale(o.sc,o.sc);if(o.a!=null)g.globalAlpha=o.a;g.font=size+'px Sign';g.textAlign=o.al||'center';g.textBaseline='middle';g.lineJoin='round';if(!o.flat){g.lineWidth=size*.26;g.strokeStyle=INK;g.strokeText(s,0,0)}g.fillStyle=c;g.fillText(s,0,0);g.restore()}

@@ -2,7 +2,7 @@
    글꼴: Sign=간판 글자(한글 Black Han Sans, 숫자와 영문 Bagel Fat One), Body=설명 글(Dongle). 모두 OFL */
 @font-face{font-family:Sign;src:url(sign.woff2) format('woff2')}
 @font-face{font-family:Sign;src:url(num.woff2) format('woff2');unicode-range:U+20-7E}
-@font-face{font-family:Body;src:url(body.woff2) format('woff2');size-adjust:148%;ascent-override:62%;descent-override:22%;line-gap-override:0%}
+@font-face{font-family:Body;src:url(body.woff2?v=7f2ed009) format('woff2');size-adjust:148%;ascent-override:62%;descent-override:22%;line-gap-override:0%}
 :root{--ink:#170d0a;--cream:#fff6dc;--wine:#8a1f18;--gold:#ffe27a;--dk:#3d1b0a;
 --s-zoom:url(ui/s_zoom.webp);--s-plus:url(ui/s_plus.webp);--s-minus:url(ui/s_minus.webp);--s-fast:url(ui/s_fast.webp);--s-fast2:url(ui/s_fast2.webp);--s-pause:url(ui/s_pause.webp);--s-play:url(ui/s_play.webp);--s-snd:url(ui/s_snd.webp);--s-mute:url(ui/s_mute.webp)}
 b,h1,h2,h3{font-family:Sign;font-weight:400}
