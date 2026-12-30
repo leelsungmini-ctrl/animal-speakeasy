@@ -1,22 +1,22 @@
 // 땅속 동네 그리기와 단추: 바위, 판 굴, 불빛, 어둠 속의 눈, 막힌 굴의 팻말, 악당의 몸짓, 새 동물의 기술, 발파 단추, 첫 화면 단추.
 // ---------- 바위와 굴 (굴을 팔 때만 다시 그려 두고 그 그림을 써요) ----------
-const RKX=-900,RKY=-420;
-function bakeRock(){const k=PH?.42:.55,w=WW+1800,h=2760,c=document.createElement('canvas');c.width=w*k;c.height=h*k;const x=c.getContext('2d'),R=IMG.dt_rock,B=IMG.dt_back;x.scale(k,k);x.translate(-RKX,-RKY);
- if(R)for(let i=0;i<5;i++)for(let j=0;j<3;j++)x.drawImage(R,RKX+i*1398,RKY+j*998,1400,1000);
+const RKX=-1700,RKY=-420;
+function bakeRock(){const k=PH?.42:.55,w=WW+3400,h=2760,c=document.createElement('canvas');c.width=w*k;c.height=h*k;const x=c.getContext('2d'),R=IMG.dt_rock,B=IMG.dt_back;x.scale(k,k);x.translate(-RKX,-RKY);
+ if(R)for(let i=0;i<6;i++)for(let j=0;j<3;j++)x.drawImage(R,RKX+i*1398,RKY+j*998,1400,1000);
  x.globalCompositeOperation='multiply';x.fillStyle='#6f6488';x.fillRect(RKX,RKY,w,h);x.globalCompositeOperation='source-over';
- for(const l of DLV)for(const s of[1,-1]){if(!isOpen(l,s))continue;const a=wallD(s),y0=dcl(l),y1=dfl(l),n=20,L=2560/n,P=()=>{x.beginPath();x.moveTo(a-s*30,y1+34);x.lineTo(a-s*30,y0+6);for(let i=0;i<=n;i++){const X=a+s*i*L,q=Math.sin(i*2.1+l*3+s)*11+Math.sin(i*5.3+s*2)*7;x.quadraticCurveTo(X-s*L*.5,y0+q-14,X,y0+q)}x.lineTo(a+s*2620,y1+40);for(let i=n;i>=0;i--){const X=a+s*i*L;x.quadraticCurveTo(X+s*L*.5,y1+42+Math.sin(i*3.7+l)*4,X,y1+34)}x.closePath()};
+ for(const l of DLV)for(const s of[1,-1]){if(!isOpen(l,s))continue;const a=wallD(s),y0=dcl(l),y1=dfl(l),n=28,L=3584/n,P=()=>{x.beginPath();x.moveTo(a-s*30,y1+34);x.lineTo(a-s*30,y0+6);for(let i=0;i<=n;i++){const X=a+s*i*L,q=Math.sin(i*2.1+l*3+s)*11+Math.sin(i*5.3+s*2)*7;x.quadraticCurveTo(X-s*L*.5,y0+q-14,X,y0+q)}x.lineTo(a+s*3644,y1+40);for(let i=n;i>=0;i--){const X=a+s*i*L;x.quadraticCurveTo(X+s*L*.5,y1+42+Math.sin(i*3.7+l)*4,X,y1+34)}x.closePath()};
   x.save();x.lineJoin='round';P();x.lineWidth=46;x.strokeStyle='#241a2e';x.stroke();P();x.lineWidth=26;x.strokeStyle='#7d6a8c';x.stroke();P();x.lineWidth=15;x.strokeStyle=INK;x.stroke();P();x.clip();
-  const H=y1+60-y0+30,q=H/900,W0=1600*q;if(B)for(let i=0;i*W0<2700;i++){x.save();x.translate(a+s*(i*W0),y0-26);if(i%2){x.translate(s*W0,0);x.scale(-1,1)}x.drawImage(B,s>0?0:-W0,0,W0+1,H);x.restore()}
+  const H=y1+60-y0+30,q=H/900,W0=1600*q;if(B)for(let i=0;i*W0<3700;i++){x.save();x.translate(a+s*(i*W0),y0-26);if(i%2){x.translate(s*W0,0);x.scale(-1,1)}x.drawImage(B,s>0?0:-W0,0,W0+1,H);x.restore()}
   x.globalCompositeOperation='lighter';x.fillStyle='#1c1420';x.fillRect(RKX,y0-20,w,y1-y0+80);x.globalCompositeOperation='source-over';const g1=x.createLinearGradient(0,y0-10,0,y0+90);g1.addColorStop(0,'#0c0814d0');g1.addColorStop(1,'#0c081400');x.fillStyle=g1;x.fillRect(RKX,y0-20,w,120);
   // 바닥
-  const g2=x.createLinearGradient(0,y1+2,0,y1+50);g2.addColorStop(0,'#7a5a4c');g2.addColorStop(1,'#3a2830');x.fillStyle=g2;x.beginPath();x.moveTo(a-s*40,y1+70);x.lineTo(a-s*40,y1+4);for(let i=0;i<=n*2;i++)x.lineTo(a+s*i*L/2,y1+4+Math.sin(i*1.9+l)*3);x.lineTo(a+s*2620,y1+70);x.closePath();x.fill();x.lineWidth=6;x.strokeStyle=INK;x.stroke();x.restore()}
+  const g2=x.createLinearGradient(0,y1+2,0,y1+50);g2.addColorStop(0,'#7a5a4c');g2.addColorStop(1,'#3a2830');x.fillStyle=g2;x.beginPath();x.moveTo(a-s*40,y1+70);x.lineTo(a-s*40,y1+4);for(let i=0;i<=n*2;i++)x.lineTo(a+s*i*L/2,y1+4+Math.sin(i*1.9+l)*3);x.lineTo(a+s*3644,y1+70);x.closePath();x.fill();x.lineWidth=6;x.strokeStyle=INK;x.stroke();x.restore()}
  // 술집이 매달린 수직굴
  const t=TOPY-560,b=G+392;x.fillStyle='#17101f';x.fillRect(LX-34,t,RX()-LX+68,b-t);x.fillStyle='#2c2036';for(let y=t;y<b;y+=74){x.fillRect(LX-20,y+4,RX()-LX+40,64)}x.strokeStyle='#1c1426';x.lineWidth=5;for(let y=t,i=0;y<b;y+=74,i++)for(let X=LX+60+(i%2)*170;X<RX();X+=340){x.beginPath();x.moveTo(X,y+6);x.lineTo(X,y+66);x.stroke()}
  const g3=x.createLinearGradient(LX,0,RX(),0);g3.addColorStop(0,'#0c0814b0');g3.addColorStop(.2,'#0c081400');g3.addColorStop(.8,'#0c081400');g3.addColorStop(1,'#0c0814b0');x.fillStyle=g3;x.fillRect(LX-34,t,RX()-LX+68,b-t);
  return c}
 const dw_sky=drawSky;drawSky=function(){if(!DP())return dw_sky();g.fillStyle='#120c1a';g.fillRect(0,0,W,H)};
 const beamX=[430,960,1490,2020],sinQ=(a,b)=>Math.sin(T*a+b);
-function deepGround(){if(!rockC&&IMG.dt_rock)rockC=bakeRock();if(rockC)g.drawImage(rockC,RKX,RKY,WW+1800,2760);
+function deepGround(){if(!rockC&&IMG.dt_rock)rockC=bakeRock();if(rockC)g.drawImage(rockC,RKX,RKY,WW+3400,2760);
  const nl=(NIGHTS[S.night].rules||[]).includes('out')&&!S.endless;
  for(const[l,s]of openT()){const a=wallD(s),y=dfl(l),H=y-dcl(l);for(let i=0;i<6;i++){const x=a+s*(i*400+200)-200;if(vis(x+200,500))im('dt_rail',x,y+13,1)}
   for(const d of beamX){const x=a+s*d;if(vis(x)){const k=H/318;g.save();g.translate(x,y+10);g.scale(1.02,k);im('dt_beam',0,0,1);g.restore()}}

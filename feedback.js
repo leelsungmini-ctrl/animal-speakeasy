@@ -1,7 +1,7 @@
 // 친구 피드백 2: 넓은 시야와 컴퓨터 화면, 나무, 예고판, 낮은 핸드폰의 자리 짓기 배우기.
 // 옛 함수를 감싸요. news.js 바로 앞에 불러와요. 숫자는 FB만 고치면 돼요. 옛 파일을 고친 곳은 art/patch_feedback.py에 적혀 있어요.
 const FB={
- see:[4000,4900,4700,4200], // 처음 보이는 거리의 너비 [골목, 항구, 하늘, 땅속]. 컴퓨터와 핸드폰 모두. 예전에는 3050, 3700
+ see:[5200,6400,5900,5400], // 처음 보이는 거리의 너비 [골목, 항구, 하늘, 땅속]. 컴퓨터와 핸드폰 모두. 예전에는 3050, 3700
  wmax:2560,            // 옆으로 긴 화면에서 무대가 넓어지는 끝 (세로는 늘 900)
  keep:3,               // 위스키가 손대지 않고 남겨 두는 나무
  every:12,low:10,      // 나무가 low개보다 적을 때, 이만큼 쓰러뜨리도록 안 나오면 하나 줘요
@@ -12,12 +12,12 @@ const PC=()=>!PH&&!TOUCH,SHOPW=196,PHW=110;
 const fb_view=view;view=function(a,b){fb_view(a,b);if(!PH){W=Math.round(clamp(a/b*900,1600,FB.wmax));H=900;SC=Math.min(a/W,b/H)}stage.classList.toggle('pc',!PH);stage.classList.toggle('wide',!PH&&W>1700)};
 const HOMEZ=()=>{const z=(W-(PH?70:100))/FB.see[TOWN];return clamp(z,ZMIN,1.2)}; // v23: 거리 끝에서 끝까지
 // 손으로 맞춘 확대는 다음 시간, 다음 밤에도 그대로예요
-const VK='animal-speakeasy-view2',getV=()=>{try{return clamp(+localStorage.getItem(VK)||1,.5,2.2)}catch(e){return 1}},setV=v=>{try{localStorage.setItem(VK,v.toFixed(3))}catch(e){}};
+const VK='animal-speakeasy-view3',getV=()=>{try{return clamp(+localStorage.getItem(VK)||1,.5,2.2)}catch(e){return 1}},setV=v=>{try{localStorage.setItem(VK,v.toFixed(3))}catch(e){}};
 function homeCam(now){const z=clamp(HOMEZ()*getV(),ZMIN,1.5),x=CX+(TOWN==1?200:0)+(PH?PHW/2/z:SHOPW/2/z),y=PH?1230:G-150/z*.72;Object.assign(cam,{tz:z,tx:x,ty:y});if(now)Object.assign(cam,{z,x,y})}
 const fb_begin=begin;begin=function(...a){fb_begin(...a);if(!demo&&!window.BOT)homeCam(1)};
 let zmT=0;zoom=function(m,x=W/2,y=H/2){const a=toW(x,y);cam.tz=clamp(cam.tz*m,ZMIN,1.5);const z=cam.tz;cam.tx=a.x-(x-W/2)/z;cam.ty=a.y-(y-H/2)/z;if(started&&!demo&&!Lesson.on&&!SpotL.on){clearTimeout(zmT);zmT=setTimeout(()=>{if(started&&!wide)setV(cam.tz/HOMEZ())},600)}};
 // 거리 끝이 오른쪽 찬장에 가리지 않게, 카메라가 찬장 너비만큼 더 가요
-camStep=function(dt){const hw=W/2/cam.tz,hh=H/2/cam.tz,pr=!started||demo?0:(PH?PHW:SHOPW)/cam.tz;cam.tx=clamp(cam.tx,Math.min(hw,(WW+pr)/2),Math.max(WW+pr-hw,(WW+pr)/2));cam.ty=clamp(cam.ty,Math.min(hh+TOPY-60/cam.tz,WH/2),Math.max(WH+110/cam.tz-hh,WH/2));const q=Math.min(1,dt*9);cam.x+=(cam.tx-cam.x)*q;cam.y+=(cam.ty-cam.y)*q;cam.z+=(cam.tz-cam.z)*q;for(const[k,x,y]of[['a',-1,0],['d',1,0],['w',0,-1],['s',0,1],['ArrowLeft',-1,0],['ArrowRight',1,0],['ArrowUp',0,-1],['ArrowDown',0,1],['ㅁ',-1,0],['ㅇ',1,0],['ㅈ',0,-1],['ㄴ',0,1]])if(keys[k]){cam.tx+=x*900*dt/cam.z;cam.ty+=y*900*dt/cam.z}};
+camStep=function(dt){const hw=W/2/cam.tz,hh=H/2/cam.tz,pr=!started||demo?0:(PH?PHW:SHOPW)/cam.tz;cam.tx=clamp(cam.tx,Math.min(hw-sideW(),(WW+pr)/2),Math.max(WW+sideW()+pr-hw,(WW+pr)/2));cam.ty=clamp(cam.ty,Math.min(hh+TOPY-60/cam.tz,WH/2),Math.max(WH+110/cam.tz-hh,WH/2));const q=Math.min(1,dt*9);cam.x+=(cam.tx-cam.x)*q;cam.y+=(cam.ty-cam.y)*q;cam.z+=(cam.tz-cam.z)*q;for(const[k,x,y]of[['a',-1,0],['d',1,0],['w',0,-1],['s',0,1],['ArrowLeft',-1,0],['ArrowRight',1,0],['ArrowUp',0,-1],['ArrowDown',0,1],['ㅁ',-1,0],['ㅇ',1,0],['ㅈ',0,-1],['ㄴ',0,1]])if(keys[k]){cam.tx+=x*900*dt/cam.z;cam.ty+=y*900*dt/cam.z}};
 const fb_drawRain=drawRain;drawRain=function(){fb_drawRain();for(let x=1760;x<W;x+=1760){g.save();g.translate(x,0);fb_drawRain();g.restore()}};
 // 1600x900에 맞춰 그린 문 닫은 뒤의 장면은 가운데에 둬요
 const fb_after=drawAfter;drawAfter=function(dt){if(PH||W<=1600)return fb_after(dt);const w=W,ox=(w-1600)/2,st0=g.setTransform.bind(g);st0(1,0,0,1,0,0);g.drawImage(IMG.aft,0,(cv.height-cv.width*.562)/2,cv.width,cv.width*.562);g.fillStyle='#0c0a18c8';g.fillRect(0,0,cv.width,cv.height);W=1600;g.setTransform=()=>st0(K,0,0,K,K*ox,0);g.save();try{g.setTransform();g.beginPath();g.rect(0,0,1600,900);g.clip();fb_after(dt)}finally{g.restore();W=w;delete g.setTransform}};

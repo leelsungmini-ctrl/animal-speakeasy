@@ -99,7 +99,7 @@ function drawReqs(){if(!started||demo||over)return;let L=Object.keys(S.req).filt
  const chip=(k,x,y,sz,n,leg)=>{const c=CARDS[k];g.save();g.beginPath();g.arc(x,y,sz/2,0,7);g.lineWidth=7;g.strokeStyle=INK;g.stroke();g.fillStyle=leg?'#ffb92c':c.a?'#ffe9bc':'#e8c890';g.fill();g.clip();g.drawImage(cardIc(k),x-sz*.46,y-sz*.44,sz*.92,sz*.92);g.restore();if(leg){const r=im2star();if(r)g.drawImage(r,x-sz*.62,y-sz*.66,sz*.5,sz*.5)}if(n>1)txt(n,x+sz*.38,y+sz*.3,PH?27:24,'#ffe07a')};
  if(wide){const st=Math.min(PH?56:64,(PH?H-300:470)/L.length),sz=st-12,Y=PH?250:222;L.forEach((k,i)=>{const c=CARDS[k],y=Y+i*st,x=X+sz/2;plk(g,'plankc',x-sz/2,y-sz/2-1,PH?410:440,sz+2);chip(k,x,y,sz,cl(k),!!c.need);g.font='24px Sign';const w=g.measureText(c.name).width;txt(c.name,x+sz*.72,y+1,24,'#8a1f14',{flat:1,al:'left'});txt(bigOf(k),x+sz*.72+w+14,y+1,19,'#2f6a1e',{flat:1,al:'left'})});return}
  // 싸우는 동안은 동물마다 하나로 모아 보여 줘요
- const G={};for(const k of L){const c=CARDS[k],id=c.a||k,q=G[id]=G[id]||{k,n:0,leg:0};q.n+=cl(k);if(c.need)q.leg=1}const sz=PH?56:52,rows=PH?3:6;Object.values(G).forEach((q,i)=>chip(q.k,X+sz/2+(i/rows|0)*(sz+12),(PH?300:222)+i%rows*(sz+12),sz,q.n,q.leg))}
+ const G={};for(const k of L){const c=CARDS[k],id=c.a||k,q=G[id]=G[id]||{k,n:0,leg:0};q.n+=cl(k);if(c.need)q.leg=1}const sz=PH?42:52,rows=6;Object.values(G).forEach((q,i)=>PH?chip(q.k,X+sz/2+i%rows*(sz+10),252+(i/rows|0)*(sz+10),sz,q.n,q.leg):chip(q.k,X+sz/2+(i/rows|0)*(sz+12),222+i%rows*(sz+12),sz,q.n,q.leg))}
 let starI=null;function im2star(){if(!starI){starI=new Image();starI.src='ui/star1.webp'}return starI.complete&&starI.width?starI:null}
 // 시간 막대 끝에서 다음 부탁이 기다려요
 $('#hour').insertAdjacentHTML('beforeend','<img id="nxC" alt="" hidden>');

@@ -36,7 +36,7 @@ let RT=null;
 const pc_update=update;update=function(dt){pc_update(dt);if(window.BOT||paused||over)return;if(!resting()){RT=null;return}
  if(!RT){RT={t:1.2,L:S.an.filter(f=>!inside(f)&&f.kills>(f.k0||0)).sort((a,b)=>(b.kills-b.k0||0)-(a.kills-a.k0||0)).slice(0,7),i:0}}
  RT.t-=dt;if(RT.t<=0&&RT.i<RT.L.length){RT.t=3.1;const f=RT.L[RT.i++];if(S.an.includes(f)&&!inside(f)&&!f.ko&&!f.mv){f.proud=2.3;const p=pos(f);talk(f,(RT.i==1?'오늘 으뜸! ':'')+(f.kills-(f.k0||0))+'마리!');if(RT.i==1){puff(p.x,p.y-hOf(f)/2,12,STARC,{v:240,r:12,k:'star'});Snd.play('heart')}}}};
-const dreams=()=>resting()&&!SHOW&&!WATCH?S.an.filter(f=>!f.mv&&!(f.proud>0)&&!bub.some(b=>b.o===f)&&nextP(f).length).sort((a,b)=>Math.max(...b.t)-Math.max(...a.t)||a.id-b.id).slice(0,4):[];
+const dreams=()=>resting()&&!SHOW&&!WATCH?dream27(S.an.filter(f=>!f.mv&&!(f.proud>0)&&!bub.some(b=>b.o===f)&&nextP(f).length).sort((a,b)=>Math.max(...b.t)-Math.max(...a.t)||a.id-b.id)):[];
 const darkC={};function darkOf(k,t){const L=look(k,t),i=k+t.join('');if(darkC[i]&&darkC[i].l===L)return darkC[i];const c=document.createElement('canvas');c.width=L.c.width;c.height=L.c.height;const x=c.getContext('2d');x.drawImage(L.c,0,0);x.globalCompositeOperation='source-in';x.fillStyle='#2b1a3a';x.fillRect(0,0,c.width,c.height);return darkC[i]={l:L,c}}
 // 그림을 네모 안에 꽉 차게
 function fitArt(k,t,x,y,w,h,dark){const L=look(k,t),b=bbox(L),s=Math.min(w/b[2],h/b[3]);g.drawImage(dark?darkOf(k,t).c:L.c,b[0],b[1],b[2],b[3],x-b[2]*s/2,y-b[3]*s/2,b[2]*s,b[3]*s)}

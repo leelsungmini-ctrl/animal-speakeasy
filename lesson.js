@@ -32,7 +32,7 @@ const look3=(x,y,z)=>{const q=PH?.86:1;Object.assign(cam,{tx:x,ty:y,tz:z*q})};
 const camHome=()=>Object.assign(cam,{tx:CX+(PH?130:170),ty:1250,tz:PH?.57:.68}),camR=()=>{const z=PH?.57:.68;Object.assign(cam,{tx:Math.max(CX+(PH?130:170),SM['s:1:1'].x-W*.16/z),ty:1250,tz:z})};
 let L0=null; // 지금 차례의 상태 {st, live, sold, thrown, cheered}
 const goHand=()=>[elAt('#go')],LES=[
- {id:'bab',pic:['a','bab'],use:'place',shop:['bab'],only:s=>s.ty=='u',onlyT:'옥상에 놓아 보세요',hand:()=>{const s=freeS('u');return[elAt('.fc[data-k=bab]'),s&&slotAt(s.id)]},start:()=>need(price('bab')),done:()=>S.an.some(f=>f.k=='bab'),bot:()=>place('bab',freeS('u').id)},
+ {id:'bab',pic:['a','bab'],use:'place',shop:['bab'],only:s=>s.ty=='u',onlyT:'옥상에 놓아 보세요',hand:()=>{const s=SL.filter(s=>s.ty=='u'&&!at(s.id)).sort((a,b)=>b.x-a.x)[0];return[elAt('.fc[data-k=bab]'),s&&slotAt(s.id)]},start:()=>need(price('bab')),done:()=>S.an.some(f=>f.k=='bab'),bot:()=>place('bab',freeS('u').id)},
  {id:'open',pic:['a','cat'],go:1,hand:goHand,done:()=>!!N,bot:()=>callNext()},
  {id:'watch',pic:['i','barley'],enter:camR,done:restNow,wait:1},
  {id:'serve',pic:['i','man0'],use:'serve',when:restNow,start(){camHome();const id=seatIds()[0];S.guests={[id]:{m:0,want:'beer',in:0,out:0,pat:999,max:999,n:0,fx:0}};S.stock.beer=Math.max(1,S.stock.beer);L0.g=id;L0.sold=S.st.sold;Snd.play('pop')},hand:()=>{const p=gpos(L0.g);return[wAt(p.x,p.y-90)]},done:()=>S.st.sold>L0.sold,bot:()=>serveClick(L0.g)},
