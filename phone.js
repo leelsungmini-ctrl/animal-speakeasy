@@ -26,7 +26,7 @@ const p_after=drawAfter;drawAfter=function(dt){if(!PH)return p_after(dt);const s
 // ---------- 처음 하는 사람의 첫 화면: 아직 안 해 본 것은 첫 밤을 시작한 뒤에 보여 줘요 ----------
 const TT0=[...document.querySelectorAll('#title button')],byT=t=>TT0.find(b=>b.textContent.includes(t)),TASTE=[['tU','필살 공격','4단까지 자란 동물 일곱의 필살 공격을 바로 눌러 봐요'],['tS','대표 조합','카피바라와 만두가 함께 쓰는 조합을 구경해요']].map(([id,a,b])=>[$('#'+id),a,b]).concat([[$('#tE'),'처음 배우기','게임 소개와 첫 밤을 처음부터 차근차근 해 봐요'],[$('#tL'),'골목 구경','오렌지를 넉넉히 받고 골목 술집을 마음껏 꾸며요'],[byT('항구 구경하기'),'항구 구경','오렌지를 넉넉히 받고 항구 술집을 마음껏 꾸며요']]);
 for(const[b]of TASTE)b.classList.add('gone');
-$('#title .sm').insertAdjacentHTML('beforeend','<button id="tT">맛보기</button>');$('#tT').onclick=()=>{Snd.init();trip=getTrip();const L=TASTE.filter(([b])=>b.id!='tR'||trip.harbor);box(`<h1>맛보기</h1><p>연습이에요. 저장된 밤은 그대로 있어요</p><div class="taste">${L.map(([,a,b],i)=>`<button data-t="${i}">${a}<small>${b}</small></button>`).join('')}</div>`,[['첫 화면으로',closeD],['기록 옮기기',moveUI]],0);for(const e of document.querySelectorAll('.taste button'))e.onclick=()=>{closeD();L[+e.dataset.t][0].onclick()}};
+$('#title .sm').insertAdjacentHTML('beforeend','<button id="tT">맛보기</button>');$('#tT').onclick=()=>{Snd.init();trip=getTrip();const L=TASTE.filter(([b])=>b.id!='tR'||trip.harbor).concat(window.pourTry?[[{onclick:pourTry},'술 따르기','직접 따라서 손님에게 밀어 줘요']]:[]);box(`<h1>맛보기</h1><p>연습이에요. 저장된 밤은 그대로 있어요</p><div class="taste">${L.map(([,a,b],i)=>`<button data-t="${i}">${a}<small>${b}</small></button>`).join('')}</div>`,[['첫 화면으로',closeD],['기록 옮기기',moveUI]],0);for(const e of document.querySelectorAll('.taste button'))e.onclick=()=>{closeD();L[+e.dataset.t][0].onclick()}};
 const p_title=titleUI;titleUI=function(){p_title();const t=getTrip(),none=!t.run&&!t.harbor&&!Object.keys(t.star||{}).length;for(const id of['tH','tM','tG'])$('#'+id).hidden=none;$('#title .post #tR').hidden=none;if(none)$('#title p').textContent='동물 바텐더와 함께 화난 식물에게서 술집을 지켜요';$('#title').classList.toggle('new',none)};
 // 끝난 구경에서 돌아오기: 멈춤 화면에 첫 화면으로 가는 단추
 const p_ui=ui;ui=function(){p_ui();const b=$('#homeB');if(b)b.hidden=!(started&&paused&&!over&&$('#dlg').hidden)};
@@ -47,7 +47,7 @@ window.onAllArt=()=>{for(const o of[cache,boxC,jc,spL,TT,WHT])for(const k in o)d
 // ---------- 소리: 아이폰은 손을 뗄 때 켜져요 ----------
 for(const t of['touchend','click'])addEventListener(t,()=>{if(Snd.state!='running')Snd.init()},true);
 // ---------- 느린 기기에서는 그림을 조금 덜 또렷하게 그려서 부드럽게 ----------
-let fps={t:0,n:0,s:0};function pace(t){const d=t-fps.t;fps.t=t;if(started&&!paused&&!document.hidden&&d<1000){fps.s+=d;if(++fps.n>=8&&fps.s>2500){const a=fps.s/fps.n;if(a>27&&QK>.56&&TOUCH){QK=Math.max(.55,QK*.82);fit()}fps.n=fps.s=0}}requestAnimationFrame(pace)}requestAnimationFrame(pace);
+let fps={t:0,n:0,s:0};function pace(t){const d=t-fps.t;fps.t=t;if(started&&!paused&&!document.hidden&&d<1000){fps.s+=d;if(++fps.n>=8&&fps.s>2500){const a=fps.s/fps.n;if(0){QK=Math.max(.55,QK*.82);fit()}fps.n=fps.s=0}}requestAnimationFrame(pace)}requestAnimationFrame(pace);
 // ---------- 세로로 든 핸드폰: 눕히라는 안내를 똑바로 선 글씨로 먼저 보여 줘요 ----------
 // 화면 세로 고정이 켜져 있으면 눕혀도 안 돌아가니, "이대로 하기"를 누르면 옆으로 누운 화면으로 해요. 고른 것은 이번에 연 동안만 기억해요
 let sideOK=false,turnP=false;const IOS=/iPhone|iPod/.test(navigator.userAgent),fsOK=!IOS&&!!(document.fullscreenEnabled&&document.documentElement.requestFullscreen);

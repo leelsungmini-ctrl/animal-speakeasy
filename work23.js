@@ -10,7 +10,7 @@ const WORK={
 function supply23(){const I=S.ing;I.grape+=WORK.sup[0];I.barley+=WORK.sup[1];const late=1+Math.floor(Object.keys(S.rooms).filter(k=>S.rooms[k]=='brew').length/2);for(const k of['grape','barley'])if(I[k]<WORK.lack)I[k]+=WORK.help*late}
 function drop23(i){if(i!='grape'&&i!='barley'||demo)return i;const I=S.ing,o=i=='grape'?'barley':'grape';return I[i]-I[o]>WORK.swap?o:i}
 // ---------- 배달: 술집 안의 모든 친구가 날라요 ----------
-const serveT=f=>(f.k=='bab'?WORK.bab[f.t[0]]:WORK.other*WORK.step**pts(f))/flock(f.k);
+const serveT=f=>(f.k=='bab'?WORK.bab[f.t[0]]:WORK.other*WORK.step**pts(f))/flock(f.k)/(tip28('b2')?1.12:1);
 const w_work=workA;workA=function(f,s,dt,p){w_work(f,s,dt,p);if(!N||demo||Lesson.on)return;f.dl=Math.max(0,(f.dl??1.5)-dt);if(f.dl>0)return;let n=f.k=='bab'?WORK.cups[f.t[0]]:1,did=0;
  for(const id of Object.keys(S.guests).filter(i=>{const q=S.guests[i];return!q.out&&!q.wait&&q.in>=1&&S.stock[q.want]>0}).sort((a,b)=>S.guests[a].pat-S.guests[b].pat)){const q=S.guests[id];if(!n||S.stock[q.want]<1)continue;n--;did=1;const c=gpos(id);shots.push({k:'serve',d:q.want,sx:p.x,sy:p.y-90,x:p.x,y:p.y-90,tx:c.x,ty:c.y-120,t:0,dur:.5,id,by:f});q.wait=1;S.stock[q.want]--;f.at=.3;f.face=Math.sign(c.x-p.x)||1}
  if(did)f.dl=serveT(f)};

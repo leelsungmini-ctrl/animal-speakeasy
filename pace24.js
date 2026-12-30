@@ -6,14 +6,16 @@ const PACE={
  walk:.7,           // 식물이 걷는 빠르기
  quiet:45,          // 시간과 시간 사이의 쉬는 초 (전에는 24)
  cap:[8,9,10,11,12,13,14], // 밤 차례대로 함께할 수 있는 동물 수
+ capT:{1:[14,15,16,17,18,19,20],2:[14,15,16,17,18,19,20],3:[14,15,16,17,18,19,20]}, // 항구, 하늘, 땅속의 동물 수 (v28)
  price:1.25,        // 동물 값
- evo:[1,1.6,1.8],   // 2단, 3단, 4단 진화 값. 진화가 일곱 밤에 걸쳐 하나씩 오도록 뒤 단계가 비싸요
+ evo:[1.15,2,3],   // 2단, 3단, 4단 진화 값. 진화가 일곱 밤에 걸쳐 하나씩 오도록 뒤 단계가 비싸요
  grow4:1.38,        // 4단이 한 마리 늘 때마다 다음 4단 값이 이만큼 곱해져요
  tired:160,         // 마지막 무리 뒤 식물이 열받기까지 (전에는 100)
- hard:{0:1.05,6:1.05,1:1.05,7:1.05,8:1,9:.97,2:.97}, // 밤마다 적의 힘을 한 번 더 곱해요
+ hard:{0:1.05,6:.94,1:1.02,7:.8,8:.95,9:.94,2:.97}, // 밤마다 적의 힘을 한 번 더 곱해요
 };
 const slowN=()=>!!(S&&!S.endless&&!S.rich&&!demo&&PACE.towns.includes(TOWN)&&!Lesson.on);
-const maxAn=()=>{if(!slowN())return 99;const h=HOODS.find(h=>h.nights.includes(S.night)),i=h?h.nights.indexOf(S.night):0;return PACE.cap[Math.min(i,PACE.cap.length-1)]};
+const capOn=()=>slowN()||!!(S&&!S.endless&&!S.rich&&!demo&&!Lesson.on&&PACE.capT[TOWN]);
+const maxAn=()=>{if(!capOn())return 99;const h=HOODS.find(h=>h.nights.includes(S.night)),i=h?h.nights.indexOf(S.night):0;const C=slowN()?PACE.cap:PACE.capT[TOWN];return C[Math.min(i,C.length-1)]};
 const capped=()=>S.an.length>=maxAn();
 // ---------- 시간 ----------
 const pc_gap=gapOf;gapOf=function(){return slowN()?PACE.quiet*(S.heat>3?.5:1):pc_gap()};
@@ -25,10 +27,10 @@ const pc_price=price;price=k=>slowN()?window.BOT&&capped()?1e9:Math.round(pc_pri
 const pc_step4=step4;step4=()=>{if(!slowN())return pc_step4();const n=n4();return n?(PACE.grow4**n-1)/n:0};
 const pc_up=upCost;upCost=(f,p)=>{const c=pc_up(f,p);return slowN()?Math.round(c*PACE.evo[f.t[p]]/5)*5:c};
 const capNo=()=>no(`오늘 밤은 ${maxAn()}마리까지예요. 이제 키워 봐요`);
-const pc_place=place;place=function(k,slot){if(slowN()&&capped()){capNo();return false}return pc_place(k,slot)};
-stage.addEventListener('pointerdown',e=>{if(!started||!S||!slowN()||!capped()||!e.target.closest('.fc'))return;Snd.init();capNo();e.stopImmediatePropagation()},true);
+const pc_place=place;place=function(k,slot){if(capOn()&&capped()){capNo();return false}return pc_place(k,slot)};
+stage.addEventListener('pointerdown',e=>{if(!started||!S||!capOn()||!capped()||!e.target.closest('.fc'))return;Snd.init();capNo();e.stopImmediatePropagation()},true);
 // 상점 위에 몇 마리인지
-const pc_ui=ui;ui=function(){pc_ui();if(!S||!started)return;let q=$('#capN');if(!q){q=document.createElement('div');q.id='capN';$('#shop').append(q)}const on=slowN();q.hidden=!on;if(on){set(q,`${S.an.length}/${maxAn()}마리`);const c=capped();q.classList.toggle('full',c);if(c)for(const e of document.querySelectorAll('.fc'))e.classList.add('poor')}};
+const pc_ui=ui;ui=function(){pc_ui();if(!S||!started)return;let q=$('#capN');if(!q){q=document.createElement('div');q.id='capN';$('#shop').append(q)}const on=capOn();q.hidden=!on;if(on){set(q,`${S.an.length}/${maxAn()}마리`);const c=capped();q.classList.toggle('full',c);if(c)for(const e of document.querySelectorAll('.fc'))e.classList.add('poor')}};
 // ---------- 쉬는 동안: 한 마리씩 뽐내고, 자랄 준비가 된 친구는 다음 모습을 떠올려요 ----------
 const resting=()=>!!(N&&N.clear>0&&slowN()&&!over);
 const nextP=f=>{const c=[0,1,2].filter(i=>!canUp(f,i)&&S.coins>=upCost(f,i));if(!c.length)return[];const m=Math.max(...c.map(i=>f.t[i]));return c.filter(i=>f.t[i]==m)};

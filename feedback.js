@@ -55,7 +55,7 @@ const fb_setup=setup;setup=function(){fb_setup();for(const b of document.querySe
 const fb_ui=ui;ui=function(){fb_ui();if(!S||!started)return;foreFit();const h=!(PC()&&paused&&!over&&!demo&&$('#dlg').hidden);if($('#keyH').hidden!=h)$('#keyH').hidden=h};
 // ---------- 전체 화면, 느린 컴퓨터 ----------
 if(fsOK&&!TOUCH&&!$('#tF')){$('#title .sm').insertAdjacentHTML('beforeend','<button id="tF">전체 화면</button>');$('#tF').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}}}
-let fq={t:0,n:0,s:0};function pacePC(t){const d=t-fq.t;fq.t=t;if(started&&!paused&&!document.hidden&&d<400){fq.s+=d;if(++fq.n>=40&&fq.s>2500){if(fq.s/fq.n>27&&QK>.6){QK=Math.max(.6,QK*.85);fit()}fq.n=fq.s=0}}requestAnimationFrame(pacePC)}if(!TOUCH)requestAnimationFrame(pacePC);
+let fq={t:0,n:0,s:0};function pacePC(t){const d=t-fq.t;fq.t=t;if(started&&!paused&&!document.hidden&&d<400){fq.s+=d;if(++fq.n>=40&&fq.s>2500){if(0){QK=Math.max(.6,QK*.85);fit()}fq.n=fq.s=0}}requestAnimationFrame(pacePC)}if(!TOUCH)requestAnimationFrame(pacePC);
 // 오른쪽 단추나 휠 단추로 끌면 어디서든 화면이 움직여요
 let pan2=null;stage.addEventListener('pointerdown',e=>{if(e.pointerType!='mouse'||!e.button||!started||demo)return;e.stopImmediatePropagation();e.preventDefault();P(e);pan2={x:ptr.x,y:ptr.y,cx:cam.tx,cy:cam.ty}},true);
 addEventListener('pointermove',e=>{if(!pan2)return;if(!(e.buttons&6)){pan2=null;return}P(e);cam.tx=pan2.cx-(ptr.x-pan2.x)/cam.z;cam.ty=pan2.cy-(ptr.y-pan2.y)/cam.z;cv.style.cursor='grabbing'},true);

@@ -173,7 +173,7 @@ const harborRun=s=>({night:3,rooms:{...fresh().rooms,'2,1':'lounge'},rlv:{},buil
 // 이긴 밤에 주는 캡슐. 금빛은 새 동물, 보통은 벽을 튼튼히 지켰을 때 전직 카드
 function award(n){if(n<2)return'';trip.caps=trip.caps||[];trip.gold=trip.gold||{};trip.ch=trip.ch||{};const o=[];if(!trip.gold[n]&&goldLeft()>0){trip.gold[n]=1;trip.caps.push('gold');o.push('<i class="cap gold"></i><span>금빛 캡슐: 새 동물</span>')}
  const u=S.wall/wallMax();if(!trip.ch[n]&&cards().length+capN('norm')<Object.keys(JOBS).length){if(u>=CHAL){trip.ch[n]=1;trip.caps.push('norm');o.push('<i class="cap norm"></i><span>벽을 잘 지켜서 전직 캡슐!</span>')}else o.push(`<span style="font-size:20px">벽을 ${CHAL*100}% 넘게 남기고 이기면 전직 캡슐도 받아요 (이번엔 ${Math.round(u*100)}%)</span>`)}return o.length?`<div class="caps">${o.join('')}</div>`:''}
-const capsuleBtn=back=>{const n=(trip.caps||[]).length;return n?[[`캡슐 열기 (${n})`,()=>gacha(back)]]:[]};
+let capsuleBtn=back=>{const n=(trip.caps||[]).length;return n?[[`캡슐 열기 (${n})`,()=>gacha(back)]]:[]};
 function thumbJob(c,k){const o=S.jobs,t=[0,0,0];S.jobs={[k]:1};t[JOBS[k].p]=3;thumb(c,k,t);S.jobs=o}
 function startHarbor(){trip=getTrip();const go2=()=>{trip.harbor=1;trip.duck=1;trip.gold=trip.gold||{};trip.caps=trip.caps||[];if(!trip.gold[2]&&goldLeft()>0){trip.gold[2]=1;trip.caps.push('gold')}trip.run=harborRun(null);setTrip(trip);wipe();trip.caps.length?gacha(rumor):rumor()};
  if((trip.run&&hoodI(trip.run.night)<1||load())&&!started)dialog('<h1>밤의 항구로 갈까요?</h1><p>지금 하던 여행은 사라져요. 모은 친구와 도감은 그대로예요</p>',[['항구로 가기',go2],['그만두기',closeD]]);else go2()}
