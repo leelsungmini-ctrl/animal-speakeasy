@@ -10,3 +10,7 @@
 .ph.low .how27b .how27 canvas{width:46px;height:46px}.ph.low #dlg .bx.how27b h1{font-size:32px}
 .ph .news img{height:98px}.ph.low .news img{height:64px}.ph .news{gap:4px 8px}.ph .news>div{padding:4px 8px 4px}
 #howB,#homeB,#contB{pointer-events:auto}
+/* 멈춤 화면 단추 넷이 서로 겹치지 않게 */
+#contB{top:236px}#howB{top:338px}#easeB{top:410px}#homeB{top:482px!important}
+.ph #contB{top:176px}.ph #howB{top:286px;width:300px}.ph #easeB{top:374px}.ph #homeB{top:462px!important;width:300px}
+.ph.low #contB{top:130px}.ph.low #howB{top:236px}.ph.low #easeB{top:316px}.ph.low #homeB{top:396px!important}
