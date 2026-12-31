@@ -21,7 +21,7 @@ function addEx(){if(!S||!S.an)return;for(const id in SP()){const k=spK(id),q=geo
  for(const f of S.an)if(seatOf(f)&&SM[f.slot]&&SM[f.slot].ty=='s'&&!f.mv){const id='k:'+f.slot,o=EXO[id]||(EXO[id]={id});Object.assign(o,{ty:'k',car:f,fit:RIDERFIT,f:0,ride:seatOf(f),...seatXY(f)});SL.push(o);SM[id]=o}}
 const gonR=q=>[Math.min(q.ax,q.bx)+140,Math.max(q.ax,q.bx)-140],cableY=(q,x)=>{const u=clamp((x-q.ax)/(q.bx-q.ax),0,1);return G-618+Math.sin(u*3.1416)*34},gonY=o=>cableY(o.geo,o.x)+283;
 function liftPos(o){o.y=lerp(G+12,G+322,o.u);o.ty=o.u>.5?'t':'x';o.f=o.u>.5?-1:0}
-function seatXY(f){const p=SM[f.slot],A=SEATART[seatOf(f).id],w=wOf(f),h=hOf(f),ax=clamp(EVOART[f.k][f.t.indexOf(3)][2][2],.38,.62),d=f.face<0?-1:1;return{x:p.x+d*(A.feet[0]-ax)*w,y:p.y-(1-A.feet[1])*h,k:fitOf(f)}}
+function seatXY(f){const p=SM[f.slot],A=SEATART[seatOf(f).id],w=wOf(f),h=hOf(f),ax=clamp((five(f)?FIVEART[f.k]:EVOART[f.k][f.t.indexOf(3)][2])[2],.38,.62),d=f.face<0?-1:1;return{x:p.x+d*(A.feet[0]-ax)*w,y:p.y-(1-A.feet[1])*h,k:fitOf(f)}}
 const x_reslot=reslot2;reslot2=()=>{x_reslot();addEx();SLA=SL};let SLA=[];
 // 옆자리 간격 계산에는 새 자리를 빼고, 물탱크 옆의 옥상 두 자리와 승강기 옆 줄은 비켜 서게 해요
 const x_layout=layout;layout=function(dt){const all=SLA.length?SLA:SL,keepL=SL;SL=all.filter(s=>!s.ex&&s.ty!='k');for(const s of SL)if(s.off){s.x-=s.off;s.off=0}x_layout(dt);

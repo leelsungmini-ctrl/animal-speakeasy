@@ -3,7 +3,7 @@
 const GROWTH={
  pool:12,far:.12,      // 한 시간을 버티면 나눠 갖는 경험치, 밤이 하나 뒤로 갈수록 늘어나는 비율
  win:2,wall:1.5,lose:.5, // 밤을 이기면 몇 시간어치를 더, 벽을 60% 넘게 지키면 또 더, 졌을 때 그 시간의 절반
- cost:{2:50,3:150,4:200}, // 3단, 4단, 전직을 배우는 값
+ cost:{2:50,3:150,4:200}, // 3단, 4단, 5단을 배우는 값
  lv:18,                // 술집 레벨 L에 필요한 총 경험치 = lv*(L-1)*(L+2)
  friend:{ele:{lv:5},fla:{lv:7},axo:{lv:9},she:{hood:2,pos:0},squ:{hood:2,pos:3},mol:{hood:3,pos:0},bat:{hood:3,pos:3}}, // 새 친구가 오는 때
 };
@@ -36,8 +36,8 @@ function share28(P){const L=S.an.filter(f=>!f.gone);if(!L.length||free28())retur
  if(window.BOT)botLearn();const l1=lvOf(q.sum);meet28();return{g,up:l1>l0?l1:0}}
 const can28=k=>{const q=[];for(let p=0;p<3;p++)for(const n of[2,3])if(!know28(k,p,n)&&know28(k,p,n-1)){q.push([p,n]);break}return q};
 const ready28=k=>can28(k).some(([,n])=>xpOf(k)>=GROWTH.cost[n])||jobReady(k);
-const jobReady=k=>JOBS[k]&&!cards().includes(k)&&know28(k,JOBS[k].p,3)&&xpOf(k)>=GROWTH.cost[4];
-function learn28(k,p,n){const q=gx(),c=GROWTH.cost[n];if(xpOf(k)<c)return false;if(n==4)trip.jobs=[...cards(),k];else{if(know28(k,p,n)||!know28(k,p,n-1))return false;q.know[k+p+n]=1}q.xp[k]-=c;if(!window.BOT)setTrip(trip);return true}
+const jobReady=k=>!gx().know[k+'5']&&[0,1,2].every(i=>know28(k,i,3))&&xpOf(k)>=GROWTH.cost[4];
+function learn28(k,p,n){const q=gx(),c=GROWTH.cost[n];if(xpOf(k)<c)return false;if(n==4){if(q.know[k+'5']||![0,1,2].every(i=>know28(k,i,3)))return false;q.know[k+'5']=1}else{if(know28(k,p,n)||!know28(k,p,n-1))return false;q.know[k+p+n]=1}q.xp[k]-=c;if(!window.BOT)setTrip(trip);return true}
 function botLearn(){for(const k of new Set(S.an.map(f=>f.k)))for(let i=0;i<4;i++){const m=[0,0,0];for(const f of S.an)if(f.k==k)f.t.forEach((v,p)=>m[p]=Math.max(m[p],v));const L=can28(k).sort((a,b)=>b[1]-a[1]||(ULT[k].p==b[0])-(ULT[k].p==a[0])||m[b[0]]-m[a[0]]);if(!L.length||xpOf(k)<GROWTH.cost[L[0][1]]||!learn28(k,...L[0]))break}}
 // ---------- 밤 안에서 ----------
 const fresh28=()=>{if(!window.BOT){const t=getTrip();if(t&&Object.keys(t).length)trip=t}gx()};

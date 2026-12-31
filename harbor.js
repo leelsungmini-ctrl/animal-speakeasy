@@ -113,7 +113,7 @@ const _buffA=buffA;buffA=function(f,s,B,dt,p,P,lv){_buffA(f,s,B,dt,p,P,lv);if(!N
  if(q=='axowine'&&go(.3)){const e=best(p,s.range+150);if(e){f.at=.14;f.face=Math.sign(e.x-x)||1;fire(f,s,e,{k:'bub',v:950,a:rnd(-.12,.12),d:(16*m+s.dmg*.7)*P,splash:110,r:16,p:0});for(const q of near(e.x,e.y-40,120,lv))q.wet=Math.max(q.wet,3)}}
  if(q=='axobeer'&&go(.75)){const e=en.filter(e=>!e.dead&&!(e.lift>0)&&reach(p,e,850)).sort((a,b)=>b.hp-a.hp)[0];if(e){hurt(e,(38*m+s.dmg)*P,{lift:2.4,stun:2.4,by:f});puff(e.x,e.y-50,12,['#ffd8ea','#fff'],{v:160,r:16,k:'foam',g:-30});Snd.play('pop')}}
  if(q=='axowhiskey'&&go(.55)){const e=best(p,s.range+120);if(e){f.at=.2;f.face=Math.sign(e.x-x)||1;fire(f,s,e,{k:'phoenix',v:1200,d:(44*m+s.dmg*1.5)*P,p:3,fire:1,splash:80,r:14});Snd.play('fire',.2)}}};
-const _entrance=entrance;entrance=function(f){_entrance(f);if(!NEWATK[f.k])return;const p=pos(f),s=st(f),m=mul()**.62*(isR('gym3a')?1.5:1),lv=p.ty=='t'?'t':'g';if(f.k=='ele')blast(f,['wine','beer','whiskey'],1.3);
+const _entrance=entrance;entrance=function(f){_entrance(f);if(!NEWATK[f.k])return;const p=pos(f),s=st(f),m=mul()**.62*1,lv=p.ty=='t'?'t':'g';if(f.k=='ele')blast(f,['wine','beer','whiskey'],1.3);
  if(f.k=='fla'){Snd.play('wave');for(const a of[1,-1])zones.push({k:'spin',x:p.x,y:p.y,s:a,t:0,max:1.8,hit:new Set(),d:(150+s.dmg*2.5)*m,by:f,lv});boom(p.x,p.y-50,300,(120+s.dmg*2)*m,{lift:1.2,stun:1,by:f,lv})}
  if(f.k=='axo'){Snd.play('heart');for(const q of S.an)if(!inside(q)){if(q.ko)q.ko=.01;else q.hp=Math.min(q.max||999,q.hp+(q.max||100)*.6);q.shield=Math.max(q.shield,70*mul()**.4);const c=pos(q);puff(c.x,c.y-60,8,['#ffd8ea','#fff'],{v:200,r:13,k:'foam'})}boom(p.x,p.y-50,360,(110+s.dmg*3)*m,{lift:1.8,stun:1.8,by:f,lv})}};
 // ---------- 새 동물: 술집 일 ----------

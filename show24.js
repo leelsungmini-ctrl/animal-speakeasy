@@ -13,7 +13,7 @@ const sh_evolve24=evolve;evolve=function(f,p){if(!showOn()||canUp(f,p)||S.coins<
  SHOW={f,p,n,old,late,c0,first,D,t:0,ph:cut?'cut':'in',P:pathOf(f.k,p),sp:0,flip:0,bit:0};if(cut){cam.tx=c0.tx;cam.ty=c0.ty}cine()};
 const lateGo=()=>{const L=SHOW.late,y=say;SHOW.late=[];if(SHOW.first)say=()=>{};try{for(const q of L)q()}finally{say=y}};
 // 구경하는 동안 표지판과 화살표는 감춰요
-const hideIn=()=>!!(SHOW&&SHOW.ph!='cut'||WATCH);
+const hideIn=()=>!!(typeof FU!='undefined'&&FU||SHOW&&SHOW.ph!='cut'||WATCH);
 const h24=f=>function(...a){if(!hideIn())return f(...a)};drawLots=h24(drawLots);drawRoomMarks=h24(drawRoomMarks);arrows=h24(arrows);
 const sh_guns=drawGuns;drawGuns=function(){if(!hideIn())return sh_guns();const m0=mounts;mounts=(...a)=>m0(...a).filter(m=>S.guns[m.id]);try{sh_guns()}finally{mounts=m0}};
 function toPh(s,ph){s.ph=ph;s.t=0}

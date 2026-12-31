@@ -61,7 +61,7 @@ const CHAIN={flambe:['플람베!','#ff9a3c'],smash:['공중 스매시!','#ffe25a
 // 손님. from=처음 오는 시간(0=밤 9시), w=자주 오는 정도, pay=술값 배수, pat=기다리는 시간 배수, eff=손님 카드에 뜨는 설명
 const GUESTS=[
   {name:'야근한 회사원',from:0,w:3,pay:1,pat:1,eff:'술을 받으면 서류를 던져 가까운 적을 기절시켜요',like:['beer','beer','wine'],say:['오늘 하루도 끝...','캬, 이 맛이지'],gift:'서류 폭탄!'},
-  {name:'멋쟁이 할머니',from:0,w:3,pay:1,pat:1,eff:'술을 받으면 벽을 고치고 친구들을 지켜 줘요',like:['wine','wine','beer'],say:['아이고 맛나다','젊을 땐 말술이었어'],gift:'뜨개질 수리!'},
+  {name:'멋쟁이 할머니',from:0,w:3,pay:1,pat:1,eff:'술을 받으면 벽을 고치고 가장 다친 친구를 낫게 해요',like:['wine','wine','beer'],say:['아이고 맛나다','젊을 땐 말술이었어'],gift:'뜨개질 수리!'},
   {name:'털보 나무꾼',from:0,w:3,pay:1,pat:1,eff:'술을 받으면 가장 튼튼한 적에게 도끼를 던져요',like:['whiskey','beer','whiskey'],say:['늘 마시던 걸로','참나무 향이군'],gift:'도끼 받아라!'},
   {name:'건배사 부장님',from:1,w:2,pay:1,pat:1,eff:'술을 받으면 건배 잔을 3분의 1 채워 줘요',like:['beer','whiskey'],say:['자, 다 같이!','한 잔 더!']},
   {name:'떠돌이 악사',from:2,w:2,pay:.5,pat:1.2,stay:12,eff:'술값은 반만 내지만 12초 동안 연주해서 친구들이 25% 빨라져요',like:['wine','beer'],say:['앙코르는 다음에']},

@@ -1,7 +1,7 @@
 // 커진 진화: 그림 크기, 자리 간격, 진화 가격, 필살 공격과 단추. 가장 마지막에 읽어요.
 // ---------- 크기 ----------
 const topPath=t=>t.indexOf(Math.max(...t)),stage4=f=>f.t.includes(3);
-const artOf=(k,t)=>{const n=Math.max(...t),A=EVOART[k];if(!n||!A)return null;const p=topPath(t),id=`evo_${k}_${'abc'[p]}${n}`;return IMG[id]?{id,b:A[p][n-1]}:null};
+const uname5=k=>window.FIVE5&&FIVE5(k)||ULT[k].name;const artOf=(k,t)=>{if(t[0]==3&&t[1]==3&&t[2]==3&&IMG['evo_'+k+'_5'])return{id:'evo_'+k+'_5',b:FIVEART[k]};const n=Math.max(...t),A=EVOART[k];if(!n||!A)return null;const p=topPath(t),id=`evo_${k}_${'abc'[p]}${n}`;return IMG[id]?{id,b:A[p][n-1]}:null};
 const e_look=look;look=function(k,t){const A=artOf(k,t);if(!A)return e_look(k,t);const j=jobKey(k,t),key='E'+A.id+j;if(cache[key])return cache[key];const i=IMG[A.id],c=document.createElement('canvas');c.width=i.width;c.height=i.height;const x=c.getContext('2d');x.drawImage(i,0,0);
  if(j){x.globalCompositeOperation='color';x.globalAlpha=.5;x.fillStyle=JOBS[k].col;x.fillRect(0,0,c.width,c.height);x.globalAlpha=1;x.globalCompositeOperation='destination-in';x.drawImage(i,0,0)}
  return cache[key]={c,w:white(c),ax:c.width*clamp(A.b[2]??.5,.38,.62),ay:c.height-2,sc:A.b[0]/c.width/(FRIENDS[k].s*1.12)}};
@@ -47,7 +47,7 @@ function ultFire(k){if(!inNight()||paused)return false;const all=S.an.filter(f=>
  if(!rd.length){no(`${Math.ceil((1-Math.max(...all.map(f=>f.u||0)))*U.cd)}초 뒤에 쓸 수 있어요`);return false}
  const ok=rd.filter(canUlt);if(!ok.length){no(rd.every(inside)?'술집 밖에 있어야 쓸 수 있어요':'지금은 움직일 수 없어요');return false}
  const L=ok.map(f=>[f,ultAim(f)]).sort((a,b)=>b[1].v-a[1].v);if(!L[0][1].n){no(en.some(e=>onMap(e))?'적이 더 가까이 오면 쓸 수 있어요':'적이 보이면 쓸 수 있어요');return false}
- const[f,A]=L[0],p=pos(f),lv=p.ty=='t'?'t':'g';f.u=0;f.at=.45;f.face=A.s;S.st.ult=(S.st.ult||0)+1;slowmo=Math.max(slowmo,.22);shake=Math.max(shake,12);Snd.play('charge');Snd.play('combo');banner(U.name+'!','',{f,t:1.15});ring(p.x,p.y-hOf(f)/2,330,'#ffe07a',.5,24);flash(p.x,p.y-80,600,'#ffe9a0',.45);puff(p.x,p.y-40,18,STARC,{v:460,r:17,k:'star'});
+ const[f,A]=L[0],p=pos(f),lv=p.ty=='t'?'t':'g';f.u=0;f.at=.45;f.face=A.s;S.st.ult=(S.st.ult||0)+1;slowmo=Math.max(slowmo,.22);shake=Math.max(shake,12);if(five(f)&&window.ultSnd)ultSnd(k);else{Snd.play('charge');Snd.play('combo')}banner(uname5(k)+'!','',{f,t:1.15});ring(p.x,p.y-hOf(f)/2,330,'#ffe07a',.5,24);flash(p.x,p.y-80,600,'#ffe9a0',.45);puff(p.x,p.y-40,18,STARC,{v:460,r:17,k:'star'});
  holdA(f,A.s,HOLD[k]||.5);ULTDO[k](f,st(f),p,lv,A.s,MU());ui();return true}
 const after=(ev,o={})=>{zones.push({k:'none',t:0,max:Math.max(...ev.map(e=>e[0]))+.1,ev:ev.map(([t,f])=>({t,f})),...o})};
 const ULTDO={
@@ -87,7 +87,7 @@ const e_drawA=drawA;drawA=function(f){if(f.away>0)return;const h=f.hop;if(!h)ret
 // ---------- 단추: 술과 건배 잔 사이. 같은 동물은 단추 하나로 묶고 준비된 수를 보여 줘요 ----------
 const UB=document.createElement('div');UB.id='ults';$('#dock').append(UB);let ubKey='';
 const ultKinds=()=>{const o=[];for(const f of S.an)if(ultOf(f)&&!o.includes(f.k))o.push(f.k);return Object.keys(ULT).filter(k=>o.includes(k))};
-function ultUI(){const on=started&&S&&!demo&&!over&&N,L=on?ultKinds():[];UB.hidden=!L.length;const key=L.map(k=>k+(jobOn(k)?'j':'')).join();if(key!=ubKey){ubKey=key;UB.innerHTML=L.map((k,i)=>`<button data-u="${k}" aria-label="${ULT[k].name}"><canvas width="200" height="176"></canvas><u></u><em></em><b>${ULT[k].name}</b><i></i><kbd>${i<6?i+4:''}</kbd></button>`).join('');for(const b of UB.children){const k=b.dataset.u,t=[0,0,0];t[ULT[k].p]=3;thumb(b.querySelector('canvas'),k,t);b.onclick=()=>{b.blur();ultFire(k)}}}
+function ultUI(){const on=started&&S&&!demo&&!over&&N,L=on?ultKinds():[];UB.hidden=!L.length;const key=L.map(k=>k+(jobOn(k)?'j':'')+uname5(k)).join();if(key!=ubKey){ubKey=key;UB.innerHTML=L.map((k,i)=>`<button data-u="${k}" aria-label="${uname5(k)}"><canvas width="200" height="176"></canvas><u></u><em></em><b>${uname5(k)}</b><i></i><kbd>${i<6?i+4:''}</kbd></button>`).join('');for(const b of UB.children){const k=b.dataset.u,t=[0,0,0];t[ULT[k].p]=3;thumb(b.querySelector('canvas'),k,window.FIVE5&&FIVE5(k)?[3,3,3]:t);b.onclick=()=>{b.blur();ultFire(k)}}}
  for(const b of UB.children){const k=b.dataset.u,A=S.an.filter(f=>f.k==k&&ultOf(f)),r=A.filter(f=>(f.u||0)>=1&&!inside(f)&&!f.ko),m=Math.max(...A.map(f=>f.u||0)),out=A.some(f=>!inside(f)),rdy=r.length>0;b.classList.toggle('ready',rdy&&!!inNight());b.classList.toggle('wait',!rdy);b.querySelector('u').style.setProperty('--p',rdy?0:1-Math.min(1,m));set(b.querySelector('em'),rdy?'':!out?'안에 있음':m>=1?'쉬는 중':Math.ceil((1-m)*ULT[k].cd));set(b.querySelector('i'),A.length>1?`${r.length}/${A.length}`:'')}}
 const e_ui=ui;ui=function(){e_ui();if(S&&started)ultUI()};
 addEventListener('keydown',e=>{const i=+e.key-4;if(i>=0&&started&&S&&!e.repeat&&!paused&&!over&&!demo&&$('#dlg').hidden){const k=ultKinds()[i];if(k)ultFire(k)}});

@@ -30,7 +30,7 @@ function guestDone(id,q,p){addToast(TOAST.sale);
 function guestLeft(id,q){const p=gpos(id);if(q.m==6){const d=Math.min(S.wall-1,wallMax()*.1);if(d>0){S.wall-=d;shake=Math.max(shake,16);Snd.play('wall');puff(p.x,p.y-60,18,['#a8a0c0','#7a5a48'],{v:300,r:13});say(p.x,p.y-280,`포도가 벽을 부쉈어요 -${Math.round(d)}`,{c:'#ff9a7a',size:34,t:2})}q.say='속았지!'}
  if(q.m==7){mood={t:20,r:.45};q.say='별 한 개!';say(p.x,p.y-280,'나쁜 소문이 났어요',{c:'#ff9a7a',size:34,t:2})}}
 // 싸움을 돕는 소방관: 적이 많은 쪽을 물로 밀고 적셔요
-function giftMore(m,p,M){if(m!=8)return;const L=en.filter(e=>!e.dead&&e.route!='t'&&e.x>0&&e.x<WW),s=L.filter(e=>e.x>CX).length*2>=L.length?1:-1,x=s>0?RX()+10:LX-10;Snd.play('wave');for(const y of[G+10,G-190])zones.push({k:'wave',x,y,s,t:0,max:1.5,hit:new Set(),m:M*.5,ex:{wet:7},soda:1,lv:null});ring(x,G-60,220,'#bff0ff',.5,22)}
+function giftMore(m,p,M){if(m!=8)return;const L=en.filter(e=>!e.dead&&e.route!='t'&&e.x>0&&e.x<WW),s=L.filter(e=>e.x>CX).length*2>=L.length?1:-1,x=s>0?RX()+10:LX-10;Snd.play('wave');for(const y of[G+10])zones.push({k:'wave',x,y,s,t:0,max:1.5,hit:new Set(),m:M*.5,ex:{wet:7},soda:1,lv:null});ring(x,G-60,220,'#bff0ff',.5,22)}
 const musicOn=()=>Object.values(S.guests).some(q=>q.play>0);
 function barStep(dt){mood.t-=dt;if(mood.t<=0)mood.r=1;if(N&&!N.clear)addToast(dt/TOAST.time);const r=S.toast>=1;if(r&&!toastRdy&&N&&!N.clear){toastRdy=true;Snd.play('heart');if(!S.found.cheer&&!window.BOT){S.found.cheer=1;bn={a:'건배 잔이 찼어요! 오른쪽 아래를 누르세요',b:'',t:0,max:3.2,sm:1}}}
  for(const id in S.guests){const q=S.guests[id];if(q.play>0){q.play-=dt;const p=gpos(id);if(Math.random()<dt*3)parts.push({x:p.x+rnd(-40,40),y:p.y-170,vx:rnd(-50,50),vy:-90,g:0,life:0,max:1.3,r:rnd(15,24),k:'note',c:pick(['#ffd23c','#a8f0d8','#ffb4c8'])});if(q.play<=0)q.out=.01}}}

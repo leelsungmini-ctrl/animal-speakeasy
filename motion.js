@@ -1,10 +1,10 @@
 // 진화한 동물을 팔다리 따로 움직이게 해요. 부위 그림은 m/<이름>.js, 몸짓은 motion_data.js(MOVES)에 있어요.
 // 옛 파일은 고치지 않고 warp, drawA, drawShots, stepA만 감싸요. 체력, 공격력, 공격 간격은 건드리지 않아요. news.js 앞에 불러와요.
 const MO=(()=>{
-const D2R=Math.PI/180,R={},LS={},FORMS=[];for(const k in EVOART)for(const b of'abc')for(const n of[1,2,3])if(MOVES[`${k}_${b}${n}`])FORMS.push(`evo_${k}_${b}${n}`);const isForm=new Set(FORMS);
+const D2R=Math.PI/180,R={},LS={},FORMS=[];for(const k in EVOART)for(const b of'abc')for(const n of[1,2,3])if(MOVES[`${k}_${b}${n}`])FORMS.push(`evo_${k}_${b}${n}`);for(const k in FIVEART)if(MOVES[k+'_5'])FORMS.push(`evo_${k}_5`);const isForm=new Set(FORMS);
 // ---------- 부위 그림 받기 ----------
 window.motionPack=(id,o,url)=>{const i=new Image();i.onload=()=>{build(id,o,i)};i.onerror=()=>{LS[id]=null};i.src=url};
-const VER='2';
+const VER='3';
 function need(id){id=id.replace('evo_','');if(R[id])return R[id];if(!isForm.has('evo_'+id))return null;const q=LS[id];if(q===1||q&&q>performance.now())return null;LS[id]=1;const s=document.createElement('script');s.src=`m/${id}.js?v=${VER}`;s.onload=()=>s.remove();s.onerror=()=>{s.remove();LS[id]=performance.now()+8000};document.head.append(s);return null}
 // ---------- 몸짓 글 읽기 ----------
 // '이름:각도,x,y,sx,sy' 를 띄어쓰기로 이어 써요. 이름 끝의 *는 그 이름으로 시작하는 뼈 전부, 각도의 10+4는 뒤로 갈수록 4도씩 더.

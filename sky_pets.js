@@ -35,7 +35,7 @@ const p_buffA=buffA;buffA=function(f,s,B,dt,p,P,lv){p_buffA(f,s,B,dt,p,P,lv);if(
  if(B.k=='wine'&&go(.4)){const L=en.filter(e=>!e.dead&&!e.out&&reach(p,e,820));if(L.length){const e=pick(L);zones.push({k:'rain',x:e.x,y:e.y-10,t:0,max:.32});for(const q of near(e.x,e.y-40,120,lv))q.wet=Math.max(q.wet,4);zapGo(f,p.x,p.y-100,e,lv,(13*m+s.dmg*.7)*P,s.jump+1)}}
  if(B.k=='beer'&&go(1)){for(const q of S.an)if(!inside(q)&&!q.ko&&Math.hypot(pos(q).x-p.x,pos(q).y-p.y)<620)q.shield=Math.max(q.shield,46*P*mul()**.4);const L=en.filter(e=>!e.dead&&!(e.lift>0)&&!isBig(e)&&reach(p,e,700)).slice(0,3);for(const e of L){hurt(e,(24*m+s.dmg)*P,{lift:1.8,stun:1.8,by:f});puff(e.x,e.y-40,8,FOAM,{v:140,r:17,k:'foam',g:-20})}if(L.length)Snd.play('pop')}
  if(B.k=='whiskey'&&go(.3)){const L=en.filter(e=>!e.dead&&!e.out&&reach(p,e,760));if(L.length){const e=pick(L),x=e.x+rnd(-40,40),y=e.y;for(let i=0;i<3;i++)parts.push({x:x+rnd(-20,20),y:y-420+i*90,vx:0,vy:900,g:0,life:0,max:.4,r:rnd(10,18),c:pick(FIRE),k:'flame'});after([[.25,()=>{puff(x,y-20,8,FIRE,{v:260,r:14,g:-90});boom(x,y-40,120,(21*m+s.dmg*.7)*P,{fire:1,burn:1.4,by:f,lv})}]]);Snd.play('fire',.3)}}};
-const p_ent=entrance;entrance=function(f){p_ent(f);const p=pos(f),s=st(f),m=mul()**.62*(isR('gym3a')?1.5:1),lv=p.ty=='t'?'t':'g';
+const p_ent=entrance;entrance=function(f){p_ent(f);const p=pos(f),s=st(f),m=mul()**.62*1,lv=p.ty=='t'?'t':'g';
  if(f.k=='she'){boom(p.x,p.y-50,420,(120+s.dmg*3)*m,{lift:1.5,stun:1.5,by:f,lv});strongE(lv,4).forEach((e,i)=>after([[.2+i*.12,()=>boltAt(e,(90+s.dmg*2)*m,f,lv)]]))}
  if(f.k=='squ'){Snd.play('whoomph');for(const d of[1,-1])zones.push({k:'gale',x:p.x,y:p.y-60,s:d,t:0,max:.8});boom(p.x,p.y-50,620,(100+s.dmg*2.4)*m,{knock:230,stun:.8,by:f,lv})}};
 // ---------- 술집 일 ----------
