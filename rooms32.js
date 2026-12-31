@@ -37,10 +37,10 @@ const nb32txt=(r,c,f)=>NB32.filter(n=>n.includes(r)).map(n=>{const o=n[0]==r?n[1
 const inR=r=>S.an.filter(f=>{if(f.ko>0||f.mv||f.fly)return false;const p=pos(f);return p.ty=='r'&&p.room==r}),roomK=f=>(f.slot||'').split(':')[1],top32=f=>f.t.includes(3);
 const stage32=()=>{const L=inR('stage');if(!L.length)return 1;return 1+R32.show[lv2('stage')?1:0]+(L.some(top32)?R32.star:0)};
 const belt32=f=>1+R32.up*Math.min(f.belt||0,R32.cap);
-const ko32=f=>count('onsen')?R32.ko[lv2('onsen')?1:0]:1;
+const ko32=f=>(count('onsen')?R32.ko[lv2('onsen')?1:0]:1)*(tip28('h2')?1.25:1);
 const rest32=p=>Math.max(p.room=='onsen'?R32.rest[lv2('onsen')?1:0]:1,isR('onsen3a')?R32.restAll:1);
-const arm32=()=>count('shop')?1+(isR('shop3b')?R32.armMax:R32.arm[lv2('shop')?1:0]):1;
-const rooms32J=j=>{if(pairOn('bar','stage'))j.rate+=R32.rate};
+const arm32=()=>(count('shop')?1+(isR('shop3b')?R32.armMax:R32.arm[lv2('shop')?1:0]):1)*(tip28('m1')?1.12:1);
+const rooms32J=j=>{if(pairOn('bar','stage'))j.rate+=R32.rate;tips33J(j)};
 // ---------- 옛 라운지는 주방으로 ----------
 const fixRooms=s=>{if(!s||!s.rooms)return s;for(const k in s.rooms)if(s.rooms[k]=='lounge'){s.rooms[k]='kitchen';for(const g in s.guests||{})if(g.startsWith(k+':'))delete s.guests[g]}for(const g in s.guests||{}){const k=g.split(':')[0];if(s.rooms[k]!='bar')delete s.guests[g]}for(const f of s.an||[]){delete f.eat32;delete f.hot32;delete f.fast5;delete f.sh32}return s};
 const r32_begin=begin;begin=function(s,...a){fixRooms(s);DISH.length=0;GC32={};r32_begin(s,...a);fixRooms(S)};
@@ -57,7 +57,7 @@ const DISH=[];
 const eats=()=>S.an.filter(f=>!inside(f)&&!f.ko&&!f.mv&&!f.fly&&!(f.away>0)&&!DISH.some(d=>d.f==f)&&!(f.eat32>T+R32.quickT*.5));
 function pickEat(){const L=eats();if(!L.length)return null;const v=f=>{const s=f.max||st(f).hp,hurtU=1-Math.min(1,f.hp/s),U=ultOf(f);return hurtU*1.4+(U&&(f.u||0)<1?.5+(f.u||0)*.4:0)+Math.random()*.15};return L.sort((a,b)=>v(b)-v(a))[0]}
 function eat32(f,hot){const s=st(f),p=pos(f);f.hp=Math.min(s.hp,f.hp+s.hp*R32.heal);if(ultOf(f))f.u=Math.min(1,(f.u||0)+R32.fill);f.eat32=T+R32.quickT;f.hot32=hot;f.at=Math.max(f.at,.2);S.st.dish=(S.st.dish||0)+1;if(window.BOT)return;say(p.x,p.y-hOf(f)-14,hot?'후끈!':'냠!',{c:hot?'#ff9a5a':'#c8f0a0',size:30,t:.8});puff(p.x,p.y-hOf(f)*.6,6,['#fff3cf','#ffd23c'],{v:120,r:9,k:'star'});Snd.play('gulp',.3)}
-function cook32(dt){S.kt=S.kt||{};for(const k in S.rooms){if(S.rooms[k]!='kitchen')continue;const L=rlv(k),n=S.an.filter(f=>inside(f)&&!f.ko&&!f.mv&&roomK(f)==k).length,per=R32.dish[L>1?1:0]/(1+R32.cook*n);S.kt[k]=Math.min(1,(S.kt[k]||0)+dt/per);if(S.kt[k]<1||!en.some(e=>!e.dead))continue;const[c,f]=k.split(',').map(Number),hot=rv(k)=='kitchen3b';let did=0;for(let i=0;i<(rv(k)=='kitchen3a'?2:1);i++){const q=pickEat();if(!q)break;did=1;if(window.BOT)eat32(q,hot);else DISH.push({f:q,hot,t:-i*.12,x:colX(c)+262,y:topY(f)+170})}if(did){S.kt[k]=0;Snd.play('pick',.2)}}
+function cook32(dt){S.kt=S.kt||{};for(const k in S.rooms){if(S.rooms[k]!='kitchen')continue;const L=Math.min(3,rlv(k)),n=S.an.filter(f=>inside(f)&&!f.ko&&!f.mv&&roomK(f)==k).length,per=R32.dish[L>1?1:0]/(1+R32.cook*n);S.kt[k]=Math.min(1,(S.kt[k]||0)+dt/per);if(S.kt[k]<1||!en.some(e=>!e.dead))continue;const[c,f]=k.split(',').map(Number),hot=rv(k)=='kitchen3b';let did=0;for(let i=0;i<(rv(k)=='kitchen3a'?2:1);i++){const q=pickEat();if(!q)break;did=1;if(window.BOT)eat32(q,hot);else DISH.push({f:q,hot,t:-i*.12,x:colX(c)+262,y:topY(f)+170})}if(did){S.kt[k]=0;Snd.play('pick',.2)}}
  for(let i=DISH.length-1;i>=0;i--){const d=DISH[i];d.t+=dt/.75;if(d.t>=1){DISH.splice(i,1);if(S.an.includes(d.f)&&!d.f.ko&&!inside(d.f))eat32(d.f,d.hot)}}}
 // ---------- 시간마다 ----------
 function train32(dt){const L=lv2('gym')?1:0;for(const f of inR('gym')){if((f.belt||0)>=R32.cap)continue;f.bt=(f.bt||0)+dt/R32.belt[L]*(nbHas(roomK(f),'onsen')?R32.sweat:1);if(f.bt>=1){f.bt=0;f.belt=(f.belt||0)+1;const p=pos(f);if(!window.BOT){say(p.x,p.y-hOf(f)-10,f.belt>=R32.cap?'검은 띠!':'띠 하나 더!',{c:'#ffe07a',size:32,t:1.2});puff(p.x,p.y-70,10,STARC,{v:220,r:11,k:'star'});Snd.play('done')}}}}

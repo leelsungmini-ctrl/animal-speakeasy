@@ -16,7 +16,7 @@ const PACE={
 const slowN=()=>!!(S&&!S.endless&&!S.rich&&!demo&&PACE.towns.includes(TOWN)&&!Lesson.on);
 const capOn=()=>slowN()||!!(S&&!S.endless&&!S.rich&&!demo&&!Lesson.on&&PACE.capT[TOWN]);
 const maxAn=()=>{if(!capOn())return 99;const h=HOODS.find(h=>h.nights.includes(S.night)),i=h?h.nights.indexOf(S.night):0;const C=slowN()?PACE.cap:PACE.capT[TOWN];return C[Math.min(i,C.length-1)]};
-const capped=()=>S.an.length>=maxAn();
+const capped=()=>S.an.filter(f=>!f.temp).length>=maxAn();
 // ---------- 시간 ----------
 const pc_gap=gapOf;gapOf=function(){return slowN()?PACE.quiet*(S.heat>3?.5:1):pc_gap()};
 const pc_start=startHour;startHour=function(){const o=N;pc_start();if(N&&N!==o){RAGET=slowN()?PACE.tired:100;if(slowN()&&!N.slow){N.slow=1;for(const q of N.q)q.t*=PACE.time}for(const f of S.an)f.k0=f.kills}};
@@ -30,7 +30,7 @@ const capNo=()=>no(`오늘 밤은 ${maxAn()}마리까지예요. 이제 키워 �
 const pc_place=place;place=function(k,slot){if(capOn()&&capped()){capNo();return false}return pc_place(k,slot)};
 stage.addEventListener('pointerdown',e=>{if(!started||!S||!capOn()||!capped()||!e.target.closest('.fc'))return;Snd.init();capNo();e.stopImmediatePropagation()},true);
 // 상점 위에 몇 마리인지
-const pc_ui=ui;ui=function(){pc_ui();if(!S||!started)return;let q=$('#capN');if(!q){q=document.createElement('div');q.id='capN';$('#shop').append(q)}const on=capOn();q.hidden=!on;if(on){set(q,`${S.an.length}/${maxAn()}마리`);const c=capped();q.classList.toggle('full',c);if(c)for(const e of document.querySelectorAll('.fc'))e.classList.add('poor')}};
+const pc_ui=ui;ui=function(){pc_ui();if(!S||!started)return;let q=$('#capN');if(!q){q=document.createElement('div');q.id='capN';$('#shop').append(q)}const on=capOn();q.hidden=!on;if(on){set(q,`${S.an.filter(f=>!f.temp).length}/${maxAn()}마리`);const c=capped();q.classList.toggle('full',c);if(c)for(const e of document.querySelectorAll('.fc'))e.classList.add('poor')}};
 // ---------- 쉬는 동안: 한 마리씩 뽐내고, 자랄 준비가 된 친구는 다음 모습을 떠올려요 ----------
 const resting=()=>!!(N&&N.clear>0&&slowN()&&!over);
 const nextP=f=>{const c=[0,1,2].filter(i=>!canUp(f,i)&&S.coins>=upCost(f,i));if(!c.length)return[];const m=Math.max(...c.map(i=>f.t[i]));return c.filter(i=>f.t[i]==m)};

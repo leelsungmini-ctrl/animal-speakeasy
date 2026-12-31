@@ -5,12 +5,12 @@ const know5=k=>free28()||!!gx().know[k+'5'];
 const hero5=(k,x,y,z,o={},f={k,t:T5})=>{const a=MOF,b=MOMODE;MOF=f;MOMODE='fly';try{warp(g,look(k,T5),x,y,FRIENDS[k].s*1.12*z,o)}finally{MOF=a;MOMODE=b}};
 // ---------- 셋 모으기 ----------
 // 갈래마다 하나씩, 세 마리. 술집 안에 있어도 돼요
-function trio5(k){if(!FIVE[k]||has5(k))return null;const L=S.an.filter(f=>f.k==k&&!five(f)&&!f.gone),o=[],go=p=>{if(p==3)return true;for(const f of L)if(f.t[p]==3&&!o.includes(f)){o.push(f);if(go(p+1))return true;o.pop()}return false};return go(0)?o:null}
-const lack5=k=>{const L=S.an.filter(f=>f.k==k&&!five(f)),q=[0,0,0],u=[];for(let p=0;p<3;p++){const f=L.find(f=>f.t[p]==3&&!u.includes(f));if(f){u.push(f);q[p]=1}}return q};
+function trio5(k){if(!FIVE[k]||has5(k))return null;const L=S.an.filter(f=>f.k==k&&!five(f)&&!f.gone&&!f.temp),o=[],go=p=>{if(p==3)return true;for(const f of L)if(f.t[p]==3&&!o.includes(f)){o.push(f);if(go(p+1))return true;o.pop()}return false};return go(0)?o:null}
+const lack5=k=>{const L=S.an.filter(f=>f.k==k&&!five(f)&&!f.temp),q=[0,0,0],u=[];for(let p=0;p<3;p++){const f=L.find(f=>f.t[p]==3&&!u.includes(f));if(f){u.push(f);q[p]=1}}return q};
 const kinds5=()=>[...new Set(S.an.map(f=>f.k))].filter(k=>know5(k)&&trio5(k));
 const free5=f=>!f.mv&&!f.fly&&!f.evo&&!(f.away>0)&&!(f.ko>0);
 function merge5(L,f){const o=L.filter(q=>q!==f);for(const q of o){f.paid+=q.paid;f.ep=(f.ep||0)+(q.ep||0);f.kills+=q.kills;f.dmgSum=(f.dmgSum||0)+(q.dmgSum||0);f.xd=(f.xd||0)+(q.xd||0);if(q.tank&&f.tank)f.tank.push(...q.tank);q.gone=1}
- S.an=S.an.filter(q=>!o.includes(q));f.t=[...T5];f.u=1;f.sp=1;f.s5=1.4;f.buff=null;f.las=null;f.ko=0;f.stun=0;f.rest=1;S.st.five=(S.st.five||0)+1;S.found['five_'+f.k]=1;if(sel&&sel.f&&sel.f!==f)sel=null;reslot();jobs();f.hp=st(f).hp;return f}
+ S.an=S.an.filter(q=>!o.includes(q));f.t=[...T5];f.u=1;f.sp=1;f.s5=1.4;f.buff=null;f.las=null;f.ko=0;f.stun=0;f.rest=1;S.st.five=(S.st.five||0)+1;if(!S.rich&&!window.BOT&&trip&&!trip.m5){trip.m5=1;setTrip(trip)}S.found['five_'+f.k]=1;if(sel&&sel.f&&sel.f!==f)sel=null;reslot();jobs();f.hp=st(f).hp;return f}
 function fuse5(k,at){const L=trio5(k);if(!L||over||paused||demo||FU||!know5(k))return false;if(!L.every(free5)){no('셋 다 자리에 있을 때 합칠 수 있어요');return false}
  const f=at&&L.includes(at)&&!inside(at)?at:L.find(q=>pos(q).ty=='s')||L.find(q=>!inside(q))||L[0];
  if(window.BOT||REDUCE){merge5(L,f);if(!window.BOT){banner(FIVE[k].n,FIVE[k].d,{t:3});ui();panel()}return true}

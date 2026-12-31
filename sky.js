@@ -45,7 +45,7 @@ function strike(f,D){const she=S.an.find(q=>q.k=='she'&&!inside(q)&&!q.ko&&!q.mv
 // ---------- 균형: 배가 평평하면 모두 빨라져요 ----------
 const k_st=st;st=function(f,T3){const s=k_st(f,T3);if(!T3&&SK()&&sky&&sky.even&&started&&pos(f).ty!='r')s.cd/=SKY.evenAs;return s};
 // ---------- 날개 끝에서 떨어지기 ----------
-const goneB=new Set();
+
 function plunge(e,by){if(e.dead||e.out)return;const s=e.side;S.st.drop=(S.st.drop||0)+1;Snd.play('drop');
  if(T-(plunge.t||-9)>.25){plunge.t=T;say(e.x,G-110,'추락!',{c:'#ffe25a',size:isBig(e)?64:44,t:1.1});chain('drop',{x:e.x,y:G,h:120})}
  if(cl('q_L')&&by)boom(e.x-s*120,G-40,240,70*M6(),{knock:90,by});
@@ -81,7 +81,7 @@ const k_upd2=update;update=function(dt){const L=SK()?shots.filter(p=>p.k=='star2
 // ---------- 새 자리 ----------
 const k_sites=sites;sites=function(){if(!SK())return k_sites();const o=[];for(const s of[-1,1])o.push('balc:'+s,'lift:'+s,'gon:'+s,'bal:'+s,'prop:'+s);return o};
 const k_geo=geo;geo=function(id){const k=spK(id),n=spN(id);if(k=='bal'){const x=rowE(n)+n*560;return{side:n,ax:x,ay:G-250,x,y:G-250}}if(k=='prop'){const x=tipX(n)-n*30;return{side:n,ax:x,ay:G+10,x:x+n*66,y:G+8}}return k_geo(id)};
-const k_open=openSites;const skySpot=k=>SK()?!['tank','tower'].includes(k):!['bal','prop'].includes(k);
+
 // ---------- 끝없는 새벽 ----------
 const k_end=endWave;endWave=function(n){if(!SK())return k_end(n);const X=[[['rice',4+n,'B',3,1.6],['pum',1+(n>>2),'B',5,4]],[['aga',2+(n>>1),'B',3,2.6],['bur',2+(n>>2),'B',5,2.6]],[['plu',2+(n>>2),'B',2,4],['gin',2+(n>>2),'B',5,3]],[['dan',10+n,'B',2,.7],['oak',3+(n>>1),'B',6,2.4]]][n%4];return[['barley',28,'B',0,.3],['grape',10+n,'B',2,1],['grape',6,'B',8,1,1],...X]};
 // ---------- 이름과 소리 ----------

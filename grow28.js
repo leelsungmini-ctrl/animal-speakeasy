@@ -11,7 +11,7 @@ const PAW='<svg class="paw" viewBox="0 0 32 32" aria-label="경험치"><g stroke
 const LOCK28='아직 못 배웠어요',ALL28=()=>[...CORE,...Object.keys(GROWTH.friend)];
 const poolOf=f=>GROWTH.pool*(1+GROWTH.far*f),own28=()=>[...(trip.duck||S&&S.roster&&S.roster.includes('duck')?CORE:ROSTER0),...pets()];
 const wanted28=f=>{let s=0;for(let i=0;i<f;i++)s+=poolOf(i)*8;return s}; // f번째 밤까지 왔다면 이만큼은 모았을 거예요
-const lvNeed=l=>GROWTH.lv*(l-1)*(l+2),lvOf=s=>{let l=1;while(lvNeed(l+1)<=s)l++;return l};
+const lvNeed=l=>{const m=Math.min(l,D33.lvFlat);return GROWTH.lv*(m-1)*(m+2)+D33.lvStep*(l-m)},lvOf=s=>{let l=1;while(lvNeed(l+1)<=s)l++;return l};
 // ---------- 저장: trip.gx = {xp:{동물:남은 것}, tot:{동물:모은 것}, sum, know:{배운 모습}, tip:{비법}, nw:[방금 온 친구]} ----------
 function gx(){const t=trip;if(t.gx)return t.gx;const q=t.gx={xp:{},tot:{},sum:0,know:{},tip:{},nw:[]};
  // 예전부터 하던 사람: 이긴 밤만큼 경험치를 채우고, 이미 본 모습은 배운 것으로 해요
@@ -22,7 +22,7 @@ function gx(){const t=trip;if(t.gx)return t.gx;const q=t.gx={xp:{},tot:{},sum:0,
  t.caps=[];return q}
 function catchUp(far){const q=trip.gx,E=wanted28(far)*.9;if(q.sum>=E)return;const L=own28(),each=E/Math.max(4,L.length);for(const k of L){const a=each-(q.tot[k]||0);if(a>0){q.tot[k]=(q.tot[k]||0)+a;q.xp[k]=(q.xp[k]||0)+a}}q.sum=Math.max(q.sum,E)}
 const xpOf=k=>Math.floor(gx().xp[k]||0),know28=(k,p,n)=>n<2||!!gx().know[k+p+n];
-const free28=()=>!S||S.rich||demo;
+const free28=()=>!S||S.rich||demo||!!S.day;
 // ---------- 새 친구 ----------
 function join28(k){if(pets().includes(k))return;trip.pets=[...pets(),k];const q=trip.gx;q.nw.push(k);if(S&&S.roster&&!S.roster.includes(k)&&!S.rich)S.roster.push(k);if(trip.run&&trip.run.roster&&!trip.run.roster.includes(k))trip.run.roster.push(k);
  // 늦게 온 친구도 금방 따라오게
@@ -48,7 +48,7 @@ const g_upd=update;update=function(dt){const c=N&&!N.clear;g_upd(dt);if(c&&N&&N.
 function end28(win){if(!S||free28()||S.xEnd)return;S.xEnd=1;fresh28();const P=poolOf(farOf(S.night)),k=win?1+GROWTH.win+(S.wall/wallMax()>=CHAL?GROWTH.wall:0):GROWTH.lose,l0=lvOf(gx().sum);share28(P*k);S.xLv=lvOf(gx().sum)>l0;if(!window.BOT)setTrip(trip)}
 const row28=()=>{const g=S.xg||{},L=Object.keys(g).sort((a,b)=>g[b]-g[a]).slice(0,5);if(!L.length)return null;const e=document.createElement('div');e.className='xpr';e.innerHTML=L.map(k=>`<div class="${ready28(k)?'rd':''}"><canvas width="150" height="150" data-k="${k}"></canvas><b>${PAW}+${Math.round(g[k])}</b>${ready28(k)?'<em>배울 수 있어요</em>':''}</div>`).join('');return e};
 function dress28(win){const B=$('#dlg .bx');if($('#dlg').hidden||!B||B.querySelector('.xpr'))return;const r=row28(),w=B.lastElementChild;if(!r||!w)return;w.before(r);for(const c of r.querySelectorAll('canvas'))thumb(c,c.dataset.k,[0,0,0]);
- const b=document.createElement('button');b.textContent='친구 수첩';if(r.querySelector('.rd'))b.className='grn';b.onclick=()=>{const save=[...B.childNodes],c=B.className;friends28(r.querySelector('.rd canvas')?.dataset.k,()=>{const D=$('#dlg .bx');D.className=c;D.replaceChildren(...save);D.scY=0;D.style.translate='';slideAll();const n=row28();if(n){r.replaceWith(n);for(const c of n.querySelectorAll('canvas'))thumb(c,c.dataset.k,[0,0,0])}})};w.append(b)}
+ for(const o of B.querySelectorAll('button'))if(/^친구 수첩/.test(o.textContent))o.remove();const b=document.createElement('button');b.textContent=g_cap()?'친구 수첩 !':'친구 수첩';if(r.querySelector('.rd'))b.className='grn';b.onclick=()=>{const save=[...B.childNodes],c=B.className;friends28(r.querySelector('.rd canvas')?.dataset.k,()=>{const D=$('#dlg .bx');D.className=c;D.replaceChildren(...save);D.scY=0;D.style.translate='';slideAll();const n=row28();if(n){r.replaceWith(n);for(const c of n.querySelectorAll('canvas'))thumb(c,c.dataset.k,[0,0,0])}})};w.append(b)}
 const g_won=nightWon;nightWon=function(){end28(true);g_won();if(!window.BOT&&!S.rich)dress28(1)};
 const g_lose=lose;lose=function(){const w=over;if(!w)end28(false);g_lose();if(!window.BOT&&!w&&over&&!S.rich)dress28(0)};
 award=function(){return''};

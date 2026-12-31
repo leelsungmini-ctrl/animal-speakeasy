@@ -1,0 +1,6 @@
+/* 금 간 벽: 막대 오른쪽 끝의 빗금 */
+#wall .crk36{position:absolute;right:0;top:0;bottom:0;text-decoration:none;background:repeating-linear-gradient(-52deg,#2a1712 0 6px,#6a4a38 6px 9px);border-left:3px solid #17110c;transition:width .25s}
+.fk.mn37{color:#ff9a8a!important}#panel .fk3.mn37 b{background:#a83030}
+/* 바뀐 것 네 칸은 한 줄에 */
+#dlg .newsbx .news{grid-template-columns:repeat(4,310px);gap:12px}#dlg .newsbx .news img{width:282px;height:178px}
+.ph #dlg .newsbx .news{grid-template-columns:repeat(4,300px);gap:8px}.ph #dlg .newsbx .news img{width:276px;height:160px}.ph.low #dlg .newsbx .news img{height:130px}

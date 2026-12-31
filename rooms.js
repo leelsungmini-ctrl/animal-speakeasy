@@ -1,7 +1,7 @@
 // 설치한 방 키우기와 바깥벽 무기(술 대포, 술통 굴리개). 숫자와 글은 모두 이 파일 위쪽에 있어요. game.js가 여러 곳에서 불러요.
 // 상태: S.rlv['칸,층']='2'|'3a'|'3b' (밤을 넘어 남아요), S.guns[자리]=단계, S.gk[자리]=종류, S.gl[자리]=[넣은 술], S.gs[자리]=[남은 발]
 // ---------- 숫자와 글 ----------
-const RCOST=[[150,1],[420,3]],RSTEP=.08,RWALL=20; // [오렌지, 나무] 둘째, 셋째 단계. 하나 키울 때마다 RSTEP만큼 비싸지고 벽이 RWALL 튼튼해져요
+const RCOST=[[150,1],[420,3],[650,4],[1000,6]],RSTEP=.08,RWALL=20; // [오렌지, 나무] 둘째, 셋째 단계. 하나 키울 때마다 RSTEP만큼 비싸지고 벽이 RWALL 튼튼해져요
 const RUP={
  bar:{2:['등불 바','손님 자리가 셋이 돼요'],'3a':['긴 바','손님 자리가 넷이 돼요'],'3b':['비밀 특실','여기 손님은 술값을 1.6배 내요']},
  brew:{2:['구리 양조장','25% 빨리 빚고 한 잔 더 쌓아요'],'3a':['쌍둥이 통','두 가지를 한꺼번에 빚어요'],'3b':['특급 숙성실','세 번에 한 번 특급 술이 나와요']},
@@ -21,15 +21,15 @@ const CANSHOT=8;
 // 둘째 밤에는 술통만, 셋째 밤부터 전부
 const armKinds=()=>armOpen();
 // ---------- 방의 단계 ----------
-const rv=k=>S.rooms[k]+(S.rlv[k]||''),rlv=k=>+(S.rlv[k]||'1')[0],isR=v=>Object.keys(S.rlv).filter(k=>rv(k)==v).length,lv2=r=>Object.keys(S.rlv).filter(k=>S.rooms[k]==r).length;
-const roomSeats=k=>RSEAT[rv(k)]||ROOMS[S.rooms[k]].g,roomImg=k=>IMG['r_'+rv(k)]?'r_'+rv(k):'r_'+S.rooms[k],roomName=k=>S.rlv[k]?RUP[S.rooms[k]][S.rlv[k]][0]:ROOMS[S.rooms[k]].name;
+const rv=k=>S.rooms[k]+(S.rlv[k]||'').slice(0,2),rlv=k=>{const v=S.rlv[k]||'1';return v.length>2?v.length+1:+v[0]},isR=v=>Object.keys(S.rlv).filter(k=>rv(k)==v).length,lv2=r=>Object.keys(S.rlv).filter(k=>S.rooms[k]==r).length;
+const roomSeats=k=>RSEAT[rv(k)]||ROOMS[S.rooms[k]].g,roomImg=k=>IMG['r_'+rv(k)]?'r_'+rv(k):'r_'+S.rooms[k],roomName=k=>S.rlv[k]?up33(S.rooms[k],S.rlv[k])[0]:ROOMS[S.rooms[k]].name;
 const frontImg=k=>IMG['f_'+rv(k)]?'f_'+rv(k):'f_'+S.rooms[k];
 const upWall=()=>RWALL*Object.keys(S.rlv).reduce((a,k)=>a+rlv(k)-1,0);
 const upN=()=>Object.keys(S.rlv).reduce((a,k)=>a+rlv(k)-1,0);
-const roomCost=k=>{const c=RCOST[rlv(k)-1];return c&&[Math.round(c[0]*(1+RSTEP*upN())/5)*5,c[1]]};
+const roomCost=k=>{const c=opts33(k).length&&RCOST[rlv(k)-1];return c&&[Math.round(c[0]*(1+RSTEP*Math.min(12,upN()))*roomK33()/5)*5,c[1]]};
 const seatRoom=id=>rv(id.split(':')[0]),seatPay=id=>(seatRoom(id)=='bar3b'?RPAY:1)*pay32(id);
 function roomUp(k,v){const c=roomCost(k);if(!c)return;if(S.coins<c[0])return no(`오렌지가 ${c[0]-Math.floor(S.coins)} 모자라요`);if(S.ing.wood<c[1])return no(`나무가 ${c[1]-S.ing.wood} 모자라요`);S.coins-=c[0];S.ing.wood-=c[1];S.rlv[k]=v;S.wall=Math.min(wallMax(),S.wall+RWALL*2*wallS());
- const[a,f]=k.split(',').map(Number),x=colX(a)+RW/2,y=topY(f)+150,U=RUP[S.rooms[k]][v];S.grow={k,t:0};shake=v=='2'?14:22;Snd.play(v=='2'?'evolve':'win');puff(x,y,v=='2'?26:44,STARC,{v:560,r:19,k:'star',t:1.1});flash(x,y,820,'#ffe0a0',.8);ring(x,y,300,'#ffd23c',.5,22);banner(U[0]+'!',U[1],{t:2.2});jobs();ui();panel()}
+ const[a,f]=k.split(',').map(Number),x=colX(a)+RW/2,y=topY(f)+150,U=up33(S.rooms[k],v);S.grow={k,t:0};shake=v=='2'?14:22;Snd.play(v=='2'?'evolve':'win');puff(x,y,v=='2'?26:44,STARC,{v:560,r:19,k:'star',t:1.1});flash(x,y,820,'#ffe0a0',.8);ring(x,y,300,'#ffd23c',.5,22);banner(U[0]+'!',U[1],{t:2.2});jobs();ui();panel()}
 // 양조장에서 한꺼번에 빚는 줄마다 어느 방인지. 쌍둥이 통은 두 줄
 const brewLines=()=>{const a=Object.keys(S.rooms).filter(k=>S.rooms[k]=='brew');return a.concat(a.filter(k=>rv(k)=='brew3a'))};
 const brewRate=i=>S.rlv[brewLines()[i]]?1.25:1;
@@ -41,7 +41,7 @@ function stepRooms(dt){if(!N||demo)return;
  if(isR('onsen3b')&&(fogT-=dt)<=0){fogT=.5;const X=ext(1);for(const e of nearWall(230)){e.wet=Math.max(e.wet,2);if(e.slowT<=.2||e.slow>.6){e.slow=.6;e.slowT=.9}}for(const x of X)for(let i=0;i<2;i++)parts.push({x:x+(x>CX?1:-1)*rnd(20,210),y:G-rnd(0,40),vx:rnd(-20,20),vy:-40,g:0,life:0,max:1.6,r:rnd(20,38),c:'#e8fff8',k:'steam'})}}
 // ---------- 방 창 ----------
 function roomPanel(P,k){const r=S.rooms[k],l=rlv(k),c=roomCost(k),f=+k.split(',')[1],pips='<i class="sp"></i>'.repeat(l)+'<i class="sp o"></i>'.repeat(3-l);const V=l==1?['2']:l==2?['3a','3b']:[];
- P.innerHTML=`<h2>${roomName(k)} <span class="pip">${pips}</span></h2><button class="x" aria-label="닫기">닫기</button><p>${S.rlv[k]?RUP[r][S.rlv[k]][1]:ROOMS[r].d}</p>${state32(k)}${c?`<p>${l==1?'키우기':'둘 중 하나로 키우기. 다시 못 바꿔요'}: 오렌지 ${c[0]} · 나무 ${c[1]}</p>`:'<p>다 키운 방이에요. 다음 밤에도 그대로 남아요</p>'}<div class="rooms${V.length<2?' one':''}">${(V.length?V:[]).map(v=>`<button data-u="${v}"><img src="${src('r_'+r+v)}" alt="">${RUP[r][v][0]}<small>${RUP[r][v][1]}</small></button>`).join('')||`<img src="${src(roomImg(k))}" alt="" class="rmi">`}</div>${l==1?`<p>그다음은 <b>${RUP[r]['3a'][0]}</b> 또는 <b>${RUP[r]['3b'][0]}</b></p>`:''}`;
+ P.innerHTML=`<h2>${roomName(k)} <span class="pip">${pips}</span></h2><button class="x" aria-label="닫기">닫기</button><p>${S.rlv[k]?up33(r,S.rlv[k])[1]:ROOMS[r].d}</p>${state32(k)}${c?`<p>${l==1?'키우기':'둘 중 하나로 키우기. 다시 못 바꿔요'}: 오렌지 ${c[0]} · 나무 ${c[1]}</p>`:'<p>다 키운 방이에요. 다음 밤에도 그대로 남아요</p>'}<div class="rooms${V.length<2?' one':''}">${(V.length?V:[]).map(v=>`<button data-u="${v}"><img src="${src('r_'+r+v)}" alt="">${RUP[r][v][0]}<small>${RUP[r][v][1]}</small></button>`).join('')||`<img src="${src(roomImg(k))}" alt="" class="rmi">`}</div>${l==1?`<p>그다음은 <b>${RUP[r]['3a'][0]}</b> 또는 <b>${RUP[r]['3b'][0]}</b></p>`:''}`;
  for(const b of P.querySelectorAll('[data-u]')){b.classList.toggle('poor',S.coins<c[0]||S.ing.wood<c[1]);b.onclick=()=>roomUp(k,b.dataset.u)}}
 const roomAt=(x,y)=>Object.keys(S.rooms).find(k=>{const[c,f]=k.split(',').map(Number);return x>colX(c)&&x<colX(c)+RW&&y>topY(f)&&y<topY(f)+FH-16});
 // 고른 방의 테두리, 그리고 쉬는 시간에 키울 수 있는 방의 화살표

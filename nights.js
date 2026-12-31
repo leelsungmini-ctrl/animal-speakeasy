@@ -5,7 +5,7 @@ const lastOf=n=>posOf(n)==hoodOf(n).nights.length-1;
 const nextOf=n=>{const h=hoodOf(n);if(!lastOf(n))return h.nights[posOf(n)+1];const q=HOODS.find(q=>q.key==h.next);return q?q.nights[0]:null};
 const farOf=n=>hoodI(n)*7+posOf(n); // 처음부터 몇째 밤인지
 // 이사: 다음 동네의 첫 밤으로. 동네마다 다르게 시작하려면 HOODS[].run(s)를 적어요
-const moveRun=s=>{const n=nextOf(s.night),h=hoodOf(n);return{...harborRun(s),night:n,...(h.run?h.run(s):{})}};
+
 // 이겼거나, 같은 동네의 더 뒤 밤을 이긴 적이 있으면 지도에서 열려요 (세 밤만 하고 이미 다 깬 사람도 새 밤을 바로 고를 수 있어요)
 const openN=n=>{const L=hoodOf(n).nights;return L.slice(posOf(n)).some(wonN)};
 // ---------- 밤마다 하나씩 여는 것 ----------
@@ -26,11 +26,11 @@ const n_get=getTrip;getTrip=()=>{const t=n_get();if(t.v7)return t;const r=JSON.s
 const RULES={},ruleOn=k=>!!(S&&started&&!demo&&(townOf(S.night)<2||hoodOf(S.night).rules)&&!S.rich&&!S.endless&&((NIGHTS[S.night].rules||[]).includes(k)||tw(k)));
 let RU=[],ruKey='';const hookR=(k,...a)=>{for(const r of RU)if(RULES[r][k])RULES[r][k](...a)};
 const NH=()=>N&&!N.clear&&N.D&&N.D.w?N.D:S&&!S.endless?HR()[S.hour]||{}:{}; // 지금(쉬는 동안은 다음) 시간
-const outF=f=>!inside(f),alive=e=>!e.dead&&!e.fall;
+const outF=f=>!inside(f);
 function ruSync(){const k=(S?S.night+'/'+(S.tw||[]).join()+'/'+(S.endless?1:0):'')+started+!!demo;if(k==ruKey)return;ruKey=k;RU=Object.keys(RULES).filter(ruleOn);propSync()}
 // ---------- 거리의 물건 ----------
 let PR={};function propSync(){PR={};if(!S||demo||S.rich||!started)return;for(const[k,id]of NIGHTS[S.night].props||[])PR[id]=k}
-const propOf=f=>f&&PR[f.slot],nearFire=f=>{if(!f||!f.slot||f.slot[0]!='s')return false;const q=f.slot.split(':'),i=+q[2];for(const d of[-1,0,1])if(PR[`s:${q[1]}:${i+d}`]=='fire')return true;return false};
+const nearFire=f=>{if(!f||!f.slot||f.slot[0]!='s')return false;const q=f.slot.split(':'),i=+q[2];for(const d of[-1,0,1])if(PR[`s:${q[1]}:${i+d}`]=='fire')return true;return false};
 const n_st=st;st=function(f,T3){const p=SM[f.slot],k=PR[f.slot];let s;if(k=='crates'&&p&&p.ty=='s'){const o=p.ty,z=p.f;p.ty='u';p.f=RV.crates.hi;s=n_st(f,T3);p.ty=o;p.f=z}else s=n_st(f,T3);
  if(k=='hyd'&&WATERY.includes(f.k)){s.dmg*=RV.hyd.dmg;if(s.splash)s.splash*=RV.hyd.splash}
  if(RU.length&&p)for(const r of RU)if(RULES[r].st)RULES[r].st(f,s,p);return s};
@@ -101,7 +101,7 @@ const n_sink=sink;sink=function(e,by){if(tideOn())S.st.sunkT=(S.st.sunkT||0)+1;n
 RULES.sky={name:'하늘 습격'};
 // 오늘의 밤에도 섞여요
 Object.assign(TWIST,{patrol:{name:'순찰차',d:'불빛 속 친구는 시치미를 떼요',t:0},wanted:{name:'수배 전단',d:'가장 많이 자란 동물은 밖에서 힘을 못 써요'},sleepy:{name:'졸음',d:'두 시간 넘게 밖에 있으면 졸아요'},wind:{name:'바람',d:'시간마다 바람이 바뀌어요',t:1}});
-const n_wind=windOf;
+
 // ---------- 상 ----------
 // 밤 자료의 cap: gold 새 동물, norm 전직 카드(벽을 잘 지켰을 때), any 남은 것 무엇이든
 function award(n){const c=NIGHTS[n].cap;if(!c)return'';trip.caps=trip.caps||[];trip.gold=trip.gold||{};trip.ch=trip.ch||{};const o=[],any=c=='any';

@@ -32,7 +32,7 @@ const h26_ui=ui;ui=function(){h26_ui();if(!S||!started)return;
  const p=!N?'pre'+S.night:fight()?'fight':'rest';if(p!=prep){if(!N)open=true;else if(p=='fight'&&prep!=null)open=false;prep=p}
  const show=open||lesson();H.classList.toggle('sc26',!show);const canv=!H.classList.contains('demo')&&!H.classList.contains('no-shop');ST.hidden=show||!canv||over;
  if(!ST.hidden){const k=S.team[0];if(k&&k!=pic){pic=k;const c=ST.querySelector('canvas');c.getContext('2d').clearRect(0,0,200,176);thumb(c,k,[0,0,0])}
-  const full=capOn()&&capped(),can=!full&&S.team.some(q=>S.coins>=price(q));ST.classList.toggle('rdy',can&&!fight());ST.classList.toggle('no',!can);set(ST.querySelector('i'),capOn()?`${S.an.length}/${maxAn()}`:'')}
+  const full=capOn()&&capped(),can=!full&&S.team.some(q=>S.coins>=price(q));ST.classList.toggle('rdy',can&&!fight());ST.classList.toggle('no',!can);set(ST.querySelector('i'),capOn()?`${S.an.filter(f=>!f.temp).length}/${maxAn()}`:'')}
  ult26();H.classList.toggle('ft26',fight());
  const s=$('#spotB b');if(s&&s.textContent=='자리 짓기')s.textContent='짓기'};
 // ---------- 설명 카드: 작게, 짧게. 누르면 닫히고, 빌런 카드는 누르면 자세히 ----------

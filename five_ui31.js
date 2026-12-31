@@ -19,3 +19,6 @@ function tryFive(k){const s=fresh(),E=k=='cat'?'capy':'cat',Q=k=='bab'?'duck':'b
  for(const[q,sl,p]of[[k,'s:1:0',0],[k,'s:1:1',1],[k,'s:-1:0',2],[E,'s:-1:1',0],[Q,'u:2:1',1]]){const f=mkA(q,sl);f.t[p]=3;f.u=1;f.tank=[];f.face=sl.includes('-1')?-1:1;S.an.push(f)}layout();for(const f of S.an)f.hp=st(f).hp;jobs();S.wall=wallMax();homeCam(1);ui()}
 function pickFive(){const L=Object.keys(FIVE);if(typeof S=='undefined'||!S)S=fresh();box(`<h1>누구를 합쳐 볼까요?</h1><div class="pk5">${L.map(k=>`<button data-k="${k}"><canvas width="250" height="210"></canvas><b>${FIVE[k].n}</b></button>`).join('')}</div>`,[['닫기',closeD]]);$('#dlg .bx').classList.add('b5');for(const b of document.querySelectorAll('.pk5 button')){thumb(b.firstChild,b.dataset.k,T5);b.onclick=()=>{Snd.init();closeD();tryFive(b.dataset.k)}}}
 {const u=$('#tU');u.insertAdjacentHTML('beforebegin','<button id="t5" class="red">5단 합체 해 보기</button>');$('#t5').onclick=()=>{Snd.init();pickFive()}}
+
+// 다섯째 모습은 깜짝 선물이라, 직접 배우거나 합체해 본 뒤에 해 보기가 열려요 (v34)
+{const o=titleUI;titleUI=function(){o();const t=getTrip(),k=(t.gx||{}).know||{};$('#t5').hidden=!(t.m5||Object.keys(k).some(q=>/5$/.test(q)))}}

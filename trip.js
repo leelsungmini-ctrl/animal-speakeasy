@@ -26,11 +26,9 @@ function rumor(){trip=getTrip();const r=trip.run;if(!r)return newTrip();S=S||fre
  const mark=()=>{for(const b of document.querySelectorAll('.pickA button'))b.classList.toggle('on',choice.includes(b.dataset.k));const g=$('#dlg .bx>div:last-child .red');g.disabled=choice.length<n;g.textContent=choice.length<n?`${n-choice.length}마리 더 골라요`:'문 열러 가기'};
  for(const b of document.querySelectorAll('.pickA button')){thumb(b.querySelector('canvas'),b.dataset.k,[0,0,0]);b.onclick=()=>{const k=b.dataset.k;if(choice.includes(k)){if(all.length>n)choice=choice.filter(q=>q!=k)}else if(choice.length<n)choice.push(k);else{Snd.play('no');return}Snd.play('pick');mark()}}mark()}
 // ---------- 단골 부탁 ----------
-function deal(){const have=Object.keys(S.req),old=(trip.run&&trip.run.seen)||[];const ok=Object.keys(REQS).filter(k=>!S.req[k]&&(REQS[k].star||0)<=starN()&&!(REQS[k].x||[]).some(q=>S.req[q])&&!(k=='ice'&&!S.team.includes('duck')));for(let i=ok.length;--i>0;){const j=Math.random()*(i+1)|0;[ok[i],ok[j]]=[ok[j],ok[i]]}ok.sort((a,b)=>old.filter(q=>q==a).length-old.filter(q=>q==b).length);const o=[];for(const k of ok)if(o.length<3&&!o.some(q=>REQS[q].m==REQS[k].m))o.push(k);return o}
-function askReq(){const o=S.offer||(S.offer=deal());if(!o.length){S.offer=null;S.due=0;return}save();if(window.BOT){takeReq(window.REQPICK?window.REQPICK(o):pick(o));return}paused=true;sel=held=drag=null;panel();Snd.play('heart');
- box(`<h1>단골의 부탁</h1><p>하나를 들어주면 오늘 밤의 규칙이 바뀌어요</p><div class="reqs">${o.map(k=>`<button data-r="${k}"><img src="${src('man'+REQS[k].m)}" alt="">${REQS[k].name}<span>${REQS[k].up}</span><em>대신 ${REQS[k].dn}</em></button>`).join('')}</div>`,[['오늘은 사양할게요',()=>takeReq(null)]]);$('#dlg .bx>div:last-child button').className='';
- for(const b of document.querySelectorAll('.reqs button'))b.onclick=()=>takeReq(b.dataset.r)}
-function takeReq(k){const u=S.wall/wallMax();if(!window.BOT&&trip.run)trip.run.seen=[...(trip.run.seen||[]),...(S.offer||[])].slice(-9);S.offer=null;S.due=0;if(k){S.req[k]=1;(S.log[S.night]=S.log[S.night]||{team:S.team,req:[]}).req.push(k);if(k=='debt')S.coins+=280;for(const id in S.guests)S.guests[id].want=wantOf(S.guests[id].want);S.wall=u*wallMax();banner(REQS[k].name,REQS[k].up,{t:2.6});Snd.play('combo')}jobs();save();if(!window.BOT){closeD();paused=false}ui();panel()}
+
+
+
 const wallK=()=>S?(S.req.rich?.5:1)*(S.req.fire?.7:1)*(S.heat>4?.8:1)*wallC():1;
 const canBrew=k=>true,ingOf=(k,v)=>k=='wine'&&S.req.wine?1:v;
 // 손님은 지금 빚을 수 있는 술만 시켜요
@@ -53,7 +51,7 @@ const DR=Array.from({length:120},(_,i)=>[(i*379.7)%1760,(i*211.3)%1000,.7+((i*7)
 function drawRain(){const fall=REDUCE?0:T;g.save();g.lineCap='round';g.strokeStyle='#c8dcff';for(const q of[0,1]){g.globalAlpha=q?.42:.2;g.lineWidth=q?3:2;g.beginPath();DR.forEach(([x,y,v],i)=>{if(i%2!=q)return;const Y=(y+fall*1500*v)%1000-60,X=(x-fall*330*v%1760+3520)%1760-60;g.moveTo(X,Y);g.lineTo(X-11*v,Y+50*v)});g.stroke()}g.restore();
  const y=toS(0,G+14).y;if(y>0&&y<H){g.save();g.strokeStyle='#dbe8ff';g.lineWidth=2.5;for(let i=0;i<16;i++){const t=(T*2.2+i*.37)%1,k=Math.floor(T*2.2+i*.37);const x=((k*7919+i*2371)%1700)-40;g.globalAlpha=(1-t)*.6;g.beginPath();g.ellipse(x,y+(i%4)*7,4+t*18,1.5+t*5,0,0,7);g.stroke()}g.restore()}}
 // 들어준 부탁을 왼쪽 위에 보여 줘요
-function drawReqs(){if(!started||demo||over)return;const L=Object.keys(S.req);if(!L.length||!$('#gcard').hidden)return;L.forEach((k,i)=>{const y=226+i*46;g.font='24px Sign';const w=g.measureText(REQS[k].name).width+30;plk(g,'plankc',20,y-21,w+20,42);txt(REQS[k].name,30+w/2,y+1,24,'#7a2230',{flat:1})})}
+
 // ---------- 밤이 끝나면 ----------
 const teamT=l=>l.team.map(k=>FRIENDS[k].name).join(', '),reqT=l=>l.req.length?l.req.map(k=>REQS[k].name).join(', '):'부탁 없음';
 function nightWon(){if(S.solo)return soloWon();over=true;Snd.mode('day');Snd.play('win');const D=NIGHTS[S.night],m=[...S.an].sort((a,b)=>b.dmgSum-a.dmgSum)[0],l=S.log[S.night]=S.log[S.night]||{team:S.team,req:[]};l.best=S.st.best?`${S.st.bestN} ${won(S.st.best)}`:'';l.top=m?nick(m):'';if(window.BOT)return;if(D.gift.duck&&!S.roster.includes('duck'))S.roster.push('duck');const end=nextOf(S.night)==null,first=D.gift.duck&&!getTrip().duck;trip=getTrip();const seen=trip.run&&trip.run.seen;trip.run={...keep(),night:nextOf(S.night),seen};if(D.gift.duck)trip.duck=1;const caps=starRow(S.night)+award(S.night);if(lastOf(S.night)&&!end)moveOn(S);if(end){trip.wins=(trip.wins||0)+1;trip.run=null}setTrip(trip);wipe();const bk=Object.keys(trip.book||{}).filter(k=>k.includes('_')).length;
@@ -63,7 +61,8 @@ function nightWon(){if(S.solo)return soloWon();over=true;Snd.mode('day');Snd.pla
  if(m&&$('#mv'))thumb($('#mv'),m.k,m.t)}
 function toTitle(){started=false;over=false;N=null;en=[];$('#hud').hidden=true;$('#title').hidden=false;titleUI()}
 // ---------- 조합 도감 ----------
+const gwa=s=>(s.charCodeAt(s.length-1)-44032)%28?'과':'와',eul=s=>(s.charCodeAt(s.length-1)-44032)%28?'을':'를';
 function book(back){trip=getTrip();const b=trip.book||{},L=[];for(const f in COMBO)for(const d in COMBO[f])L.push([f,d]);const n=L.filter(([f,d])=>b[f+'_'+d]).length;
- box(`<h1>조합 도감 ${n} / ${L.length}</h1><p>친구에게 술을 먹이거나 건배하면 채워져요</p><div class="book">${L.map(([f,d])=>{const k=b[f+'_'+d];return`<div class="${k?'':'no'}"><canvas width="170" height="170" data-k="${f}"></canvas><img src="${src('i_'+d)}" alt="${DRINKS[d].name}">${k?COMBO[f][d][0]:'???'}<small>${k?COMBO[f][d][1]:FRIENDS[f].name+'와 '+DRINKS[d].name}</small></div>`}).join('')}</div>`,[['닫기',()=>back?back():closeD()]]);for(const c of document.querySelectorAll('.book canvas'))thumb(c,c.dataset.k,[0,0,0])}
+ box(`<h1>조합 도감 ${n} / ${L.length}</h1><p>친구에게 술을 먹이거나 건배하면 채워져요</p><div class="book">${L.map(([f,d])=>{const k=b[f+'_'+d];return`<div class="${k?'':'no'}"><canvas width="170" height="170" data-k="${f}"></canvas><img src="${src('i_'+d)}" alt="${DRINKS[d].name}">${k?COMBO[f][d][0]:'???'}<small>${k?COMBO[f][d][1]:FRIENDS[f].name+gwa(FRIENDS[f].name)+' '+DRINKS[d].name}</small></div>`}).join('')}</div>`,[['닫기',()=>back?back():closeD()]]);for(const c of document.querySelectorAll('.book canvas'))thumb(c,c.dataset.k,[0,0,0])}
 // 땅굴이 비어 있는데 감자가 벽을 치면 크게 알려요
 let warnT=-99;function tunnelWarn(e){if(e.route!='t'||window.BOT||T-warnT<9||S.an.some(f=>pos(f).ty=='t'&&pos(f).side==e.side&&!f.ko))return;warnT=T;banner(`${e.side>0?'오른쪽':'왼쪽'} 땅굴이 비었어요!`,'친구를 땅굴 자리로 옮겨 감자를 막으세요',{t:2.8});Snd.play('cans')}

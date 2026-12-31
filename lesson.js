@@ -55,7 +55,7 @@ const Lesson=window.Lesson={get on(){return Intro.open||!!(S&&started&&S.les!=nu
  go(){S.les++;L0=null;$('#lesson').hidden=$('#hand').hidden=true;if(S.les>=7)S.coach=9;if(S.les>=LES.length)this.end();ui()},
  end(){S.les=99;S.coach=9;L0=null;$('#lesson').hidden=$('#hand').hidden=true;banner('이제 혼자서도 잘해요!','해가 뜰 때까지 술집을 지켜 주세요',{t:3});if(!S.rich&&!fightNow())save();ui()}};
 // 벽이 많이 깨진 첫 순간에 한 번만 '고치기'를 알려 줘요
-let tipF=null;const TIP={id:'fix',pic:['i','sign']},canFix=()=>S.wall<wallMax()*.7&&S.ing.wood>0&&S.coins>=15;
+let tipF=null;const TIP={id:'fix',pic:['i','sign']},canFix=()=>S.wall<wallMax()*.7&&S.ing.wood>=fixCost()[1]&&S.coins>=fixCost()[0];
 function tipStep(dt){if(!S||!started||S.les==null||Intro.open)return;const busy=over||S.les<LES.length&&L0&&L0.live;
  if(tipF){tipF.t+=dt;if(S.wall>tipF.w+20||tipF.t>14||busy||!canFix()){tipF=null;if(!busy||over)$('#lesson').hidden=$('#hand').hidden=true}else tipF.w=Math.min(tipF.w,S.wall);return}
  if(!S.tipFix&&S.les>=5&&!busy&&!cut&&!paused&&!bn&&canFix()){S.tipFix=1;tipF={t:0,w:S.wall};show3(TIP)}}

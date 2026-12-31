@@ -65,17 +65,17 @@ D.spin=(z,u)=>tornado(z.x,z.y+6,z.lv=='t'?.72:.86,Math.min(1,z.t*6,(1-u)*3.4),z.
 // ---------- 카피바라: 맥주 해일 ----------
 const wavePath=()=>{g.beginPath();g.moveTo(-560,14);g.bezierCurveTo(-400,4,-310,-92,-205,-206);g.bezierCurveTo(-120,-304,20,-352,128,-318);g.bezierCurveTo(226,-286,262,-206,232,-126);g.bezierCurveTo(214,-186,170,-216,120,-204);g.bezierCurveTo(44,-184,12,-112,58,-48);g.bezierCurveTo(84,-12,120,6,176,14);g.closePath()};
 const crest=u=>{const P=[[-236,-172],[-150,-262],[-40,-322],[80,-336],[180,-300],[240,-226],[244,-140]],f=u*(P.length-1),i=Math.min(P.length-2,f|0),v=f-i;return[lerp(P[i][0],P[i+1][0],v),lerp(P[i][1],P[i+1][1],v)]};
-D.tide=(z,u)=>{const k=(z.lv=='t'?.62:1.12)*back(z.t*4.2),a=Math.min(1,(1-u)*4),t=z.t;g.globalAlpha=a;gl(z.x,z.y-140,520*k,330*k,'#ffb42a',.5);g.translate(z.x,z.y+10);g.scale(z.s*k,k*(1+.035*sin(t*9)));
+D.tide=(z,u)=>{const W=(a,b)=>z.water?b:a,k=(z.lv=='t'?.62:1.12)*(z.water?.62:1)*back(z.t*4.2),a=Math.min(1,(1-u)*4),t=z.t;g.globalAlpha=a;gl(z.x,z.y-140,520*k,330*k,W('#ffb42a','#5ac8f0'),.5);g.translate(z.x,z.y+10);g.scale(z.s*k,k*(1+.035*sin(t*9)));
  // 지나온 길에 남는 거품 깔개
  for(let i=0;i<7;i++)put(FOAMS[i%3](),-590+i*64,8,.42+.1*sin(t*8+i*2),i,.95);
  // 뒤 물결
- g.save();g.translate(-150,4);g.scale(.84,.86+.05*sin(t*7+1));wavePath();g.lineWidth=15;g.lineJoin='round';g.strokeStyle=INK;g.stroke();g.fillStyle='#b5680f';g.fill();for(let i=0;i<8;i++){const[X,Y]=crest(i/7);put(FOAMS[i%3](),X,Y+sin(t*11+i)*6,.44,i,1)}g.restore();
- wavePath();g.lineWidth=15;g.strokeStyle=INK;g.stroke();const q=g.createLinearGradient(40,-330,-20,14);[[0,'#fff0a8'],[.28,'#ffd04a'],[.62,'#f39c1c'],[1,'#a9560c']].forEach(e=>q.addColorStop(...e));g.fillStyle=q;g.fill();
+ g.save();g.translate(-150,4);g.scale(.84,.86+.05*sin(t*7+1));wavePath();g.lineWidth=15;g.lineJoin='round';g.strokeStyle=INK;g.stroke();g.fillStyle=W('#b5680f','#2a7fa8');g.fill();for(let i=0;i<8;i++){const[X,Y]=crest(i/7);put(FOAMS[i%3](),X,Y+sin(t*11+i)*6,.44,i,1)}g.restore();
+ wavePath();g.lineWidth=15;g.strokeStyle=INK;g.stroke();const q=g.createLinearGradient(40,-330,-20,14);[[0,W('#fff0a8','#e8fbff')],[.28,W('#ffd04a','#9be6f8')],[.62,W('#f39c1c','#4db4dc')],[1,W('#a9560c','#23769f')]].forEach(e=>q.addColorStop(...e));g.fillStyle=q;g.fill();
  g.save();wavePath();g.clip();
  // 말리는 안쪽의 그늘과 빛나는 물살
- g.beginPath();g.moveTo(232,-126);g.bezierCurveTo(214,-206,160,-246,96,-226);g.bezierCurveTo(-6,-196,-40,-96,20,-20);g.lineTo(200,30);g.closePath();g.fillStyle='rgba(120,52,4,.42)';g.fill();
- for(const[c,o,w]of[['#ffe88e',0,24],['#fffbe0',.33,11],['#d17a10',.6,17]]){g.beginPath();for(let i=0;i<4;i++){const f=(t*1.7+i*.25+o)%1,P=[];for(let j=0;j<=9;j++){const v=cl(f-.42+j*.055),X=lerp(-520+i*70,130-i*8,v**.8),Y=14-lerp(10,300-i*56,v**1.6)-sin(v*PI)*-26;P.push([X,Y])}brush(P,w)}g.fillStyle=c;g.globalAlpha=a*.85;g.fill()}g.globalAlpha=a;
- g.fillStyle='#fff6cf';g.strokeStyle='#c9780f';g.lineWidth=3;for(let i=0;i<(lite()?12:20);i++){const v=(rs(i)+t*(.5+rs(i+7)*.6))%1,X=-420+rs(i+3)*560+sin(t*5+i)*8,r=5+rs(i+11)*9;g.beginPath();g.arc(X,10-v*300,r,0,7);g.stroke();g.globalAlpha=a*.75;g.fill();g.globalAlpha=a}
+ g.beginPath();g.moveTo(232,-126);g.bezierCurveTo(214,-206,160,-246,96,-226);g.bezierCurveTo(-6,-196,-40,-96,20,-20);g.lineTo(200,30);g.closePath();g.fillStyle=W('rgba(120,52,4,.42)','rgba(10,60,100,.42)');g.fill();
+ for(const[c,o,w]of[[W('#ffe88e','#c8f4ff'),0,24],[W('#fffbe0','#ffffff'),.33,11],[W('#d17a10','#2f8fbb'),.6,17]]){g.beginPath();for(let i=0;i<4;i++){const f=(t*1.7+i*.25+o)%1,P=[];for(let j=0;j<=9;j++){const v=cl(f-.42+j*.055),X=lerp(-520+i*70,130-i*8,v**.8),Y=14-lerp(10,300-i*56,v**1.6)-sin(v*PI)*-26;P.push([X,Y])}brush(P,w)}g.fillStyle=c;g.globalAlpha=a*.85;g.fill()}g.globalAlpha=a;
+ g.fillStyle=W('#fff6cf','#f2fdff');g.strokeStyle=W('#c9780f','#2f8fbb');g.lineWidth=3;for(let i=0;i<(lite()?12:20);i++){const v=(rs(i)+t*(.5+rs(i+7)*.6))%1,X=-420+rs(i+3)*560+sin(t*5+i)*8,r=5+rs(i+11)*9;g.beginPath();g.arc(X,10-v*300,r,0,7);g.stroke();g.globalAlpha=a*.75;g.fill();g.globalAlpha=a}
  g.restore();
  // 파도를 타는 유자와 술병
  g.save();g.translate(-70+sin(t*4)*20,-318-Math.abs(sin(t*6))*24);g.rotate(sin(t*5)*.35);inked('#ffa51e',9,()=>g.arc(0,0,36,0,7));g.fillStyle='#ffd26a';g.beginPath();g.ellipse(-12,-13,11,7,-.7,0,7);g.fill();inked('#5fae3c',6,()=>{g.moveTo(0,-34);g.quadraticCurveTo(12,-60,40,-52);g.quadraticCurveTo(28,-32,0,-34)});g.restore();
@@ -83,8 +83,8 @@ D.tide=(z,u)=>{const k=(z.lv=='t'?.62:1.12)*back(z.t*4.2),a=Math.min(1,(1-u)*4),
  const m=lite()?11:15;for(let i=0;i<m;i++){const v=i/(m-1),[X,Y]=crest(v);put(FOAMS[i%3](),X+sin(t*10+i*1.3)*5,Y+cos(t*13+i*2)*7,(.46+.2*sin(v*PI)+.04*sin(t*15+i)),i*.9,1)}
  for(let i=0;i<5;i++){const v=(t*1.9+i*.2)%1;put(FOAMS[i%3](),246+v*70+i*4,-150+v*v*170,.3*(1-v*.4),i+t*3,1-v*.3)}
  for(let i=0;i<5;i++)put(FOAMS[i%3](),92+i*42,10+sin(t*17+i*2)*7,.44,i,1);
- g.globalAlpha=a;g.fillStyle='#ffe28a';g.strokeStyle=INK;g.lineWidth=5;g.beginPath();for(let i=0;i<(lite()?7:12);i++){const v=(t*1.5+rs(i))%1,b=-.4-rs(i+5)*1.5,d=90+v*230,X=170+cos(b)*d,Y=-250+sin(b)*d+v*v*250,r=(1-v)*12+3;g.moveTo(X+r,Y);g.arc(X,Y,r,0,7)}g.stroke();g.fill();
- add(()=>{for(let i=0;i<4;i++)put(spark4('#ffe9a0'),-160+i*110,-250-rs(i)*70,.4+.3*sin(t*14+i*2),t*2,.9)})};
+ g.globalAlpha=a;g.fillStyle=W('#ffe28a','#a8ecff');g.strokeStyle=INK;g.lineWidth=5;g.beginPath();for(let i=0;i<(lite()?7:12);i++){const v=(t*1.5+rs(i))%1,b=-.4-rs(i+5)*1.5,d=90+v*230,X=170+cos(b)*d,Y=-250+sin(b)*d+v*v*250,r=(1-v)*12+3;g.moveTo(X+r,Y);g.arc(X,Y,r,0,7)}g.stroke();g.fill();
+ add(()=>{for(let i=0;i<4;i++)put(spark4(W('#ffe9a0','#d8f8ff')),-160+i*110,-250-rs(i)*70,.4+.3*sin(t*14+i*2),t*2,.9)})};
 
 // ---------- 우파루파: 용의 숨결 ----------
 const flameEdge=(R,w,t,n,sd,sg)=>{const P=[];for(let i=0;i<=n;i++){const v=i/n,base=w*(.16+.84*v**.72)*(1-.25*cl((v-.9)/.1)),lick=(i%2?1.0:.62)+.22*sin(t*27-i*1.7+sd)+.14*sin(t*41+i*2.9+sd);P.push([v*R+(i%2?14:-10)+((t*900)%(R/n*2)>R/n?6:0),sg*base*lick])}return P};

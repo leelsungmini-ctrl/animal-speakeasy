@@ -4,4 +4,4 @@ let fontNow=(()=>{try{const k=localStorage.getItem(FONTK);return FONTS[k]?k:'jua
 {const e=document.createElement('style');e.id='fontS';document.head.append(e)}
 function fontCss(k){const v=window.VER?'?v='+VER:'',face=(n,f,r='')=>`@font-face{font-family:${n};src:url(fonts/${f}.woff2${v}) format('woff2');font-display:swap${r}}`,sy=`;unicode-range:${SYMR}`;let s='';for(const[n,q]of[['Sign','s'],['Body','b']])s+=face(n,k+'_'+q)+(k=='pre'?'':face(n,'sym',sy));document.getElementById('fontS').textContent=s}
 fontCss(fontNow);
-function setFont(k){fontNow=k;try{localStorage.setItem(FONTK,k)}catch(e){}fontCss(k);try{document.fonts.load('30px Sign','가1');document.fonts.load('30px Body','가1')}catch(e){}}
+

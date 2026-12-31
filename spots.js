@@ -1,7 +1,7 @@
 // 내가 짓는 자리: 물탱크, 발코니, 망루, 곤돌라, 승강기. 거기에 다는 오늘의 고물, 덩치 큰 4단의 등에 태우기.
 // 옛 함수를 감싸는 방식이라 다른 파일은 고치지 않아요. 가장 마지막에 읽어요. 숫자와 글은 spots_data.js에 있어요.
 // 새 자리의 종류: 'x'=지은 자리, 'k'=4단의 등. S.spots={자리:{c:낸 오렌지}}, S.junk={offer:[둘],on:자리,k:고른 것}
-const SP=()=>S.spots||(S.spots={}),spK=id=>id.split(':')[0],spN=id=>+id.split(':')[1],exS=f=>{const p=SM[f.slot];return p&&p.ex?p:null};
+const SP=()=>S.spots||(S.spots={}),spK=id=>id.split(':')[0],spN=id=>+id.split(':')[1];
 const seatOf=f=>f&&f.t.indexOf(3)>=0&&(SEATS[f.k]||{})[f.t.indexOf(3)]||null;
 const canRide=(k,t)=>!NORIDE.includes(k)&&!t.includes(3),fitsSlot=(k,t,s)=>!s||s.ty!='k'||canRide(k,t);
 // ---------- 지을 수 있는 곳 ----------

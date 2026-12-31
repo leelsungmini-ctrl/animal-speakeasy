@@ -1,0 +1,14 @@
+// 바쁜 후반 화면을 또렷하게 (v34). 숫자는 VIEW34에.
+const VIEW34={nums:[9,6],min:.12,five:.5,big:1.15}; // nums=바쁠 때 함께 보이는 피해 숫자 [컴퓨터, 핸드폰], min=가장 큰 숫자의 이만큼보다 작으면 숨겨요, five=5단 뒤 빛의 세기, big=거리에 선 5단을 이만큼 크게
+const num34=t=>/^[\d,.]+[만억]?$/.test(t.s),val34=t=>t.v||+String(t.s).replace(/,/g,'')||0;
+// 바쁠 때는 큰 숫자부터 자리를 잡고, 겹치는 작은 숫자는 지워요. 글자는 겹치면 위로 비켜요
+{const o=fx;fx=function(dt){if(!window.BOT&&!paused&&texts.length>3){const c=busy28()?VIEW34.nums[PH?1:0]:14,z=Math.max(1,.62/cam.z),box=t=>{const s=t.size*z;return[t.x,t.y,String(t.s).length*s*.3+4,s*.5]},hit=(a,b)=>Math.abs(a[0]-b[0])<a[2]+b[2]&&Math.abs(a[1]-b[1])<a[3]+b[3],R=[];
+ for(const t of texts)if(!num34(t)){let b=box(t);if(!t.pl){t.pl=1;for(let i=0;i<4&&R.some(r=>hit(r,b));i++){t.y-=b[3]*1.5;b=box(t)}}R.push(b)}
+ const L=texts.filter(num34).sort((a,b)=>val34(b)-val34(a)),m=L.length?val34(L[0])*(busy28()?VIEW34.min:0):0;let n=0;for(const t of L){const b=box(t);if(n>=c||val34(t)<m||R.some(r=>hit(r,b)))t.gone=1;else{R.push(b);n++}}texts=texts.filter(t=>!t.gone)}o(dt)}}
+// 술이 다 됐다는 글은 술 그림이 톡 떠오르는 것으로
+const pops34=[];
+{const o=stepBrew;stepBrew=function(dt){if(window.BOT)return o(dt);const y=say;say=function(a,b,s,q){const m=/^(와인|맥주|위스키)( 두 잔!)? 완성$/.exec(s);if(!m)return y(a,b,s,q);const k=Object.keys(DRINKS).find(k=>DRINKS[k].name==m[1]);pops34.push({x:a,y:b,k,n:m[2]?2:1,t:0})};try{o(dt)}finally{say=y}}}
+{const o=drawTripWorld;drawTripWorld=function(){o();if(window.BOT)return;const z=Math.max(1,.6/cam.z);for(let i=pops34.length;i--;){const q=pops34[i];if(!paused)q.t+=1/60;const u=q.t/1.1;if(u>=1){pops34.splice(i,1);continue}const I=IMG['i_'+q.k];if(!I)continue;const s=58*z*(u<.18?.5+u*3.4:u<.3?1.11-(u-.18)*.9:1),h=s,w=s*I.width/I.height;g.save();g.globalAlpha*=u>.7?(1-u)/.3:1;for(let j=0;j<q.n;j++)g.drawImage(I,q.x-w/2+(j-(q.n-1)/2)*w*.8,q.y-h/2-u*46,w,h);g.restore()}}}
+// 5단은 한눈에: 등 뒤에서 천천히 도는 빛과 발밑의 금빛 원
+{const o=drawA;drawA=function(f){if(!window.BOT&&five(f)&&!FU&&!inside(f)&&!f.ko&&!(f.away>0)&&!f.mv){const p=pos(f),z=sizeOf(f.k,T5),h=z.h*fitOf(f),c=FIVE[f.k].c,a=VIEW34.five*(busy28()?1:.75);g.save();g.globalCompositeOperation='lighter';U25.gl(p.x,p.y-h*.5,h*.95,h*.8,c,a);g.translate(p.x,p.y-h*.5);const R=h*.95;for(let i=0;i<8;i++){g.save();g.rotate(i*.785+T*.18);const l=g.createLinearGradient(0,0,R,0);l.addColorStop(.2,c+'00');l.addColorStop(.55,c+'66');l.addColorStop(1,c+'00');g.globalAlpha=a*1.1;g.fillStyle=l;g.beginPath();g.moveTo(0,0);g.lineTo(R,-R*.1);g.lineTo(R,R*.1);g.fill();g.restore()}g.restore();g.save();g.globalAlpha*=.85;g.strokeStyle='#170d0a';g.lineWidth=11;g.beginPath();g.ellipse(p.x,p.y+4,h*.44,h*.085,0,0,7);g.stroke();g.strokeStyle='#ffd23c';g.lineWidth=5;g.stroke();g.restore()}o(f)}}
+{const o=fitOf;fitOf=function(f){const k=o(f);return five(f)&&!window.BOT&&TOWN<3&&pos(f).ty=='s'?k*VIEW34.big:k}}

@@ -18,7 +18,7 @@ const CROWDH={1:1,'-1':1};
 const d_lay=layout;layout=function(dt){if(!DP()||!S||!S.an)return d_lay(dt);const A=SLA,P=SL,up=(A.length?A:SL).filter(s=>s.id[0]=='h');if(up.length){if(A.length)SLA=A.filter(s=>s.id[0]!='h');SL=SL.filter(s=>s.id[0]!='h')}try{d_lay(dt)}finally{SLA=A;SL=P}
  const q=dt==null?1:Math.min(1,dt*7);for(const s of[1,-1]){const L=up.filter(o=>o.side==s);if(!L.length)continue;let c=38+(S.spots&&S.spots['lift:'+s]?190:0);const X=L.map(o=>{const f=at(o.id),h=f?Math.max(72,sizeOf(f.k,f.t).w*.42):72;c+=h;const x=c;c+=h;return x}),z0=Math.min(1,STMAX[3]/c),cr=Math.max(.8,z0);CROWDH[s]+=(cr-CROWDH[s])*q;L.forEach((o,i)=>{o.x+=(wallD(s)+s*X[i]*z0-o.x)*q})}};
 const d_fit=fitOf;fitOf=function(f){if(!DP())return d_fit(f);const p=SM[f.slot];if(!p||p.fit||p.ty=='r'||p.ty=='k')return d_fit(f);const z=sizeOf(f.k,f.t),w=p.id[0]=='h'?CROWDH[p.side]:d_fit(f);return Math.min(w,(p.ty=='t'?236:p.dl?312:338)/z.h)};
-const DEEPSPOT=['lift','post','cart'];
+
 const d_sites=sites;sites=function(){if(!DP())return d_sites();const o=[];for(const s of[-1,1]){o.push('lift:'+s);for(const l of[0,1])if(isOpen(l,s))o.push('post:'+s*(l+1),'cart:'+s*(l+1))}return o};
 const d_geo=geo;geo=function(id){const k=spK(id),n=spN(id);if(k!='post'&&k!='cart')return d_geo(id);const s=Math.sign(n),l=Math.abs(n)>1?1:0,x=wallD(s)+s*(k=='post'?860:1010),y=dfl(l);return k=='post'?{side:s,dl:l,ax:x,ay:y+10,x:x-s*24,y:y-116}:{side:s,dl:l,ax:x,ay:y+12,x,y:y-46}};
 const d_addEx=addEx;addEx=function(){d_addEx();if(!DP()||!S||!S.an)return;for(const id in SP()){const o=SM['x:'+id];if(o&&o.geo&&o.geo.dl!=null){o.dl=o.geo.dl;o.x=o.geo.x;o.run=null}}};

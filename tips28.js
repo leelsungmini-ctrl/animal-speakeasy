@@ -4,7 +4,7 @@ const TIPS28={
  b1:['비상금','오렌지 40개 더 들고 시작','mug',1],b2:['빠른 쟁반','배달이 12% 빨라요','mug',2],b3:['소문난 집','술집 레벨이 10% 빨리 올라요','heart',3],
  w1:['두꺼운 벽돌','벽 +8%','shield',1],w2:['좋은 못','고치기 한 번에 두 배','shield',2],w3:['틈새 메우기','시간마다 벽 5% 회복','shield',3]};
 const tip28=k=>!!(trip&&trip.gx&&trip.gx.tip&&trip.gx.tip[k])&&!free28();
-const pts28=()=>{const q=gx();return lvOf(q.sum)-1-Object.keys(q.tip).reduce((a,k)=>a+TIPS28[k][3],0)};
+const pts28=()=>{const q=gx();return all33()-Object.keys(q.tip).reduce((a,k)=>a+(TIPS28[k]?TIPS28[k][3]:0),0)};
 function tips28(back){trip=getTrip();gx();const n=pts28();box(`<h1>비법 노트</h1><p>남은 점수 <b class="pt28">${n}</b>. 술집 레벨이 오르면 하나씩 생겨요</p><div class="tp28">${['a','b','w'].map((r,i)=>`<div><h2>${['싸움','술집','벽'][i]}</h2>${[1,2,3].map(j=>{const k=r+j,[t,d,ic,c]=TIPS28[k],on=trip.gx.tip[k],op=j==1||trip.gx.tip[r+(j-1)];return`<button data-k="${k}" class="${on?'on':op&&n>=c?'can':''}" ${on||!op||n<c?'disabled':''}>${PICS[ic]}<b>${t}</b><span>${d}</span><em>${on?'배웠어요':c+'점'}</em></button>`}).join('')}</div>`).join('')}</div>`,[['돌아가기',back||closeD]]);$('#dlg .bx').classList.add('bx28');
  for(const b of document.querySelectorAll('.tp28 [data-k]'))b.onclick=()=>{trip=getTrip();gx().tip[b.dataset.k]=1;setTrip(trip);Snd.play('evolve');tips28(back)}}
 {const o=reqSt;reqSt=function(f,s,P){s=o(f,s,P)||s;if(tip28('a1'))s.dmg*=1.04;return s}}

@@ -18,7 +18,7 @@ function served23(p){const c=S.coins,f=p.by;served(p.id,p.d,f&&f.k!='bab'?WORK.p
 // 다음 배달까지 차오르는 잔 표시
 function drawWork(f){if(!N||demo||f.mv||f.ko>0||!inside(f))return;const p=pos(f),k=Math.max(1,.52/cam.z),r=21*k,x=p.x-bodyOf(f)*.55,y=p.y-Math.min(hOf(f),190)-r*.2,u=1-clamp((f.dl||0)/serveT(f),0,1),b=u>=1?1+.07*Math.sin(T*7+f.id):1;g.save();g.translate(x,y);g.scale(b,b);g.fillStyle='#3d1b0a';g.strokeStyle=INK;g.lineWidth=5*k;g.beginPath();g.arc(0,0,r,0,7);g.stroke();g.fill();g.strokeStyle=u>=1?'#8fe05a':'#ffd23c';g.lineWidth=5*k;g.beginPath();g.arc(0,0,r-2*k,-1.57,-1.57+6.28*u);g.stroke();im('i_beer',0,0,.13*k,{c:1});g.restore()}
 // ---------- 떼 보너스 ----------
-let flT=0,flK='';const flP=k=>Math.round((flock(k)-1)*100),flNext=k=>Math.round(FLOCK*100*Math.min(5,nOf(k)));
+let flT=0,flK='';const flP=k=>Math.round((flock(k)-1)*100),flNext=k=>Math.round(FLOCK*100*Math.min(typeof PAIR34=='undefined'?5:PAIR34.flock,nOf(k)));
 function flockShow(k){flK=k;flT=T+3;for(const f of S.an)if(f.k==k){const p=pos(f);ring(p.x,p.y-hOf(f)/2,150,'#ff9a3c',.6,12)}}
 const flOn=f=>nOf(f.k)>1&&(flK==f.k&&T<flT||sel&&sel.f&&sel.f.k==f.k||drag&&drag.on&&(drag.k||drag.f&&drag.f.k)==f.k);
 function drawFlock(f){if(f.mv||f.fly||!flOn(f))return;const p=pos(f),k=Math.max(1,.62/cam.z),s=`떼 +${flP(f.k)}%`;txt(s,p.x,p.y+22*k,21*k,'#ffb43a')}

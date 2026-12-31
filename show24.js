@@ -19,7 +19,7 @@ const sh_guns=drawGuns;drawGuns=function(){if(!hideIn())return sh_guns();const m
 function toPh(s,ph){s.ph=ph;s.t=0}
 function endShow(){const s=SHOW;if(!s)return;if(s.box)boxOff(s);const f=s.f;f.evo=null;if(s.late.length&&S.an.includes(f))lateGo();SHOW=null;Object.assign(cam,s.c0);if(cut)cut=null;cine();jobs();ui();panel()}
 // ---------- 새 기술 시범: 다른 시간에서 이 친구만 움직여요. 돈, 재료, 기록은 그대로예요 ----------
-const BOX=['S','N','en','shots','zones','drops','dead','bub'];
+
 const grab=()=>[S,N,en,shots,zones,drops,dead,bub],put=v=>{[S,N,en,shots,zones,drops,dead,bub]=v};
 const inBox=(s,fn)=>{const r=grab();put(s.box);try{return fn()}finally{s.box=grab();put(r)}};
 function boxOn(s){const f=s.f,p=pos(f),R=S,q=st(f),side=p.side||(p.x<CX?-1:1),lv=p.ty=='t';s.keep={...f};s.side=side;f.evo=null;f.proud=0;f.stun=0;f.cd=.25;f.ko=0;f.hp=q.hp;f.face=side;f.sp=.9;

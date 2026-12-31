@@ -43,10 +43,10 @@ function carBeam(){const q=S.pat;if(q.off>0||!N||N.clear)return;const R=RV.patro
 const na_build=drawBuilding;drawBuilding=function(){if(started&&!demo){if(carOn()){backRoad();car()}}na_build();if(started&&!demo&&ruleOn('block'))for(const s of[1,-1])barricade(s)};
 // ---------- 바람 ----------
 let WS=0;function windSock(){WS=lerp(WS,WD||0,.06);const z=.95;for(const s of[-1,1]){const x=streetX(s)+s*150;if(!vis(x,400))continue;im('n_pole',x,G+16,z);const w=Math.abs(WS),dir=WS>=0?1:-1,a=(1-w)*1.25+.05*Math.sin(T*7+s);g.save();g.translate(x+dir*12,G+16-372*z);g.scale(dir*(1+.05*Math.sin(T*9)*w),1);g.rotate(a);im('n_wsock',0,0,z);g.restore()}}
-const GU=[...Array(18)].map((_,i)=>({u:Math.random(),y:Math.random(),s:.7+Math.random()*.7,l:120+Math.random()*180}));let gT=0;
+const GU=[...Array(18)].map((_,i)=>({u:Math.random(),y:Math.random(),s:.7+Math.random()*.7,l:120+Math.random()*180}));
 function gusts(dt){const w=WS;if(Math.abs(w)<.15)return;g.save();g.lineCap='round';for(const q of GU){q.u+=dt*w*.42*q.s;if(q.u>1.15)q.u-=1.3;if(q.u<-.15)q.u+=1.3;const x=q.u*W,y=(.08+q.y*.62)*H,l=q.l*Math.abs(w)*cam.z*1.3,d=w>0?1:-1,a=.5*Math.min(1,Math.abs(w)*1.2);for(const[lw,c]of[[9,INK],[4,'#e4f4ff']]){g.globalAlpha=lw>5?a*.35:a;g.lineWidth=lw*(.6+cam.z*.6);g.strokeStyle=c;g.beginPath();g.moveTo(x-d*l,y);g.quadraticCurveTo(x-d*l*.4,y-12*q.s,x,y);if(q.s>1)g.arc(x,y+d*0+11,11,-1.57,d>0?2:-5.1,d<0);g.stroke()}}g.restore();
  if(!paused&&Math.random()<Math.abs(w)*.5)parts.push({k:'shell',x:cam.x-(w>0?1:-1)*(W/2/cam.z+60),y:G-rnd(40,620),vx:(w>0?1:-1)*rnd(900,1500),vy:rnd(-90,60),g:120,life:0,max:2,r:rnd(8,13),a:rnd(6),va:rnd(-9,9),c:pick(['#7aa048','#c8a040','#a86a34','#f4e6c0'])})}
-const na_rain=drawRain;
+
 // ---------- 밀물 ----------
 function flood(){if(TD<.02)return;const x0=RX()+26,x1=WW+1800,y0=G+30-RV.tide.rise*TD,L=22;const top=(o,a,b)=>{g.beginPath();g.moveTo(x0,y0+o);for(let x=x0;x<=x1;x+=L)g.lineTo(x,y0+o+Math.sin(x/62+T*a)*6+Math.sin(x/27-T*b)*2.6)};
  const q=g.createLinearGradient(0,y0,0,G+140);q.addColorStop(0,'#5aa8c8c0');q.addColorStop(.5,'#2f7296b8');q.addColorStop(1,'#1c4a6ad0');top(0,1.7,1.1);g.lineTo(x1,G+520);g.lineTo(x0,G+520);g.closePath();g.fillStyle=q;g.fill();g.lineJoin='round';top(0,1.7,1.1);g.lineWidth=9;g.strokeStyle=INK;g.globalAlpha=.55;g.stroke();top(4,1.7,1.1);g.lineWidth=5;g.strokeStyle='#e4fbff';g.globalAlpha=.9;g.stroke();g.globalAlpha=.45;g.lineWidth=4;for(let i=0;i<14;i++){const x=x0+60+((i*211+T*26)%(x1-x0-200)),y=y0+24+i%3*20;if(!vis(x))continue;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+30,y-8,x+62,y);g.stroke()}g.globalAlpha=1}
@@ -62,6 +62,6 @@ const na_sky=drawSky;drawSky=function(){na_sky();if(!started||demo||!S||!ruleOn(
 // 열기구에 탄 적: 바구니에 진짜 탄 친구가 보여요
 const na_drawE=drawE;drawE=function(e){na_drawE(e);if(e.k=='balloon'&&e.ride&&!e.dead&&e.y<topY(1)-40&&vis(e.x)&&IMG[e.ride]){const L=spl(e.ride),D=ENEMY[e.ride];if(D)warp(g,L,e.x+4,e.y-10,D.s*.62,{rot:.06*Math.sin(T*5+e.ph),flip:e.side<0,n:4})}};
 // ---------- 그릴 때마다 ----------
-let aT=0;const na_after=drawTripWorld;const na_banner=drawBanner;drawBanner=function(){const dt=Math.min(.05,Math.max(0,T-aT));aT=T;if(started&&!demo&&S&&!over&&ruleOn('wind'))gusts(paused?0:dt);na_banner()};
+let aT=0;const na_banner=drawBanner;drawBanner=function(){const dt=Math.min(.05,Math.max(0,T-aT));aT=T;if(started&&!demo&&S&&!over&&ruleOn('wind'))gusts(paused?0:dt);na_banner()};
 // ---------- 끌어다 놓을 때 물건 이름 ----------
 const na_render=render;render=function(){const k=hov&&PR[hov.id],o=SPOT.s;if(k)SPOT.s=[PROPS[k].name,PROPS[k].d];try{na_render()}finally{SPOT.s=o}};

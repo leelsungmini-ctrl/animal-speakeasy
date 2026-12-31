@@ -18,13 +18,13 @@ function applyCarry(s,r){const c=r.carry;if(!c||!c.an.length)return;s.carried=c.
 const worth=c=>c.an.reduce((a,f)=>a+(f.paid||0)-(f.ep||0)+grownOf(f),0)+Object.keys(c.guns).reduce((a,id)=>{for(let l=0;l<c.guns[id];l++)a+=ARMS[c.gk[id]][l].cost;return a},0),full=()=>Math.min(TOWN>1?1:1.15,(S.worth||0)/(KEEP.ref[S.night]||1));
 const keepMul=()=>{const q=S.carried&&!S.solo&&(KEEP.mul[KEEP.mode]||{})[S.night];return q?(1+(q[0]+(q[1]-q[0])*Math.min(1,S.hour/(NIGHTS[S.night].hours.length-1))-1)*full())*easeOf():1};
 // 같은 밤에 두 번 넘게 지면 질 때마다 적이 12%씩 약해져요 (가장 많이 40%까지). 이어 온 친구들은 바꿀 수 없으니 막히지 않게
-const easeOf=()=>Math.max(.6,.88**Math.max(0,((trip.run||{}).lose||0)-1));
-const k_lose=lose;lose=function(){const was=over;k_lose();if(was||!over||window.BOT||S.solo||S.rich||S.endless||!S.carried)return;trip=getTrip();if(!trip.run)return;trip.run.lose=(trip.run.lose||0)+1;setTrip(trip);if(trip.run.lose>1){const p=document.createElement('p');p.textContent='식물들도 지쳤어요. 다시 하면 조금 약하게 와요';$('#dlg .bx>div:last-child').before(p)}};
+const easeOf=()=>{const n=(trip.run||{}).lose||0;return Math.max(.2,.86**Math.min(n,3)*.76**Math.max(0,n-3))}; // 질 때마다 조금씩 약해지고, 세 번 넘게 지면 더 빨리. 아무도 한 밤에 갇히지 않게
+const k_lose=lose;lose=function(){const was=over;k_lose();if(was||!over||window.BOT||S.solo||S.rich||S.endless||!S.carried)return;trip=getTrip();if(!trip.run)return;trip.run.lose=(trip.run.lose||0)+1;setTrip(trip);if(trip.run.lose>0){const p=document.createElement('p');p.textContent='식물들도 지쳤어요. 다시 하면 조금 약하게 와요';$('#dlg .bx>div:last-child').before(p)}};
 const k_heat=heatMul;heatMul=()=>k_heat()*keepMul();
 const k_won=nightWon;nightWon=function(){const c=carryOf(),solo=S.solo,n=S.night;k_won();if(window.BOT||solo||S.rich)return;trip=getTrip();if(trip.run){trip.run.carry=c;setTrip(trip)}
  const b=[...document.querySelectorAll('#dlg .bx>div:last-child button')].find(b=>b.textContent=='다음 밤으로');if(b)b.onclick=()=>carryUI(c,n)};
 // ---------- 무엇이 남고 무엇이 새로 시작할까 ----------
-const GUNN={gun:'총',tub:'술통 굴리개',can:'술 대포'};
+
 function carryUI(c,n){const mv=lastOf(n),r=trip.run,L=c?c.an:[],G=c?Object.keys(c.guns).filter(k=>c.guns[k]):[],rooms=Object.keys(S.rooms).length,ups=Object.values(S.rlv||{}).length,m=L.reduce((a,f)=>f.t.reduce((x,y)=>x+y)>a.t.reduce((x,y)=>x+y)?f:a,L[0]||{t:[0]});
  const it=(p,t)=>`<li><img src="${src(p)}" alt="">${t}</li>`;
  box(`<h1>${mv?'이삿짐을 싸요':'내일도 그대로예요'}</h1><div class="kp"><div><h2>${mv?'함께 가요':'남아요'}</h2>${L.length?`<div class="ka">${L.slice(0,14).map((f,i)=>`<canvas width="150" height="150" data-i="${i}"></canvas>`).join('')}${L.length>14?`<em>+${L.length-14}</em>`:''}</div><p>친구 ${L.length}마리가 ${KEEP.mode=='minus'?'제자리에서, 한 단계 쉬었다가':'제자리에 그대로'} 있어요${L.length&&m.t.some(v=>v)?'.<br>제일 많이 자란 친구: '+nick(m):''}</p>`:''}<ul>${mv?it('i_coin','함께한 친구들과 배운 기술'):''}${G.length?it('gun1',`벽 무기 ${G.length}개`):''}${mv?'':it('i_wood',`방 ${rooms}개${ups?`, 업그레이드 ${ups}곳`:''}, 나무 ${S.ing.wood}조각`)}${it('i_whiskey','별, 조합 도감, 단골의 이야기')}</ul></div><div class="nw"><h2>새로 시작해요</h2><ul>${mv?it('sign','동물 배치와 진화, 방과 벽 무기'):''}${it('i_coin',`오렌지 (내일은 ${NIGHTS[nextOf(n)].coins}개로 시작)`)}${it('i_beer','담가 둔 술, 포도와 보리')}${it('man3','단골의 부탁과 건배 잔')}</ul>${!mv&&L.length?'<p>친구들이 자란 만큼 식물도 더 세게 와요</p>':''}</div></div>`,[[mv?HOODNAME(nextOf(n))+'로 가기':'다음 밤으로',rumor]]);
