@@ -6,7 +6,7 @@ const p_begin=begin;begin=function(...a){p_begin(...a);if(PH){cam.tz*=CZ();cam.z
 // 찬장: 핸드폰에서는 줄여서 보여 줘요
 const p_over=overCup;overCup=function(){if(!PH)return p_over();const s=$('#shop');return ptr.x>W-IR-CUPW*(LOW?.68:.84)&&ptr.y>70&&ptr.y<70+s.offsetHeight*(LOW?.64:.8)};
 function phoneFit(){drag2=null;slideAll()}
-const p_fit=fit;fit=function(){const was=PH;p_fit();phoneFit();if(S&&started&&was!=PH)setTown(TOWN);turnUI()};removeEventListener('resize',p_fit);addEventListener('resize',()=>fit());
+const p_fit=fit;fit=function(){const was=PH;p_fit();phoneFit();if(S&&started&&was!=PH)setTown(TOWN)};removeEventListener('resize',p_fit);addEventListener('resize',()=>fit());
 // ---------- 화면보다 긴 창은 손가락(또는 휠)으로 밀어요 ----------
 let drag2=null,ate=0;const more=document.createElement('div');more.id='more';more.innerHTML='아래에 더 있어요 ▼';more.hidden=true;stage.append(more);
 const LONG=['#dlg:not([hidden]) .bx','#menu:not([hidden]) .bx','#aft:not([hidden]) .nb','#panel:not([hidden])'],longOf=()=>{for(const q of LONG){const e=$(q);if(e)return e}return null};
@@ -48,15 +48,13 @@ window.onAllArt=()=>{for(const o of[cache,boxC,jc,spL,TT,WHT])for(const k in o)d
 for(const t of['touchend','click'])addEventListener(t,()=>{if(Snd.state!='running')Snd.init()},true);
 // ---------- 느린 기기에서는 그림을 조금 덜 또렷하게 그려서 부드럽게 ----------
 let fps={t:0,n:0,s:0};function pace(t){const d=t-fps.t;fps.t=t;if(started&&!paused&&!document.hidden&&d<1000){fps.s+=d;if(++fps.n>=8&&fps.s>2500){const a=fps.s/fps.n;if(0){QK=Math.max(.55,QK*.82);fit()}fps.n=fps.s=0}}requestAnimationFrame(pace)}requestAnimationFrame(pace);
-// ---------- 세로로 든 핸드폰: 눕히라는 안내를 똑바로 선 글씨로 먼저 보여 줘요 ----------
-// 화면 세로 고정이 켜져 있으면 눕혀도 안 돌아가니, "이대로 하기"를 누르면 옆으로 누운 화면으로 해요. 고른 것은 이번에 연 동안만 기억해요
-let sideOK=false,turnP=false;const IOS=/iPhone|iPod/.test(navigator.userAgent),fsOK=!IOS&&!!(document.fullscreenEnabled&&document.documentElement.requestFullscreen);
-document.body.insertAdjacentHTML('beforeend',`<div id="turn" hidden><svg viewBox="0 0 240 225" aria-hidden="true"><g fill="none" stroke="#0a0612" stroke-width="7" stroke-linejoin="round"><rect x="28" y="22" width="74" height="138" rx="13" fill="#4a3a6a" stroke-dasharray="12 9" opacity=".75"/><g class="ph2"><rect x="88" y="98" width="142" height="78" rx="14" fill="#e8962a"/><rect x="103" y="108" width="112" height="58" rx="5" fill="#2b1f4d"/></g></g><g stroke-linecap="round" fill="none"><path d="M118 34c34-6 62 12 70 42" stroke="#0a0612" stroke-width="18"/><path d="M168 62l22 18 14-25" stroke="#0a0612" stroke-width="18" stroke-linejoin="round"/><path d="M118 34c34-6 62 12 70 42M168 62l22 18 14-25" stroke="#ffe27a" stroke-width="8" stroke-linejoin="round"/></g></svg><h2>핸드폰을 옆으로<br>눕혀 주세요</h2><p>눕혀도 화면이 안 돌아가면<br>핸드폰의 <b>화면 세로 고정</b>을 꺼 주세요</p>${fsOK&&!matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches?'<button class="fs">전체 화면으로 눕혀서 하기</button>':''}<button class="ok">이대로 하기</button><small>게임이 옆으로 누운 채로 나와요</small></div>`);
+// ---------- 세로로 든 핸드폰: 안내 없이 처음부터 가로로 누운 화면으로 시작해요 (성민 님 부탁, 2027-01-02) ----------
+// 핸드폰을 돌려서 브라우저 화면이 함께 돌아가면 fit이 똑바로 선 가로 화면으로 바꿔요. 아이폰은 돌린 직후 예전 크기를 알려 줄 때가 있어 조금 뒤에 다시 맞춰요
+const IOS=/iPhone|iPod/.test(navigator.userAgent),fsOK=!IOS&&!!(document.fullscreenEnabled&&document.documentElement.requestFullscreen);
+addEventListener('orientationchange',()=>{for(const t of[60,350,800])setTimeout(fit,t)});
 const goFull=async()=>{try{await document.documentElement.requestFullscreen({navigationUI:'hide'});await screen.orientation.lock('landscape')}catch(e){}};
-function turnUI(){const e=$('#turn');if(!e)return;const on=ROT&&!sideOK;if(e.hidden==!on)return;e.hidden=!on;if(on){if(started&&!paused&&!over){paused=true;turnP=true;ui()}}else if(turnP){turnP=false;if(started){paused=false;ui()}}}
-$('#turn .ok').onclick=()=>{sideOK=true;turnUI()};if($('#turn .fs'))$('#turn .fs').onclick=async()=>{await goFull();if(ROT){sideOK=true;turnUI()}};
 // 아이폰은 전체 화면 단추가 안 돼서, 우리 주소(window.WEB)에서는 홈 화면에 추가하는 법을 보여 줘요
 const ALONE=navigator.standalone||matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches,howFull=()=>'<h2>꽉 찬 화면으로 하기</h2><ol><li>카카오톡에서 열었다면 먼저 <b>Safari로 열기</b></li><li>Safari의 <b>공유</b> 단추 누르기<br>(안 보이면 <b>⋯</b> 안에 있어요)</li><li><b>홈 화면에 추가</b> 누르기</li><li>홈 화면에 생긴 <b>술집 아이콘</b>으로 열기</li></ol>';
-if(window.WEB&&IOS&&!ALONE){const f=()=>{const e=document.createElement('div');e.className='turnbox';e.innerHTML=howFull()+'<button>알겠어요</button>';e.querySelector('button').onclick=()=>e.remove();document.body.append(e)};$('#turn .ok').insertAdjacentHTML('beforebegin','<button class="how">꽉 찬 화면으로 하는 법</button>');$('#turn .how').onclick=f;$('#title .sm').insertAdjacentHTML('beforeend','<button id="tF">꽉 찬 화면</button>');$('#tF').onclick=f}
+if(window.WEB&&IOS&&!ALONE){const f=()=>{const e=document.createElement('div');e.className='turnbox';e.innerHTML=howFull()+'<button>알겠어요</button>';e.querySelector('button').onclick=()=>e.remove();document.body.append(e)};$('#title .sm').insertAdjacentHTML('beforeend','<button id="tF">꽉 찬 화면</button>');$('#tF').onclick=f}
 if(fsOK&&TOUCH&&!ALONE){$('#title .sm').insertAdjacentHTML('beforeend','<button id="tF">전체 화면</button>');$('#tF').onclick=()=>document.fullscreenElement?document.exitFullscreen():goFull()}
 fit();

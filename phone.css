@@ -74,10 +74,6 @@
 .ph #panel .x{right:auto;left:-74px;top:-10px}
 
 /* 세로로 들었을 때의 안내 (무대 밖, 똑바로 선 글씨) */
-#turn{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;background:#17102b;color:#fff0cc;text-align:center;word-break:keep-all;font-family:Sign,sans-serif}#turn[hidden]{display:none}
-#turn svg{width:min(58vw,30vh,240px)}#turn h2{margin:0;font-size:clamp(28px,8.6vw,44px);line-height:1.2;color:#ffe27a;font-weight:400}#turn p{margin:0;font:clamp(22px,6.2vw,30px)/1.15 Body,sans-serif}#turn p b{color:#ffe27a;font-weight:400}
-#turn button{margin-top:8px;font:clamp(19px,5.2vw,26px) Sign,sans-serif;min-height:54px;padding:10px 26px 14px}#turn small{font:clamp(20px,5.4vw,26px)/1 Body,sans-serif;color:#d8c8ff}
-#turn .ph2{transform-origin:159px 137px;animation:turn 2.4s ease-in-out infinite}@keyframes turn{0%,15%{transform:rotate(-90deg)}50%,100%{transform:none}}@media(prefers-reduced-motion:reduce){#turn .ph2{animation:none}}
 
 /* 막대 때문에 아주 낮은 가로 화면: 무대 세로를 540으로 줄여 글씨를 키워요 */
 .ph.low #shop{top:84px;transform:scale(.64)}.ph.low #homeB{top:330px}.ph.low #gcard,.ph.low #vcard{top:270px}.ph.low #vcard.low{top:200px}
@@ -92,3 +88,6 @@
 /* 기록 옮기기, 홈 화면 안내 */
 #mvX{display:block;width:min(900px,100%);height:130px;margin:8px auto 14px;padding:12px;font:24px/1.2 ui-monospace,monospace;color:var(--ink);background:#fff3d6;border:5px solid var(--ink);border-radius:14px;resize:none;user-select:text;-webkit-user-select:text;touch-action:auto;-webkit-touch-callout:default}
 .turnbox{position:fixed;inset:0;z-index:95;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px 20px;overflow:auto;background:#17102b;color:#fff0cc;word-break:keep-all;font:clamp(22px,5.4vmin,30px)/1.2 Body,sans-serif}.turnbox h2{margin:0;font:clamp(24px,7vmin,40px)/1.2 Sign,sans-serif;color:#ffe27a}.turnbox ol{margin:0;padding-left:1.3em}.turnbox li{margin:4px 0}.turnbox b{color:#ffe27a;font-weight:400}.turnbox button{font:clamp(19px,5vmin,26px) Sign,sans-serif;min-height:50px;padding:8px 28px 12px}
+
+/* 세로로 들면 이 안내도 게임처럼 가로로 누워 나와요 */
+@media (max-aspect-ratio:20/23) and (pointer:coarse){.turnbox{inset:auto;left:100%;top:0;width:100vh;width:100dvh;height:100vw;transform-origin:0 0;transform:rotate(90deg)}}
