@@ -4,7 +4,7 @@
 .io b{position:absolute;left:0;top:1px;width:36px;text-align:center;font:20px/27px Sign;border-radius:9px;background:#5a3418;color:#fff0cc;-webkit-text-stroke:0}.io .on b{background:#2f8a3a;color:#fff}
 .io .ws{color:var(--gold)}.io .fk3{padding-left:64px;color:#ffcf8a}.io .fk3 b{width:56px;background:#b8541a;color:#fff}
 .ph #panel .hd p.io{font-size:27px}.ph .io b{font-size:23px;line-height:31px;width:40px}.ph .io span{padding-left:49px}.ph .io .fk3{padding-left:72px}.ph .io .fk3 b{width:64px}
-.fc .fk{position:absolute;right:20px;top:36px;z-index:2;font:18px/1.22 Sign;color:#ffb43a;-webkit-text-stroke:5px var(--ink);paint-order:stroke;white-space:nowrap}.ph .fc .fk{font-size:22px;right:16px}
+.fc .fk{position:absolute;right:20px;top:36px;z-index:2;font:18px/1.22 Sign;color:#ffb43a;-webkit-text-stroke:3.6px var(--ink);paint-order:stroke;white-space:nowrap}.ph .fc .fk{font-size:22px;right:16px}
 #tcard .fk2{color:#8a3a10;margin-top:4px}
-.sl button.red{border-image-source:url(ui/btnr.webp)}
+.sl button.red{border-image-source:url(ui/btnr.webp);background:linear-gradient(#f1b29d,#d45e52,#ca3a2a,#aa352d,#6b1f24) center/calc(100% - 12px) calc(100% - 12px) no-repeat}
 .ph #panel .hd{position:relative}.ph #panel .hd .sl{left:auto;right:14px;top:auto;bottom:10px;margin:0!important}.ph .hd .sl button{--f:.45;font-size:23px;padding:7px 14px 9px}.ph .io span:last-child{padding-right:205px}

@@ -63,8 +63,7 @@ function fill33(k,r){const[c,w]=D33.empty;if(S.coins<c)return no(`오렌지가 $
  const[a,f]=k.split(',').map(Number),x=colX(a)+RW/2,y=topY(f)+150,q=nbOf(k);S.grow={k,t:0};shake=16;Snd.play('wall');setTimeout(()=>Snd.play('win'),250);puff(x,y+100,40,['#c9a878','#e8d8b0','#8a6352'],{v:500,r:28,k:'foam',t:1.1});flash(x,y,760,'#ffe0a0',.8);const t=NB32.filter(n=>n.includes(r)&&q.some(z=>n.includes(S.rooms[z]))).map(n=>n[2]).join(', ');banner(ROOMS[r].name+' 완성!',t?'이웃 보너스: '+t:ROOMS[r].d,{t:2.2});save33();ui();panel()}
 const save33=()=>{if(!window.BOT&&!S.rich&&calm33())save()};
 // ---------- 방 창 ----------
-const pic33=i=>`<i class="u33" style="background-position:${i%7*100/6}% ${(i/7|0)*50}%"></i>`;
-const nx33=(k,r,v)=>{const q=up33(r,v),i=v.length>2?pic33(q[2]):`<img src="${src('r_'+r+v)}" alt="">`;return`<button data-u="${v}" class="${v.length>3?'top33':''}">${i}${q[0]}<small>${q[1]}</small></button>`};
+const nx33=(k,r,v)=>{const q=up33(r,v),i=`<img src="${src('r_'+r+v)}" alt="">`;return`<button data-u="${v}" class="${v.length>3?'top33':''}">${i}${q[0]}<small>${q[1]}</small></button>`};
 roomPanel=function(P,k){const r=S.rooms[k],l=rlv(k),f=+k.split(',')[1],X='<button class="x" aria-label="닫기">닫기</button>';
  if(r=='empty'){const[c,w]=D33.empty,L=f<0?['brew']:ROOM32;P.innerHTML=`<h2>빈방 꾸미기</h2><p>오렌지 ${c} · 나무 ${w}</p>${X}<div class="rooms">${L.map(q=>`<button data-r="${q}"><img src="${src('r_'+q)}" alt="">${ROOMS[q].name}<small>${ROOMS[q].d}</small>${nb32txt(q,...k.split(',').map(Number))}</button>`).join('')}</div>`;for(const b of P.querySelectorAll('[data-r]')){b.classList.toggle('poor',S.coins<c||S.ing.wood<w);b.onclick=()=>fill33(k,b.dataset.r)}return}
  const v=code33(k),V=opts33(k),c=V.length&&roomCost(k),pips='<i class="sp"></i>'.repeat(l)+'<i class="sp o"></i>'.repeat(5-l),got=[v&&'2',v.length>1&&v.slice(0,2),v.length>2&&v.slice(0,3),v.length>3&&v].filter(Boolean).filter(q=>q!='2'||v=='2').map(q=>up33(r,q)),why=why33(k),b0=back33(k);
@@ -114,4 +113,4 @@ function tick33(){const L=S.an.filter(f=>!inside(f));Z33.out=L.length;Z33.sen=Ma
  // 비상 종
  if(tip28('m3')&&S.wall>0&&S.wall<wallMax()*.3&&S.be33!==hour32()){S.be33=hour32();for(const e of en)if(!e.dead)e.stun=Math.max(e.stun||0,isBig(e)?1:3);shake=16;if(!window.BOT){banner('댕댕댕!','모두 깜짝 놀라 멈췄어요',{t:1.6});Snd.play('done');ring(CX,G-300,1100,'#ffd23c',.8,24)}}}}
 // ---------- 방 장식 ----------
-{const o=drawFront;drawFront=function(){if(started&&!demo&&S)for(const k in S.rlv){const l=rlv(k);if(l<4||S.grow&&S.grow.k==k)continue;const[c,f]=k.split(',').map(Number),x=colX(c),y=topY(f);if(!vis(x+RW/2))continue;if(l<5)im('trim4',x,y+4);else{im('trim5',x,y);if(Math.random()<.04&&!paused)parts.push({x:x+rnd(30,RW-30),y:y+rnd(10,40),vx:0,vy:20,g:0,life:0,max:.8,r:rnd(5,9),c:'#fff0a0',k:'star'})}}o()}}
+{const o=drawFront;drawFront=function(){if(started&&!demo&&S)for(const k in S.rlv){const l=rlv(k);if(l<4||S.grow&&S.grow.k==k)continue;const[c,f]=k.split(',').map(Number),x=colX(c),y=topY(f);if(!vis(x+RW/2))continue;if(l==5){if(Math.random()<.05&&!paused)parts.push({x:x+rnd(30,RW-30),y:y+rnd(10,40),vx:0,vy:20,g:0,life:0,max:.8,r:rnd(5,9),c:'#fff0a0',k:'star'})}}o()}}

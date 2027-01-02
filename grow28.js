@@ -7,7 +7,7 @@ const GROWTH={
  lv:18,                // 술집 레벨 L에 필요한 총 경험치 = lv*(L-1)*(L+2)
  friend:{ele:{lv:5},fla:{lv:7},axo:{lv:9},she:{hood:2,pos:0},squ:{hood:2,pos:3},mol:{hood:3,pos:0},bat:{hood:3,pos:3}}, // 새 친구가 오는 때
 };
-const PAW='<svg class="paw" viewBox="0 0 32 32" aria-label="경험치"><g stroke="#17110c" stroke-width="3.4" fill="#ffd23c"><path d="M16 15q8 1 8 8t-8 6q-8 1-8-6t8-8z"/><circle cx="6.5" cy="13.5" r="3.6"/><circle cx="12.6" cy="7" r="3.7"/><circle cx="19.6" cy="7" r="3.7"/><circle cx="25.6" cy="13.5" r="3.6"/></g></svg>';
+const PAW='<svg class="paw" viewBox="0 0 32 32" aria-label="경험치"><g stroke="#1d1210" stroke-width="2.2" fill="#ffd23c"><path d="M16 15q8 1 8 8t-8 6q-8 1-8-6t8-8z"/><circle cx="6.5" cy="13.5" r="3.6"/><circle cx="12.6" cy="7" r="3.7"/><circle cx="19.6" cy="7" r="3.7"/><circle cx="25.6" cy="13.5" r="3.6"/></g></svg>';
 const LOCK28='아직 못 배웠어요',ALL28=()=>[...CORE,...Object.keys(GROWTH.friend)];
 const poolOf=f=>GROWTH.pool*(1+GROWTH.far*f),own28=()=>[...(trip.duck||S&&S.roster&&S.roster.includes('duck')?CORE:ROSTER0),...pets()];
 const wanted28=f=>{let s=0;for(let i=0;i<f;i++)s+=poolOf(i)*8;return s}; // f번째 밤까지 왔다면 이만큼은 모았을 거예요

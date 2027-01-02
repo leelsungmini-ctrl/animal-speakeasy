@@ -1,11 +1,11 @@
 /* 땅속 동네: 발파 단추, 땅빛 캡슐, 동네마다 다른 자리 목록 */
 .cap.deep{--cc:#c08a4a}
-#tnt{position:absolute;left:20px;bottom:352px;width:132px;height:150px;padding:0;background:none;border:0;box-shadow:none;border-image:none}
+#tnt{position:absolute;left:20px;bottom:352px;width:132px;height:150px;padding:0;background:none;border:0;box-shadow:none;border-image:none;background:none}
 #tnt img{position:absolute;left:2px;bottom:0;width:128px;height:auto;filter:saturate(.4) brightness(.62) drop-shadow(0 5px 0 #0007)}
 #tnt.ready img{filter:drop-shadow(0 5px 0 #0007) drop-shadow(0 0 13px #ff8a3a);animation:tn 1.1s ease-in-out infinite}
 #tnt.push img{transform:scaleY(.82);transform-origin:bottom;animation:none}
 @keyframes tn{0%,100%{translate:0 0}50%{translate:0 -7px}}
-#tnt em{position:absolute;left:0;right:0;bottom:30px;text-align:center;font:46px/1.22 Sign;font-style:normal;color:#fff3cf;-webkit-text-stroke:9px #17110c;paint-order:stroke}
+#tnt em{position:absolute;left:0;right:0;bottom:30px;text-align:center;font:46px/1.22 Sign;font-style:normal;color:#fff3cf;-webkit-text-stroke:6.5px #17110c;paint-order:stroke}
 .ph #tnt{left:auto;right:calc(262px + var(--ir,0px));bottom:14px;width:118px;height:136px}.ph #tnt img{width:114px}
 .ph:has(#panel:not([hidden])) #tnt,.ph:has(#coach:not([hidden])) #tnt{visibility:hidden}
 @media(prefers-reduced-motion:reduce){#tnt.ready img{animation:none}}

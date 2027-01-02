@@ -9,10 +9,11 @@
 /* 배우기 카드가 떠 있는 동안에는 짓기 단추가 글을 가리지 않게 */
 #hud:has(#lesson:not([hidden]):not(.spl)) #spotB{visibility:hidden}
 /* 짝 기술 도감 */
-#dlg .h34{font:36px/1.2 Sign;color:var(--gold);-webkit-text-stroke:8px var(--ink);paint-order:stroke;font-weight:400;margin:10px 0 2px}#dlg .p34{margin:0 0 6px}
-.pr34{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:6px 4px 10px}.pr34>div{position:relative;border:1px solid transparent;border-image:url(ui/card.webp) 54 fill/30px;padding:8px 14px 14px;text-align:center;color:var(--dk);min-height:196px}.pr34 .no{border-image-source:url(ui/cardno.webp);color:#e8cfa4}.pr34 canvas{width:92px;height:92px;margin:0 -4px}.pr34 .no canvas{filter:brightness(0) opacity(.45)}.pr34 b{display:block;font:30px/1.15 Sign;font-weight:400;color:#8a1f14}.pr34 .no b{color:inherit}.pr34 small{display:block;font:22px/1.2 Body;word-break:keep-all}.ph .pr34 small{font-size:26px}
+#dlg .h34{font:36px/1.2 Sign;color:var(--gold);-webkit-text-stroke:5.8px var(--ink);paint-order:stroke;font-weight:400;margin:10px 0 2px}#dlg .p34{margin:0 0 6px}
+.pr34{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:6px 4px 10px}.pr34>div{position:relative;border:1px solid transparent;border-image:url(ui/card.webp) 54 fill/30px;padding:8px 14px 14px;text-align:center;color:var(--dk);min-height:196px;background:linear-gradient(#f5e0ae,#f5e0ae,#f5e0ae,#f5e0ae,#efd29f) center/calc(100% - 12px) calc(100% - 12px) no-repeat}.pr34 .no{border-image-source:url(ui/cardno.webp);color:#e8cfa4;background:linear-gradient(#8a6844,#8b6846,#8b6846,#8b6846,#7f5e3c) center/calc(100% - 12px) calc(100% - 12px) no-repeat}.pr34 canvas{width:92px;height:92px;margin:0 -4px}.pr34 .no canvas{filter:brightness(0) opacity(.45)}.pr34 b{display:block;font:30px/1.15 Sign;font-weight:400;color:#8a1f14}.pr34 .no b{color:inherit}.pr34 small{display:block;font:22px/1.2 Body;word-break:keep-all}.ph .pr34 small{font-size:26px}
 /* 술 조합 도감: 동물이 열한 마리로 늘면서 컴퓨터에서 창 밖으로 나가던 것 */
 body:not(.ph) #dlg .book{grid-auto-columns:minmax(0,1fr);gap:16px 8px}body:not(.ph) #dlg .book>div{min-width:0;font-size:18px;word-break:keep-all}body:not(.ph) #dlg .book small{font-size:18px}body:not(.ph) #dlg .book canvas{width:76px;height:76px}
 /* 핸드폰: 손님 소개 카드가 떠 있는 동안 짓기 단추가 가운데 글 위로 밀려나던 것 */
 .ph #hud:has(#gcard:not([hidden])) #spotB,#hud.ph:has(#gcard:not([hidden])) #spotB{visibility:hidden}
 .ph #panel{word-break:keep-all}
+.bk47{max-height:600px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#e0b045 #0003;padding-right:8px}

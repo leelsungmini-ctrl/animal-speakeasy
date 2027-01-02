@@ -7,6 +7,8 @@ let SHOW=null,WATCH=null;const EVK='animal-speakeasy-evo';let evSeen={};try{evSe
 const cine=()=>document.body.classList.toggle('cine',!!(SHOW||WATCH));
 const showOn=()=>!window.BOT&&S&&started&&!demo&&!S.rich&&!S.endless&&PACE.towns.includes(TOWN);
 const sh_evolve24=evolve;evolve=function(f,p){if(!showOn()||canUp(f,p)||S.coins<upCost(f,p))return sh_evolve24(f,p);if(SHOW)endShow();if(WATCH)endWatch();
+ // 이미 본 모습이면 구경 장면 없이 그 자리에서 바로 (v46). 그래서 이어서 연타할 수 있어요
+ if(evSeen[f.k+p+(f.t[p]+1)]){const c={tx:cam.tx,ty:cam.ty,tz:cam.tz};sh_evolve24(f,p);if(cut){cut=null;Object.assign(cam,c)}slowmo=0;bn=null;shake=Math.min(shake,6);return}
  const old=[...f.t],c0={tx:cam.tx,ty:cam.ty,tz:cam.tz},late=[],ST=window.setTimeout;window.setTimeout=(q,t)=>{late.push(q);return 0};try{sh_evolve24(f,p)}finally{window.setTimeout=ST}
  const n=f.t[p],id=f.k+p+n,first=!evSeen[id];evSeen[id]=1;try{localStorage.setItem(EVK,JSON.stringify(evSeen))}catch(e){}
  if(cut&&!first)cut=null;slowmo=0;shake=0;bn=null;f.evo=null;const D=first?SHOWT.long:SHOWT.short;

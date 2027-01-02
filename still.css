@@ -3,7 +3,7 @@
 #still[hidden]{display:none}
 #still canvas{position:absolute;left:50%;top:50%;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #btls{position:absolute;left:960px;bottom:150px;display:flex;pointer-events:none}#btls[hidden]{display:none}
-#btls button{pointer-events:auto;position:relative;width:76px;height:128px;padding:0;margin-right:-6px;border:0;border-image:none;background:none;transition:transform .08s}
+#btls button{pointer-events:auto;position:relative;width:76px;height:128px;padding:0;margin-right:-6px;border:0;border-image:none;background:none;transition:transform .08s;background:none}
 #btls canvas{position:absolute;left:-12px;top:0;width:100px;height:120px;filter:drop-shadow(0 0 7px #ffd23c90)}
 #btls i{position:absolute;left:50%;margin-left:-70px;bottom:-40px;width:140px;height:40px;background:url(ui/plank2.webp) center/100% 100% no-repeat;font:normal 20px/35px Sign;color:var(--cream,#fff3cf);text-align:center;white-space:nowrap}
 #btls.ready button{animation:ultr 1s ease-in-out infinite}#btls.ready i{color:var(--gold)}

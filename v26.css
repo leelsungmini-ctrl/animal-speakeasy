@@ -1,7 +1,7 @@
 /* v26: 화면을 덜 가리는 단추. 핸드폰이 먼저이고, 컴퓨터도 같은 방식이에요 */
 .tl26{pointer-events:auto;position:absolute;z-index:4;width:104px;height:108px;padding:0;border:0;border-image:none;box-shadow:none;background:url(ui/dark.webp) center 0/104px 100px no-repeat;transition:transform .15s,opacity .15s}.tl26[hidden]{display:none}.tl26::before{content:"";position:absolute;inset:-6px}
-.tl26 canvas{position:absolute;left:12px;top:6px;width:80px;height:70px}.tl26 b{position:absolute;left:-2px;bottom:-4px;width:108px;height:40px;background:url(ui/plank2.webp) center/100% 100% no-repeat;font:normal 25px/34px Sign;color:var(--cream);-webkit-text-stroke:7px var(--ink);paint-order:stroke;text-align:center}
-.tl26 i{position:absolute;right:-4px;top:-8px;min-width:32px;font:normal 24px/32px Sign;color:#fff;-webkit-text-stroke:7px var(--ink);paint-order:stroke;text-align:right}
+.tl26 canvas{position:absolute;left:12px;top:6px;width:80px;height:70px}.tl26 b{position:absolute;left:-2px;bottom:-4px;width:108px;height:40px;background:url(ui/plank2.webp) center/100% 100% no-repeat;font:normal 25px/34px Sign;color:var(--cream);-webkit-text-stroke:5px var(--ink);paint-order:stroke;text-align:center}
+.tl26 i{position:absolute;right:-4px;top:-8px;min-width:32px;font:normal 24px/32px Sign;color:#fff;-webkit-text-stroke:5px var(--ink);paint-order:stroke;text-align:right}
 .tl26.rdy{background-image:url(ui/darkr.webp);filter:drop-shadow(0 0 8px #ffd23c)}.tl26.rdy b{background-image:url(ui/plankr.webp);color:var(--gold)}.tl26.no{filter:saturate(.45) brightness(.85)}
 .tl26 i:empty{display:none}
 /* 친구 찬장 */

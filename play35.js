@@ -4,7 +4,7 @@ const PLAY35={
  cheer:[6,13],ult:[6,13],toss:5,        // 딱 좋은 때: 벽 앞의 무게(보통 1, 큰 적 4). [가장 적게, 가장 많이] 사이에서 그 시간 적의 수에 맞춰요. toss=술 한 잔이 맞힐 무게
  share:.24,                             // 그 시간에 오는 적의 이 몫만큼 모이면 좋은 때
  cheerT:1.6,cheerD:60,ultBack:.4,tossM:1.6,combo:1.15, // 좋은 때의 덤: 건배가 더 오래, 벽 앞 충격, 필살 다시 채움, 던진 술이 더 세게
- cam:{zoom:.17,shift:.13,hold:2.4,min:6,lean:.28}, // 다가가는 화면: 더 가까이, 옆으로, 바꾸기까지 초, 이만큼 모여야, 한쪽으로 이만큼 쏠려야
+ cam:{zoom:.34,pull:.62,most:.27,on:.8,off:2.2,min:2,full:6,lean:.3,see:820,sp:1.5}, // 다가가는 화면(v39): 더 가까이, 싸움 쪽으로 끌리는 몫, 옆으로는 화면 너비의 이만큼까지만, 다가갈 때까지 초, 물러날 때까지 초, 이만큼 모이면 시작, 이만큼이면 끝까지, 한쪽으로 이만큼 쏠려야, 맨 앞 친구에게서 이 거리 안을 싸움으로 봐요, 빠르기
  five:{hp:.13,most:4,every:9,big:1.42,bigHp:2.6,sp:.86}, // 5단 한 마리마다 식물 체력이 이만큼 늘고, 아홉 번째마다 거인이 와요
 };
 const wt35=e=>isBig(e)?4:e.kid?.4:1,on35=()=>!!(N&&!N.clear&&!demo&&!over&&!lesn35());
@@ -32,12 +32,18 @@ let pra35=null;
 let base35=null,mine35=null,side35=0,sideT=0,camOff=false;
 {const o=homeCam;homeCam=function(now){o(now);base35={tx:cam.tx,ty:cam.ty,tz:cam.tz,fresh:1};mine35=null;camOff=false}}
 {const o=startHour;startHour=function(){const n=N;o();if(N&&N!==n&&base35&&!window.BOT&&camOff&&Math.abs(cam.tz-base35.tz)<.02&&Math.abs(cam.tx-base35.tx)<60)camOff=false}}
-const autoCam=()=>set35().cam!==0&&!REDUCE;
-{const o=camStep;camStep=function(dt){const ok=base35&&started&&!demo&&S&&!FU&&!cut;if(ok&&base35.fresh){base35.fresh=0;o(dt);base35.tx=cam.tx;base35.ty=cam.ty;base35.tz=cam.tz;mine35={...base35};return}
+const autoCam=()=>set35().cam!==0&&!REDUCE&&!(window.Pad&&Pad.on); // 패드로 할 때는 R3로 직접 가니까 저절로 움직이지 않아요 (v46)
+// 싸움이 벌어지는 곳: 맨 앞에 선 친구(없으면 벽)에서 가까운 적들. 친구들이 벽에 닿기 전에 막아도 화면이 따라가요
+function fight39(){const X=ext(1)||[CX-200,CX+200],F={'-1':X[0],1:X[1]},W8={'-1':0,1:0},P={'-1':0,1:0};for(const f of S.an){if(f.ko||f.mv||inside(f))continue;const x=pos(f).x;if(x>CX)F[1]=Math.max(F[1],x);else F[-1]=Math.min(F[-1],x)}
+ for(const e of en){if(e.dead||e.fall||e.x<-20||e.x>WW+20)continue;const s=e.x>CX?1:-1;if((e.x-F[s])*s>PLAY35.cam.see)continue;const w=Math.max(.6,wt35(e));W8[s]+=w;P[s]+=w*e.x}
+ return{L:W8[-1],R:W8[1],n:W8[-1]+W8[1],x:s=>W8[s]?(P[s]/W8[s]+F[s])/2:F[s]}}
+let fx39=0,u39=0;
+{const o=camStep;camStep=function(dt){const ok=base35&&started&&!demo&&S&&!FU&&!cut;if(ok&&base35.fresh){base35.fresh=0;o(dt);base35.tx=cam.tx;base35.ty=cam.ty;base35.tz=cam.tz;mine35={...base35};side35=0;u39=0;return}
  if(ok&&mine35&&!camOff){if(Math.abs(cam.tx-mine35.tx)>1||Math.abs(cam.ty-mine35.ty)>1||Math.abs(cam.tz-mine35.tz)>.002){camOff=true;return o(dt)}
-  const C=PLAY35.cam,held=drag||sel||paused||!autoCam();let s=0,u=0;if(on35()&&!held){const q=near35(),d=q.n?(q.R-q.L)/q.n:0,a=q.n>=C.min&&Math.abs(d)>C.lean?Math.sign(d):0;sideT+=dt;if(a!=side35&&sideT>C.hold){side35=a;sideT=0}s=side35;u=s?Math.min(1,q.n/14):0}else if(!on35())side35=0;
-  if(!held||!on35()){const z=base35.tz*(1+C.zoom*Math.abs(s)*u),k=Math.min(1,dt*1.1);cam.tz+=(z-cam.tz)*k;const r=cam.tz/base35.tz,tx=CX+(base35.tx-CX)/r+s*C.shift*u*W/z,ty=G+(base35.ty-G)/r;cam.tx+=(tx-cam.tx)*k;cam.ty+=(ty-cam.ty)*(Math.abs(s)?k:k)}
-  const w={x:cam.tx,y:cam.ty,z:cam.tz};o(dt);mine35={tx:cam.tx,ty:cam.ty,tz:cam.tz};return}
+  const C=PLAY35.cam,held=drag||sel||paused||!autoCam();let u=0;if(on35()&&!held){const q=fight39(),d=q.n?(q.R-q.L)/q.n:0,a=q.n>=C.min&&Math.abs(d)>C.lean?Math.sign(d):0;if(a==side35)sideT=0;else if((sideT+=dt)>(a&&!side35?C.on:C.off)){side35=a;sideT=0;if(a)fx39=q.x(a)}
+   if(side35){const w=side35>0?q.R:q.L;if(w)fx39+=(q.x(side35)-fx39)*Math.min(1,dt*1.2);u39+=((w?.55+.45*Math.min(1,w/C.full):.55)-u39)*Math.min(1,dt*1.5);u=u39}else u39=0}else if(!on35())side35=0;
+  if(!held||!on35()){const z=Math.min(1.5,base35.tz*(1+C.zoom*u)),k=Math.min(1,dt*C.sp);cam.tz+=(z-cam.tz)*k;const r=cam.tz/base35.tz,tx=CX+(base35.tx-CX)/r,ty=G+(base35.ty-G)/r,mv=W*C.most/z,to=u?tx+clamp((fx39-tx)*C.pull*Math.min(1,u/.8),-mv,mv):tx;cam.tx+=(to-cam.tx)*k;cam.ty+=(ty-cam.ty)*k}
+  o(dt);mine35={tx:cam.tx,ty:cam.ty,tz:cam.tz};return}
  o(dt)}}
 // ---------- 벽이 맞는 쪽에 위험 표시 ----------
 const dgr={};{const o=hitWall;hitWall=function(e,D){dgr[(e.x>CX?1:-1)+(e.route=='t'?'t':'')]=T;o(e,D)}}

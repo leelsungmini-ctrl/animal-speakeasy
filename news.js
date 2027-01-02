@@ -1,10 +1,10 @@
 // 이번에 바뀐 것: 하던 사람이 새 판을 처음 열면 첫 화면에 한 번 떠요. 첫 화면의 "바뀐 것" 단추로 다시 볼 수 있어요.
 // 다음에 고칠 때는 NEWSV를 하나 올리고 NEWSL의 그림, 제목, 한 줄 설명만 바꾸면 돼요.
-const NEWSV=37,NEWSK='animal-speakeasy-news',NEWSL=[
- {pic:'news_pair',t:'짝 기술',s:'서로 다른 두 친구를 가까이 세워 봐요'},
- {pic:'news_once',t:'이번 시간만',s:'찬장을 뒤집으면 센 도움 세 가지가 있어요'},
- {pic:'news_top',t:'명물 방',s:'방을 다섯 단계까지 키우고, 안 쓰는 방은 닫아요'},
- {pic:'news_day',t:'오늘의 밤',s:'모두 같은 밤에 도전하고 결과를 보내요',go:['밤 지도',()=>mapUI()]},
+const NEWSV=47,NEWSK='animal-speakeasy-news',NEWSL=[
+ {pic:'news_guest',t:'새 손님들',s:'의자에 앉아 마시고, 거리로 뛰어나가 도와줘요'},
+ {pic:'news_nine',t:'술 아홉 가지',s:'밤을 이기면 단골이 새 술을 하나씩 알려 줘요'},
+ {pic:'news_mini',t:'술마다 미니게임',s:'팝콘을 받고, 얼음을 깎고, 칡을 뽑아요'},
+ {pic:'news_room',t:'방이 확 달라져요',s:'방을 키울 때마다 안의 모습이 통째로 바뀌어요'},
 ];
 const newsSeen=()=>{try{return+localStorage.getItem(NEWSK)||0}catch(e){return NEWSV}},newsDone=()=>{try{localStorage.setItem(NEWSK,NEWSV)}catch(e){}};
 function newsUI(){newsDone();$('#tW').classList.remove('nw');const at={ask:'둘째 밤부터 열려요',spot:'넷째 밤부터 열려요',still:'셋째 밤을 버티면 열려요',sky:'항구를 지키면 열려요',deep:'하늘을 지키면 열려요'},ok=k=>!k||(k=='sky'?!$('#tK').hidden:k=='deep'?!$('#tD').hidden:k=='still'?wonN(STILL.from):HOODS.some(h=>h.nights.some(m=>wonN(m)&&farOf(m)>=farOf(OPENN[k])-1)));

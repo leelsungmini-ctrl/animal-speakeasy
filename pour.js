@@ -113,12 +113,12 @@ function glass(q,k,x,yb,s={},sc=1,drink){const S=shape(k),G=S.G,C=LIQ[drink||G.d
   q.beginPath();q.ellipse(0,top,S.top+6,Math.max(7,S.top*.13),0,0,7);ink(q,7);
   // 잔 위로 봉긋한 거품
   if(s.top>1){const h=(s.top-1)*G.H*1.5+8,r=S.top+4;const foam=s.top>s.liq+.004;q.beginPath();q.moveTo(-r,top+4);if(foam){const n=5;for(let i=0;i<n;i++){const a=-r+2*r*i/n,b=-r+2*r*(i+1)/n,m=(a+b)/2,hh=h*(1-(m/r)**2*.6);q.quadraticCurveTo(m,top-hh*2-Math.sin(T*4+i)*2,b,i==n-1?top+4:top-h*(1-(b/r)**2*.7)*.8)}}else q.quadraticCurveTo(0,top-h*2,r,top+4);q.quadraticCurveTo(0,top+S.top*.28,-r,top+4);ink(q,8);q.fillStyle=foam?'#fffaf0':C[0];q.fill()}
-  if(s.drip)for(const d of s.drip){const L=Math.min(d[1],G.H*.8);q.beginPath();q.roundRect(d[0]-7,top,14,L,7);q.strokeStyle=INK;q.lineWidth=6;q.stroke();q.fillStyle=(drink||G.drink)=='beer'?'#fff6dc':C[0];q.fill()}
+  if(s.drip)for(const d of s.drip){const L=Math.min(d[1],G.H*.8);q.beginPath();q.roundRect(d[0]-7,top,14,L,7);q.strokeStyle=INK;q.lineWidth=4;q.stroke();q.fillStyle=(drink||G.drink)=='beer'?'#fff6dc':C[0];q.fill()}
   if(!G.opaque){const h=S.hwAt(.72);streak(q,-h*.74,Y(.92),Y(.2),h*.13,.85,(S.hwAt(.45)-h)*-.9);streak(q,-h*.46,Y(.9),Y(.6),h*.07,.7)}else streak(q,-S.top*.74,Y(.9),Y(.15),9,.8);
   q.restore()}
 // ---------- 공용 그리기 ----------
 function im(n,x,y,s=1,p={}){const a=A[n];if(!a||!a.i)return;g.save();g.translate(x,y);if(p.rot)g.rotate(p.rot);g.scale(s*(p.sx||1)*(p.flip?-1:1),s*(p.sy||1));if(p.ox!=null)g.translate(-p.ox,-p.oy);if(p.alpha!=null)g.globalAlpha*=p.alpha;g.drawImage(a.i,a[0],a[1],a[2],a[3]);g.restore()}
-function txt(s,x,y,z,c='#fff3cf',p={}){g.save();g.translate(x,y);if(p.rot)g.rotate(p.rot);if(p.sc)g.scale(p.sc,p.sc);if(p.a!=null)g.globalAlpha*=p.a;g.font=z+'px Sign,sans-serif';g.textAlign=p.al||'center';g.textBaseline='middle';if(!p.flat){g.lineJoin='round';g.lineWidth=z*.26;g.strokeStyle=INK;g.strokeText(s,0,0)}g.fillStyle=c;g.fillText(s,0,0);g.restore()}
+function txt(s,x,y,z,c='#fff3cf',p={}){g.save();g.translate(x,y);if(p.rot)g.rotate(p.rot);if(p.sc)g.scale(p.sc,p.sc);if(p.a!=null)g.globalAlpha*=p.a;g.font=z+'px Sign,sans-serif';g.textAlign=p.al||'center';g.textBaseline='middle';if(!p.flat){g.lineJoin='round';g.lineWidth=z*.18;g.strokeStyle=INK;g.strokeText(s,0,0)}g.fillStyle=c;g.fillText(s,0,0);g.restore()}
 function puff(x,y,n,c,p={}){for(let i=0;i<n;i++){const a=p.up?rnd(-2.6,-.5):rnd(0,6.28),v=rnd(.3,1)*(p.v||200);parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,gy:p.gy??700,r:rnd(.5,1)*(p.r||10),c:Array.isArray(c)?pick(c):c,t:0,m:rnd(.5,1)*(p.t||.8),k:p.k,a:rnd(0,6)})}}
 function ring(x,y,r,c,w=14){parts.push({k:'ring',x,y,r,c,w,t:0,m:.45,vx:0,vy:0,gy:0})}
 function sign(s,x,y,c,z=64){parts.push({k:'txt',s,x,y,c,z,t:0,m:1.15,vx:0,vy:-34,gy:0})}
@@ -216,28 +216,32 @@ function drawBrew(q){BREW[q.d].draw(q);if(q.st=='done'){g.fillStyle='#17110c88';
 // ---------- 돌리기 ----------
 function step(dt){if(!o)return;T+=dt;shake=Math.max(0,shake-dt*50);if(freeze>0){freeze-=dt;return}if(pop)pop.t+=dt;
   for(const p of parts){p.t+=dt;p.vy+=p.gy*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.a+=dt*5}parts=parts.filter(p=>p.t<p.m);
-  if(o.mode=='order'){o.idle=o.hold||o.st!='pour'?0:(o.idle||0)+dt;stepOrder(o,dt)}else if(o.st=='play')BREW[o.d].step(o,dt);else if((o.t+=dt)>2){const q=close();q.p.onDone&&q.p.onDone({drink:q.d,stars:q.stars})}}
+  if(o.mode=='mini'){MINI43.step(o,dt);return}if(o.mode=='order'){o.idle=o.hold||o.st!='pour'?0:(o.idle||0)+dt;stepOrder(o,dt)}else if(o.st=='play')BREW[o.d].step(o,dt);else if((o.t+=dt)>2){const q=close();q.p.onDone&&q.p.onDone({drink:q.d,stars:q.stars})}}
 function fit(k){K=clamp(k,.7,1.5);cv.width=PW*K;cv.height=PH*K}
-function draw(){if(!o)return;const s=CALM?0:shake;g.setTransform(K,0,0,K,rnd(-s,s)*K*.5,rnd(-s,s)*K*.5);im('bg',0,0);g.fillStyle='#120a1866';g.fillRect(-30,-30,PW+60,PH+60);if(o.mode=='order')drawOrder(o);else drawBrew(o);if(!o)return;
+function draw(){if(!o)return;const s=CALM?0:shake;g.setTransform(K,0,0,K,rnd(-s,s)*K*.5,rnd(-s,s)*K*.5);im('bg',0,0);g.fillStyle='#120a1866';g.fillRect(-30,-30,PW+60,PH+60);if(o.mode=='mini')MINI43.draw(o);else if(o.mode=='order')drawOrder(o);else drawBrew(o);if(!o)return;
   for(const p of parts){const u=p.t/p.m,a=u<.6?1:(1-u)/.4;g.save();g.globalAlpha=a;if(p.k=='ring'){g.beginPath();g.arc(p.x,p.y,p.r*(.2+.8*Math.sqrt(u)),0,7);g.strokeStyle=p.c;g.lineWidth=p.w*(1-u);g.stroke()}else if(p.k=='txt'){const z=u<.1?.5+u*8:u<.18?1.3-(u-.1)*3.75:1;txt(p.s,clamp(p.x,140,1460),Math.max(60,p.y),p.z,p.c,{sc:z,rot:-.05})}else if(p.k=='star')star(p.x,p.y,p.r*(1-u*.5),p.c,p.a);else if(p.k=='coin'){g.beginPath();g.arc(p.x,p.y,p.r,0,7);ink(g,7);g.fillStyle='#f09a1e';g.fill();g.beginPath();g.ellipse(p.x+4,p.y-p.r,7,4,-.5,0,7);g.fillStyle='#5f9a2c';g.fill()}else if(p.k=='steam'){g.globalAlpha=a*.4;g.beginPath();g.arc(p.x,p.y,p.r*(1+u),0,7);g.fillStyle=p.c;g.fill()}else if(p.k=='shard'){g.translate(p.x,p.y);g.rotate(p.a);g.beginPath();g.moveTo(-p.r,p.r*.6);g.lineTo(0,-p.r);g.lineTo(p.r,p.r*.5);g.closePath();ink(g,5);g.fillStyle=p.c;g.fill()}else{g.beginPath();g.arc(p.x,p.y,p.r*(1-u*.5),0,7);ink(g,5);g.fillStyle=p.c;g.fill()}g.restore()}
   if(pop){const z=Math.min(1,pop.t*6);if(pop.s)txt(pop.s,800,88,84,pop.c,{sc:z*(1+.04*Math.sin(T*9))});txt(pop.v,800,pop.s?172:100,56,'#ffd23c',{sc:z});if(pop.nk&&pop.t>.5){const u=Math.min(1,(pop.t-.5)*5),G=PGLASS[pop.nk];g.save();g.translate(410,250);g.scale(u,u);g.beginPath();g.roundRect(-180,-140,360,280,26);ink(g,12);g.fillStyle='#f4e6c0';g.fill();txt('새 잔을 얻었어요',0,-104,30,'#7a2230',{flat:1});glass(g,pop.nk,0,72,{liq:0,top:0},150/(G.H+(G.stem||0)+20));txt(G.name,0,110,30,INK,{flat:1});g.restore()}}
   // 창틀: 위쪽이 거리 싸움과 이어지는 경계
   g.setTransform(K,0,0,K,0,0);g.fillStyle=INK;g.fillRect(0,0,PW,16);g.fillStyle='#cf9a35';g.fillRect(0,3,PW,8);g.fillStyle='#fff0a6';g.fillRect(0,3,PW,2)}
 // ---------- 조작 ----------
-function down(x,y){if(!o)return;Au.init();if(o.mode=='brew'){if(o.st=='play'){o.hold=true;BREW[o.d].press(o,x,y)}else if(o.t>.9)o.t=9;return}
+function down(x,y){if(!o)return;Au.init();if(o.mode=='mini')return MINI43.down(o,x,y);if(o.mode=='brew'){if(o.st=='play'){o.hold=true;BREW[o.d].press(o,x,y)}else if(o.t>.9)o.t=9;return}
   if(o.st!='pour')return;if(o.pg!=null&&!o.redo&&Math.abs(x-SX)<S_w(o)&&y>o.S.y(1.1,YB)-20){o.st='pull';o.px=x;o.pull=0;Au.play('grab');return}
   if(o.done)return;o.hold=true;Au.play(o.d=='beer'?'lever':'cork')}
 const S_w=q=>Math.max(100,q.S.hwAt(.5)+(q.S.G.handle?80:46));
-function move(x){if(o&&o.st=='pull')o.pull=clamp(o.px-x,0,POUR.slide.pull)}
+function move(x,y){if(o&&o.mode=='mini')return MINI43.move(o,x,y);if(o&&o.st=='pull')o.pull=clamp(o.px-x,0,POUR.slide.pull)}
 function up(){if(!o)return;if(o.st=='pull'){if(o.pull<18){o.st='pour';o.pull=0}else{store.seen.slide=(store.seen.slide||0)+1;o.x=SX-o.pull;const need=o.pull*POUR.slide.gain+o.pull;launch(o);o.v=Math.sqrt(2*POUR.slide.mu*need)}}o.hold=false}
-function press(k,on){if(!o)return false;if(k==' '){if(on&&!handDown){handDown=true;if(o.mode=='brew')down();else if(o.st=='pour'&&!o.done){o.hold=true;Au.init();Au.play(o.d=='beer'?'lever':'cork')}}if(!on){handDown=false;o.hold=false}return true}
+function press(k,on){if(!o)return false;if(o.mode=='mini'){if(k=='Escape'){if(on&&!skip.hidden)skip.onclick();return true}return MINI43.key(o,k,on)}if(k==' '){if(on&&!handDown){handDown=true;if(o.mode=='brew')down();else if(o.st=='pour'&&!o.done){o.hold=true;Au.init();Au.play(o.d=='beer'?'lever':'cork')}}if(!on){handDown=false;o.hold=false}return true}
   if(o.mode=='brew'&&o.d=='beer'&&on&&'123'.includes(k)&&o.st=='play'){BREW.beer.press(o,0,0,+k-1);return true}
   if(k=='Enter'&&o.mode=='order'){if(on&&o.st=='pour'&&o.pg!=null&&!o.redo){o.st='pull';o.px=0;o.kp=1}else if(!on&&o.st=='pull')up();return true}
   if(k=='Escape'&&on&&!skip.hidden){skip.onclick();return true}return true}
 function init(p){toLocal=p.toLocal;box=document.createElement('div');box.id='pour';box.hidden=true;box.innerHTML='<canvas></canvas><button></button>';p.parent.append(box);cv=box.firstChild;g=cv.getContext('2d');skip=box.lastChild;
-  cv.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();try{cv.setPointerCapture(e.pointerId)}catch(x){}down(...toLocal(e))});cv.addEventListener('pointermove',e=>{const[x,y]=toLocal(e);move(x);cv.style.cursor=o&&o.st=='pull'?'grabbing':o&&o.mode=='order'&&o.st=='pour'&&o.pg!=null&&!o.redo&&Math.abs(x-SX)<S_w(o)&&y>o.S.y(1.1,YB)-20?'grab':'pointer'});for(const n of['pointerup','pointercancel'])cv.addEventListener(n,up);
+  cv.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();try{cv.setPointerCapture(e.pointerId)}catch(x){}down(...toLocal(e))});cv.addEventListener('pointermove',e=>{const[x,y]=toLocal(e);move(x,y);cv.style.cursor=o&&o.st=='pull'?'grabbing':o&&o.mode=='order'&&o.st=='pour'&&o.pg!=null&&!o.redo&&Math.abs(x-SX)<S_w(o)&&y>o.S.y(1.1,YB)-20?'grab':'pointer'});for(const n of['pointerup','pointercancel'])cv.addEventListener(n,up);
   skip.onclick=()=>{const q=o;if(!q||q.st=='slide'||q.st=='fall'||q.st=='end'||q.st=='done')return;close();q.p.onSkip&&q.p.onSkip()};fit(1);
-  return Promise.all(Object.entries(window.POUR_ART).map(([n,a])=>new Promise(r=>{const i=new Image();A[n]=a;i.onload=()=>{a.i=i;r()};i.onerror=r;i.src=a[4]})))}
+  return Promise.all(Object.entries({...window.POUR_ART,...window.MINI_ART}).map(([n,a])=>new Promise(r=>{const i=new Image();A[n]=a;i.onload=()=>{a.i=i;r()};i.onerror=r;i.src=a[4]})))}
 // 키보드로 당기는 동안 힘이 차올라요
 const step2=dt=>{if(o&&o.st=='pull'&&o.kp){o.pull=Math.min(POUR.slide.pull,o.pull+dt*170)}step(dt)};
-return{init,order,brew,step:step2,draw,fit,press,down,move,up,close,glass,get active(){return !!o},get cur(){return o},store,save,has,mute:Au.mute,sound:Au,top:()=>o?top(o):0}})();
+const NAME0={...NAME},LIQ0={...LIQ};
+const skin=q=>{for(const d in NAME0){const v=q[d]||{};NAME[d]=v.n||NAME0[d];LIQ[d]=v.c||LIQ0[d]}};
+const mini=p=>{const q={mode:'mini',st:'play',t:0,tt:0,p,d:p.shelf,k:p.drink,guest:p.guest??0,hold:false,ax:0,x:800,y:300};open(q);MINI43.init(q);Au.init();Au.play('cork')};
+const kit={get g(){return g},get T(){return T},get parts(){return parts},LIQ,A,im,txt,puff,ring,sign,star,ink,glass,hint,Au,CY,YB,PW,PH,INK,quake:v=>{shake=Math.max(shake,v)},stop:v=>{freeze=v},close,hideSkip(){skip.hidden=true}};
+return{mini,kit,init,skin,order,brew,step:step2,draw,fit,press,down,move,up,close,glass,get active(){return !!o},get cur(){return o},store,save,has,mute:Au.mute,sound:Au,top:()=>o?top(o):0}})();
